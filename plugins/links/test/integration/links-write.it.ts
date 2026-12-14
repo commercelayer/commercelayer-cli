@@ -1,5 +1,5 @@
 import { stripVTControlCharacters } from 'node:util'
-import { describeLive, LIVE, LIVE_SALES_CHANNEL, liveAuth, liveDelete, liveFirst, liveName, liveRequest } from '@commercelayer/cli-test-utils'
+import { describeLive, LIVE, LIVE_SALES_CHANNEL, liveAuth, liveDelete, liveEventually, liveFirst, liveName, liveRequest } from '@commercelayer/cli-test-utils'
 import { runCommand } from '@oclif/test'
 import { expect } from 'chai'
 
@@ -44,7 +44,7 @@ describeLive(
 
     it('updates the link', async () => {
       expect(await run(['links:update', id as string, '-n', liveName('link2')])).to.contain(id as string)
-      expect((await readLink(id as string))?.name).to.equal(liveName('link2'))
+      expect((await liveEventually(() => readLink(id as string), (link) => link?.name === liveName('link2')))?.name).to.equal(liveName('link2'))
     })
 
     it('disables and enables the link', async () => {
@@ -54,7 +54,7 @@ describeLive(
 
     it('deletes the link', async () => {
       expect(await run(['links:delete', id as string])).to.contain('deleted link')
-      expect(await readLink(id as string)).to.equal(undefined)
+      expect(await liveEventually(() => readLink(id as string), (link) => link === undefined)).to.equal(undefined)
       id = undefined
     })
   },
