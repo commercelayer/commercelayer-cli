@@ -1,5 +1,5 @@
 import { join } from 'node:path'
-import { describeLive, liveAuth, liveDelete, liveFirst } from '@commercelayer/cli-test-utils'
+import { describeLive, liveAuth, liveDelete, liveEventually, liveFirst } from '@commercelayer/cli-test-utils'
 import { runCommand } from '@oclif/test'
 import { expect } from 'chai'
 
@@ -8,6 +8,8 @@ const MODEL = ['-u', join(__dirname, 'model'), '-b', 'custom', '-n', 'cli_it']
 const REFERENCE = 'cli-it-seeder-group'
 
 const seeded = () => liveFirst('customer_groups', { 'filter[q][reference_eq]': REFERENCE })
+/** The reference filter lists a seeded or cleaned group a moment after the command */
+const seededEventually = (present: boolean) => liveEventually(seeded, (id) => (id !== undefined) === present)
 
 describeLive('seeder: seed and clean', () => {
   after(async () => liveDelete('customer_groups', await seeded()))
@@ -17,12 +19,12 @@ describeLive('seeder: seed and clean', () => {
     const ctx = await runCommand(['seeder:seed', ...(await liveAuth()), ...MODEL])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Data seeding completed')
-    expect(await seeded()).to.be.a('string')
+    expect(await seededEventually(true)).to.be.a('string')
   })
 
   it('seeds again, updating the existing resource', async function () {
     this.timeout(120_000)
-    const first = await seeded()
+    const first = await seededEventually(true)
     const ctx = await runCommand(['seeder:seed', ...(await liveAuth()), ...MODEL])
     if (ctx.error) throw ctx.error
     expect(await seeded()).to.equal(first)
@@ -33,6 +35,6 @@ describeLive('seeder: seed and clean', () => {
     const ctx = await runCommand(['seeder:clean', ...(await liveAuth()), ...MODEL])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Data cleaning completed')
-    expect(await seeded()).to.equal(undefined)
+    expect(await seededEventually(false)).to.equal(undefined)
   })
 })

@@ -1,4 +1,4 @@
-import { describeLive, jsonOutput, liveAuth, liveDelete, liveFirst, liveName } from '@commercelayer/cli-test-utils'
+import { describeLive, jsonOutput, liveAuth, liveDelete, liveEventually, liveFirst, liveName, liveRequest } from '@commercelayer/cli-test-utils'
 import { runCommand } from '@oclif/test'
 import { expect } from 'chai'
 
@@ -7,6 +7,12 @@ const json = async (args: string[]): Promise<any> => {
   if (ctx.error) throw ctx.error
   return jsonOutput(ctx.stdout)
 }
+
+const found = (id: string): Promise<boolean> =>
+  liveRequest('GET', `/api/customer_groups/${id}`).then(() => true, (error: Error) => {
+    if (/\(404\)/.test(error.message)) return false
+    throw error
+  })
 
 // A customer group: self-contained, no other resource depends on a new one
 describeLive('resources: create, update and delete', () => {
@@ -18,6 +24,8 @@ describeLive('resources: create, update and delete', () => {
     id = group.id
     expect(group).to.include({ type: 'customer_groups', name: liveName('group') })
     expect(group.metadata).to.deep.equal({ origin: 'cli-it' })
+    // The API finds a new resource by its id a moment after creating it: an update right away can get a 404
+    expect(await liveEventually(() => found(id as string), Boolean)).to.equal(true)
   })
 
   it('updates the resource', async function () {
@@ -31,7 +39,7 @@ describeLive('resources: create, update and delete', () => {
     if (!id) this.skip()
     const ctx = await runCommand(['resources:delete', 'customer_groups', id as string, ...(await liveAuth())])
     if (ctx.error) throw ctx.error
-    expect(await liveFirst('customer_groups', { 'filter[q][id_eq]': id as string })).to.equal(undefined)
+    expect(await liveEventually(() => liveFirst('customer_groups', { 'filter[q][id_eq]': id as string }), (first) => first === undefined)).to.equal(undefined)
     id = undefined
   })
 })
