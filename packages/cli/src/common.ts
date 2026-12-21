@@ -1,4 +1,4 @@
-import { type AppInfo, clColor, clOutput } from '@commercelayer/cli-core'
+import { type AppAuth, type AppInfo, clColor, clOutput, clToken } from '@commercelayer/cli-core'
 import inquirer from 'inquirer'
 
 
@@ -38,4 +38,21 @@ const promptApplication = async (apps: AppInfo[], fields?: string[]): Promise<an
 
 
 
-export { printScope, promptApplication }
+/**
+ * Whether the API lets the application revoke its token: without a client
+ * secret (a sales channel) only the tokens of a customer or a user can be
+ * revoked, the guest tokens expire on their own (403 unauthorized_client)
+ */
+const isTokenRevocable = (app: AppAuth, accessToken: string): boolean => {
+	if (app.clientSecret) return true
+	try {
+		const info = clToken.decodeAccessToken(accessToken)
+		return Boolean(info.owner || info.user)
+	} catch {
+		return true	// not a JWT: the API decides
+	}
+}
+
+
+
+export { isTokenRevocable, printScope, promptApplication }

@@ -2,6 +2,7 @@ import { type AppInfo, type AppKey, clApplication, clColor, clCommand, clToken }
 import * as cliux from '@commercelayer/cli-ux'
 import type { Hook} from '@oclif/core'
 import { newAccessToken } from '../../commands/applications/token'
+import { isTokenRevocable } from '../../common'
 import { ConfigParams, configFileExists, configParam, readConfigFile, readTokenFile, tokenFileExists } from '../../config'
 
 
@@ -105,7 +106,8 @@ const hook: Hook<'prerun'> = async function (opts) {
 				refresh = true
 				// If not overridden by saved current application, load configuration data
 				if (!configData) configData = readConfigFile(this.config, app)
-				await clToken.revokeAccessToken(configData, tokenData.accessToken).catch(err => {
+				// A guest token of a sales channel cannot be revoked: it expires on its own
+				if (isTokenRevocable(configData, tokenData.accessToken)) await clToken.revokeAccessToken(configData, tokenData.accessToken).catch(err => {
 					this.log(`Error revoking old access token: ${err.message}`)
 				})	// no matter if token revoke fails
 				tokenData = null
