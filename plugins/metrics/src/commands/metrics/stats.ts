@@ -1,7 +1,7 @@
 import { clColor } from '@commercelayer/cli-core'
 import * as cliux from '@commercelayer/cli-ux'
 import { Flags } from '@oclif/core'
-import { BaseResourceCommand } from '../../base'
+import { BaseResourceCommand, formatValue } from '../../base'
 import type { MetricsOperation, MetricsOperator, MetricsQuery, MetricsQueryStats, MetricsResource } from '../../common'
 import { operatorMap, operators } from '../../common'
 import { metricsRequest } from '../../request'
@@ -89,7 +89,7 @@ export default class MetricsStats extends BaseResourceCommand {
           this.log(`  ${op.padStart(5, ' ')}: ${clColor.yellow(value[op])}`)
         })
         this.log('}')
-      } else this.log(`${func} = ${clColor.yellow(value)}`)
+      } else this.log(`${func} = ${clColor.yellow(formatValue(value))}`)
       this.log()
 
     } else await this.printResponse(response)

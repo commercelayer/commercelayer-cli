@@ -95,6 +95,13 @@ export abstract class BaseCommand extends CLCommand {
 }
 
 
+/** The value of an operator as text: some (stats, percentiles) return an object */
+export const formatValue = (value: unknown): string => {
+  if (!value || (typeof value !== 'object')) return String(value)
+  return Object.entries(value).map(([name, val]) => `${name} = ${formatValue(val)}`).join(', ')
+}
+
+
 export abstract class BaseFilterCommand extends BaseCommand { 
 
   static baseFlags = {
@@ -199,7 +206,7 @@ export abstract class BaseBreakdownCommand extends BaseResourceCommand {
     const items = data[by] || []
 
     for (const item of (items as MetricsQueryBreakdownResponse[])) {
-      this.log(`${tab}  ${item.label}: ${clColor.yellow(item.value)}`)
+      this.log(`${tab}  ${item.label}: ${clColor.yellow(formatValue(item.value))}`)
       const extraFields = Object.keys(item).filter((field: any) => !['label', 'value', 'date'].includes(String(field)))
       const nestedBreakdown = (extraFields.length > 0) ? extraFields[0] : undefined
       if (nestedBreakdown) this.printBreakdown(nestedBreakdown, item, level + 1)
