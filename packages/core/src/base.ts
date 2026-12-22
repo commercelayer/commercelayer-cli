@@ -159,6 +159,15 @@ export abstract class CLCommand extends Command {
 	}
 
 
+	/** Stops with the reason why a file can't be saved. A missing folder is created by the -X flag */
+	protected handleSaveError(error: NodeJS.ErrnoException, path: string): never {
+		const reason = (error.code === 'ENOENT')
+			? `the folder does not exist, use the flag ${clColor.cli.flag('-X')} instead of ${clColor.cli.flag('-x')} to create it`
+			: `${error.message}. Please check you have the right file system permissions`
+		this.error(`Unable to save file ${clColor.style.path(path)}: ${reason}`)
+	}
+
+
 	/**
 	 * Stops with the message of a Core API error: an unauthorized request
 	 * suggests to log in, a missing resource names it, any other error is

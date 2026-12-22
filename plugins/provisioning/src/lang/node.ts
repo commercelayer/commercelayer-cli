@@ -3,6 +3,15 @@ import type { QueryParams } from "../sdk";
 import { getOperation } from ".";
 import type { RequestData } from "./request";
 
+/** The resource sent by a create or an update, as the SDK takes it: attributes and relationships together */
+const requestResource = (request: RequestData): Record<string, unknown> | undefined => {
+	if (!request.data) return undefined
+	const { data } = typeof request.data === 'string' ? JSON.parse(request.data) : request.data
+	const relationships = Object.entries(data.relationships || {}).map(([name, rel]) => [name, (rel as { data: unknown }).data])
+	return { ...(data.id ? { id: data.id } : {}), ...data.attributes, ...Object.fromEntries(relationships) }
+}
+
+
 const buildTypescript = (
 	request: RequestData,
 	params?: QueryParams,
@@ -10,8 +19,8 @@ const buildTypescript = (
 ): string => {
 	const hasParams = params && Object.keys(params).length > 0;
 	const operation = getOperation(request);
-	const qpSuffix = operation.name === "list" ? "List" : "Retrieve";
-	const paramsImport = hasParams ? `, { QueryParams${qpSuffix} }` : "";
+	const qpSuffix = operation.name === 'list' || operation.oneToMany ? "List" : "Retrieve";
+	const paramsImport = hasParams ? `, { type QueryParams${qpSuffix} }` : "";
 
 	let ts = `import commercelayer${paramsImport} from '@commercelayer/provisioning-sdk'`;
 
@@ -24,7 +33,9 @@ const buildTypescript = (
 		ts += `\n\nconst params: QueryParams${qpSuffix} = ${clOutput.printObject(params, { color: false })}`;
 
 	const args: string[] = [];
-	if (operation.id) args.push(`'${operation.id}'`);
+	const data = requestResource(request)
+	if (data) args.push(clOutput.printObject(data, { color: false }))
+	else if (operation.id) args.push(`'${operation.id}'`)
 	if (hasParams) args.push("params");
 
 	ts += `\n\ncl.${operation.resource}.${operation.name}(${args.join(", ")}).then(console.log)`;

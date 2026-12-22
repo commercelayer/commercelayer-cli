@@ -40,15 +40,22 @@ export default class ResourcesFetch extends BaseQueryCommand {
     const path = this.fixPath(args.path, args)
     const id = args.id
 
-    // If no relationship is defined then run retrieve/list command
+    // The commands below read the arguments again: give them the cleaned path
+    const argv = [...this.argv]
+    const pathIdx = argv.indexOf(args.path)
+    // The id has replaced the placeholder, or is not needed by a relationship
     const pathNodes = path.split('/')
-    if (pathNodes.length < 3) return await GetCommand.run(this.argv, this.config)
+    const idx = id ? argv.indexOf(id, pathIdx + 1) : -1
+    if ((idx > -1) && ((pathNodes.length > 2) || args.path.includes('{'))) argv.splice(idx, 1)
 
-    // Build argv array to pass to Relationship command
-    const relArgs = [...this.argv]
-    relArgs.splice(0, id ? 2 : 1, ...pathNodes)
+    // If no relationship is defined then run retrieve/list command
+    if (pathNodes.length < 3) {
+      argv.splice(pathIdx, 1, path)
+      return await GetCommand.run(argv, this.config)
+    }
 
-    return await RelationshipCommand.run(relArgs, this.config)
+    argv.splice(pathIdx, 1, ...pathNodes)
+    return await RelationshipCommand.run(argv, this.config)
 
   }
 
@@ -57,6 +64,8 @@ export default class ResourcesFetch extends BaseQueryCommand {
 
     // Remove base URL
     if (path.startsWith('http')) path = path.substring(path.indexOf('/api/') + 4)
+    // Remove the API version (/2026-05/customers)
+    path = path.replace(/^\/?\d{4}-\d{2}\//, '')
     // Remove 'relationships' sub-path (usually part of 'self' link)
     if (path.includes('/relationships/')) path = path.replace('/relationships', '')
     // Remove leading slash

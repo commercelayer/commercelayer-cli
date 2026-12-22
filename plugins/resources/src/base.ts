@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs'
 import type { KeyVal, KeyValArray, KeyValObj, KeyValRel, KeyValSort, KeyValString, ResAttributes } from '@commercelayer/cli-core'
 import { accessTokenFlag, CLCommand, clApi, clColor, clCommand, clConfig, clFilter, clText, clUtil, domainFlag, organizationFlag } from '@commercelayer/cli-core'
 import * as cliux from '@commercelayer/cli-ux'
@@ -643,37 +642,22 @@ export abstract class BaseQueryCommand extends BaseCommand {
   }
 
 
-  protected saveOutput(output: any, flags: any): void {
+  protected async saveOutput(output: any, flags: any): Promise<void> {
+
+    let filePath: string = flags.save || flags['save-path']
 
     try {
-
-      let filePath: string = flags.save || flags['save-path']
-      if (!filePath) this.warn('Undefined output save path')
-
-      filePath = clUtil.specialFolder(filePath, flags['save-path'] as boolean)
-
+      filePath = clUtil.specialFolder(filePath, Boolean(flags['save-path']))
       const fileExport = flags.csv ? exportCsv : exportOutput
       cliux.action.start('Saving output file')
-      fileExport(output, flags, filePath)
-        .then(() => {
-          if (existsSync(filePath)) {
-            cliux.action.stop()
-            this.log(`\nCommand output saved to file ${clColor.style.path(filePath)}\n`)
-          }
-        })
-        .catch(() => {
-          cliux.action.stop(clColor.msg.error('failed'))
-          this.error(`Unable to save command output to file ${clColor.style.path(filePath)}`,
-            { suggestions: ['Please check you have the right file system permissions'] }
-          )
-        })
-
+      await fileExport(output, flags, filePath)
+      cliux.action.stop()
     } catch (error: any) {
-      if (error.code === 'ENOENT') this.warn(`Path not found ${clColor.msg.error(error.path)}: execute command with flag ${clColor.cli.flag('-X')} to force path creation`)
-      else throw error
-    } finally {
-      this.log()
+      cliux.action.stop(clColor.msg.error('failed'))
+      this.handleSaveError(error, filePath)
     }
+
+    this.log(`\nCommand output saved to file ${clColor.style.path(filePath)}\n`)
 
   }
 

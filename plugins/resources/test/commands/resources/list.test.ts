@@ -1,3 +1,6 @@
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { runCommand } from '@oclif/test'
 import { expect } from 'chai'
 import { AUTH, api, apiError, list, resource, useMockedApi } from '../../helpers'
@@ -42,5 +45,19 @@ describe('resources:list', () => {
     api().get('/api/customers').query(true).reply(401, apiError(401, 'Invalid token'))
     const ctx = await runCommand(['resources:list', 'customers', ...AUTH])
     expect(ctx.error?.message).to.match(/Invalid token/)
+  })
+
+  it('says that the folder of the output file is missing, and creates it with -X', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'cl-cli-save-'))
+    const file = join(dir, 'no', 'out.json')
+    const list1 = () => api().get('/api/customers').query(true).reply(200, list([resource('customers', 'cUs1')]))
+    list1()
+    const missing = await runCommand(['resources:list', 'customers', ...AUTH, '-x', file])
+    expect(missing.error?.message).to.match(/the folder does not exist, use the flag -X/)
+    list1()
+    const created = await runCommand(['resources:list', 'customers', ...AUTH, '-X', file])
+    if (created.error) throw created.error
+    expect(readFileSync(file, 'utf-8')).to.contain('cUs1')
+    rmSync(dir, { recursive: true, force: true })
   })
 })

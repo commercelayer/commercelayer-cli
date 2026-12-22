@@ -35,7 +35,7 @@ export default class ExportsCreate extends ExportCommand {
   static examples = [
     '$ commercelayer exports:create -t orders -f number -X <output-file-path>',
     '$ cl exp:create -t customers -i customer_subscriptions -w email_end=@test.org -X <output-file-path> --csv',
-    '$ cl export -t return -f number -X desktop/returns.json'
+    '$ cl export -t returns -f number -X desktop/returns.json'
   ]
 
   static flags = {

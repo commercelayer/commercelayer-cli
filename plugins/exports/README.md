@@ -51,7 +51,7 @@ USAGE
     |shipping_categories|shipping_method_tiers|shipping_methods|shipping_zones|sku_list_items|sku_lists|sku_options|skus
     |stock_items|stock_line_items|stock_locations|stock_reservations|stock_transfers|stores|stripe_payments|subscription
     _models|tags|tax_calculators|tax_categories|tax_rules|transactions|webhooks|wire_transfers] [-s
-    in_progress|pending|completed|interrupted]
+    in_progress|pending|completed|interrupted|failed]
 
 ARGUMENTS
   [ID]  unique id of the export to be retrieved
@@ -65,7 +65,7 @@ FLAGS
 
   -s, --status=<option>
       the export job status
-      <options: in_progress|pending|completed|interrupted>
+      <options: in_progress|pending|completed|interrupted|failed>
 
   -t, --type=<option>
       the type of resource exported
@@ -124,7 +124,7 @@ EXAMPLES
 
   $ cl exp:create -t customers -i customer_subscriptions -w email_end=@test.org -X <output-file-path> --csv
 
-  $ cl export -t return -f number -X desktop/returns.json
+  $ cl export -t returns -f number -X desktop/returns.json
 ```
 
 _See code: [src/commands/exports/create.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/exports/src/commands/exports/create.ts)_
@@ -226,7 +226,7 @@ USAGE
     |shipping_categories|shipping_method_tiers|shipping_methods|shipping_zones|sku_list_items|sku_lists|sku_options|skus
     |stock_items|stock_line_items|stock_locations|stock_reservations|stock_transfers|stores|stripe_payments|subscription
     _models|tags|tax_calculators|tax_categories|tax_rules|transactions|webhooks|wire_transfers] [-s
-    in_progress|pending|completed|interrupted]
+    in_progress|pending|completed|interrupted|failed]
 
 FLAGS
   -A, --all
@@ -237,7 +237,7 @@ FLAGS
 
   -s, --status=<option>
       the export job status
-      <options: in_progress|pending|completed|interrupted>
+      <options: in_progress|pending|completed|interrupted|failed>
 
   -t, --type=<option>
       the type of resource exported

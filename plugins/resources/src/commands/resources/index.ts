@@ -12,8 +12,6 @@ export default class ResourcesIndex extends Command {
 	static description = 'list all the available Commerce Layer API resources'
 
 	static examples = [
-		'$ cl-resources resources',
-		'$ cl-res resources',
 		'$ commercelayer resources',
 		'$ cl resources'
 	]

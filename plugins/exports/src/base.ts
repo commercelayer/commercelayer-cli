@@ -162,9 +162,7 @@ export abstract class ExportCommand extends BaseCommand {
           if (existsSync(filePath) && !flags.quiet) this.log(`Exported file saved to ${clColor.style.path(filePath)}\n`)
           return filePath
         })
-        .catch(() => this.error(`Unable to save export file ${clColor.style.path(filePath)}`,
-          { suggestions: ['Please check you have the right file system permissions'] }
-        ))
+        .catch(error => this.handleSaveError(error, filePath))
 
     } catch (error: any) {
       if (error.code === 'ENOENT') this.warn(`Path not found ${clColor.msg.error(error.path)}: execute command with flag ${clColor.cli.flag('-X')} to force path creation`)

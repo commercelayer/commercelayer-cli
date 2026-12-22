@@ -62,10 +62,6 @@ DESCRIPTION
   list all the available Commerce Layer API resources
 
 EXAMPLES
-  $ cl-resources resources
-
-  $ cl-res resources
-
   $ commercelayer resources
 
   $ cl resources

@@ -97,17 +97,12 @@ export const getFullUrl = (request: RequestData): string => {
 }
 
 
-export const getResource = (request: RequestData): string => {
-  const match = request.path.match(/\/api\/[a-z_]*/g)
-  const res = (match ? match[0] : request.path).replace('/api/', '')
-  return res
-}
-
-
-export const getRelationship = (request: RequestData): string | undefined => {
-  const i1 = request.path.indexOf('/')
-  const il = request.path.lastIndexOf('/')
-  return (i1 === il) ? undefined : request.path.substring(il + 1)
+/** The parts of the request path: /api/[version/]resource[/id[/relationship]] */
+const pathNodes = (request: RequestData): string[] => {
+  const nodes = request.path.split('/').filter(n => n)
+  if (nodes[0] === 'api') nodes.shift()
+  if (/^\d{4}-\d{2}$/.test(nodes[0] || '')) nodes.shift()
+  return nodes
 }
 
 
@@ -128,9 +123,7 @@ export const getHeaders = (request: RequestData): KeyValString => {
 
 export const getOperation = (request: RequestData): OperationData => {
 
-  const res = getResource(request)
-  const rel = getRelationship(request)
-  const id = request.path.replace(res, '').replace(rel || '', '').replace(/\//g, '')
+  const [res, id, rel] = pathNodes(request)
   const method = request.method.toLowerCase()
   const singleton = ['application', 'organization'].includes(res)
 

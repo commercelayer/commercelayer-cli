@@ -139,7 +139,7 @@ export default class ResourcesList extends Command {
         if (!flags['headers-only']) this.log(`\nRecords: ${clColor.blueBright(res.length)} of ${clOutput.formatCount(meta.recordCount, clApi.isRecordCountEstimated(meta))} | Page: ${clColor.blueBright(String(flags.page || 1))} of ${clOutput.formatCount(meta.pageCount, clApi.isRecordCountEstimated(meta))}\n`)
 
         // Save command output
-        if (flags.save || flags['save-path']) this.saveOutput(out, flags)
+        if (flags.save || flags['save-path']) await this.saveOutput(out, flags)
 
       } else this.log(clColor.italic('\nNo records found\n'))
 
