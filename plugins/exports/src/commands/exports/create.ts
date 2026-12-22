@@ -1,6 +1,6 @@
 import { clColor, clToken } from '@commercelayer/cli-core'
 import * as cliux from '@commercelayer/cli-ux'
-import type { ExportCreate, ResourceTypeLock } from '@commercelayer/sdk'
+import type { Export, ExportCreate, ResourceTypeLock } from '@commercelayer/sdk'
 import type { Interfaces } from '@oclif/core'
 import open from 'open'
 import { computeDelay, ExportCommand, Flags, notify } from '../../base'
@@ -20,6 +20,10 @@ const blindProgressBar = {
   // increment() {},
   update() {}
 }
+
+
+/** The export has reached a final status: its status and count do not change anymore */
+const isEnded = (exp: Export): boolean => ['completed', 'interrupted', 'failed'].includes(exp.status || '')
 
 
 export default class ExportsCreate extends ExportCommand {
@@ -162,15 +166,16 @@ export default class ExportsCreate extends ExportCommand {
       do {
         await cliux.wait(COUNT_POLL)
         exp = await this.cl.exports.retrieve(exp)
-      } while (((exp.records_count === null) || (exp.records_count === undefined)) && (Date.now() < countDeadline))
+        // While the export is in progress a count of 0 is provisional too
+      } while (!exp.records_count && !isEnded(exp) && (Date.now() < countDeadline))
       cliux.action.stop()
 
       this.log()
-      if (exp.records_count === 0) {
+      if ((exp.status === 'completed') && !exp.records_count) {
         this.log(clColor.italic('No records found'))
         this.exit()
       }
-      if ((exp.records_count === null) || (exp.records_count === undefined))
+      if (!exp.records_count && !isEnded(exp))
         this.error(`Export ${clColor.style.id(exp.id)} has not counted its records after ${COUNT_TIMEOUT / 1000}s: check it later with ${clColor.cli.command(`exports:details ${exp.id}`)}`)
       this.log(`Started export ${clColor.style.id(exp.id)}`)
       this.log()
@@ -189,10 +194,10 @@ export default class ExportsCreate extends ExportCommand {
         // autopaddingChar: ' '
       })
 
-      const recordsCount = exp.records_count
+      const recordsCount = exp.records_count || 0
       progressBar.start(recordsCount, 0)
    
-      while (!['completed', 'interrupted'].includes(exp.status || '')) {
+      while (!isEnded(exp)) {
         jwtData = await this.checkAccessToken(jwtData, flags)
         exp = await this.cl.exports.retrieve(exp.id)
         const current = Math.ceil((recordsCount / 100) * (exp.progress || 0))

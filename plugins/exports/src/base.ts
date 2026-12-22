@@ -83,7 +83,8 @@ export default abstract class BaseCommand extends CLCommand {
     if (!status) return ''
     switch (status.toLowerCase()) {
       case 'completed': return clColor.msg.success(status)
-      case 'interrupted': return clColor.msg.error(status)
+      case 'interrupted':
+      case 'failed': return clColor.msg.error(status)
       // case 'pending':
       // case 'in_progress':
       default: return status
