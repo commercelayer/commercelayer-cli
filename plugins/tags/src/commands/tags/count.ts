@@ -16,8 +16,8 @@ export default class TagsCount extends BaseIdCommand {
 	static description = 'count resources tagged with a specific tag'
 
 	static examples = [
-		'$ commercelayer tags:count',
-		'$ cl tags:count -t <resource-type>'
+		'$ commercelayer tags:count <tag-id>',
+		'$ cl tags:count <tag-name> -t <resource-type>'
 	]
 
 	static flags = {

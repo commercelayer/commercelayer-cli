@@ -34,9 +34,9 @@ export default class TagsAdd extends BaseCommand {
       multiple: true,
       required: true
     }),
-    create: Flags.string({
+    create: Flags.boolean({
       char: 'C',
-      description: 'create tags if doesn\'t exist'
+      description: 'create the tags that don\'t exist'
     }),
     verbose: Flags.boolean({
       char: 'v',
@@ -67,7 +67,7 @@ export default class TagsAdd extends BaseCommand {
             return t
           })
           .catch(err => {
-            if (flags.verbose) this.warn(`Error creating tag ${clColor.msg.error(tag)}: ${err.message}`)
+            if (flags.verbose) this.warn(`Error creating tag ${clColor.msg.error(tn)}: ${err.message}`)
             return undefined
           })
       }

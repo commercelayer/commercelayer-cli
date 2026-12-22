@@ -34,22 +34,23 @@ export default abstract class BaseCommand extends CLCommand {
   }
 
 
-  protected checkName(name?: string, blocking?: boolean): string | undefined {
-    const ok = name && clConfig.tags.tag_name_pattern.test(name)
-    if (!ok) (blocking ? this.error : this.warn)(`Invalid tag name: ${clColor.msg.error(name)}`)
+  /** Stops the command if the name is not valid */
+  protected checkName(name?: string): string {
+    if (!name || !clConfig.tags.tag_name_pattern.test(name)) this.error(`Invalid tag name: ${clColor.msg.error(name)}`,
+      { suggestions: ['A tag name has at most 25 characters: letters, numbers, hyphens and underscores'] }
+    )
     return name
   }
 
 
   protected filterFlagName(flag: string[]): string[] {
-    return this.filterFlagMulti(flag, this.checkName)
+    return this.filterFlagMulti(flag).map(name => this.checkName(name))
   }
 
 
-  protected filterFlagMulti(flag: string[], filter?: (s: string) => boolean | string | undefined): string[] {
+  protected filterFlagMulti(flag: string[]): string[] {
     if (!flag || (flag.length === 0)) return flag
-    const merged = flag.join(',').split(',').filter(t => ((t !== undefined) && (t !== '')))
-    return filter? merged.filter(filter) : merged
+    return flag.join(',').split(',').filter(t => ((t !== undefined) && (t !== '')))
   }
 
 
