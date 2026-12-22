@@ -55,64 +55,44 @@ const hook: Hook<'prerun'> = async function (opts) {
       }
     }
 
-    let index = -1
-    let plugin: string = ''
-    let pluginInfo: PluginRelease | undefined
-    let pluginArg: string = ''
-    let testBuild: string | undefined
+    // Every name: oclif would install from npm, as it is, any that is left unresolved
+    const names = opts.argv.filter(a => !a.startsWith('-'))
+    if (names.length === 0) this.error('No Commerce Layer CLI plugin to ' + command)
 
-    const found = opts.argv.some(a => {
+    const unknown = names.filter(n => !getPluginInfo(n) && !((command === 'install') && testBuildPlugin(n)))
+    if (unknown.length > 0) this.error(`Unknown Commerce Layer CLI plugin: ${clColor.msg.error(unknown.join(', '))}. Run '${clColor.italic(`${this.config.bin} plugins:available`)}' to get a list of all available plugins`)
 
-      index++
-      if (a.startsWith('-')) return false // ignore flags
-      if (opts.argv[index - 1] === '--tag') return false  // ignore --tag value
+    const plugins: string[] = []
 
-      pluginArg = a
+    for (const name of names) {
+
       // A test build, not released on npm: installed as it is
-      if (command === 'install') {
-        testBuild = testBuildPlugin(a)
-        if (testBuild) {
-          plugin = a
-          return true
-        }
-      }
-      const p = getPluginInfo(pluginArg)
-      if (p === undefined) this.error(`Unknown Commerce Layer CLI plugin: ${clColor.msg.error(a)}. Run '${clColor.italic(`${this.config.bin} plugins:available`)}' to get a list of all available plugins`)
-      else {
-        plugin = p.plugin
-        pluginInfo = p
+      const testBuild = (command === 'install') ? testBuildPlugin(name) : undefined
+      if (testBuild) {
+        this.log(`\nInstalling a test build of ${clColor.cli.plugin(testBuild)}, not released on npm: ${clColor.italic(name)}\n`)
+        plugins.push(name)
+        continue
       }
 
-      return true
+      const { plugin, version } = getPluginInfo(name) as PluginRelease
+      const installed = isPluginInstalled(plugin, this.config)
 
-    })
-
-
-    if (found && testBuild) this.log(`\nInstalling a test build of ${clColor.cli.plugin(testBuild)}, not released on npm: ${clColor.italic(plugin)}\n`)
-    else
-    if (found && plugin) {
-
-      let errMsg: string = ''
       // With --latest or --tag an installed plugin is installed again: the explicit move to another version (e.g. its next major)
-      if ((command === 'install') && !tagged && isPluginInstalled(plugin, this.config)) errMsg = 'Commerce Layer CLI plugin already installed'
-      else
-      if ((command === 'uninstall') && !isPluginInstalled(plugin, this.config)) errMsg = 'Commerce Layer CLI plugin not installed'
+      if ((command === 'install') && !tagged && installed) {
+        this.log(`\nCommerce Layer CLI plugin already installed: ${clColor.cli.plugin(name)}\n`)
+        this.log(`To install its latest version, a new major included, run '${clColor.italic(`${this.config.bin} plugins:install ${name} --latest`)}'\n`)
+      } else if ((command === 'uninstall') && !installed) this.log(`\nCommerce Layer CLI plugin not installed: ${clColor.cli.plugin(name)}\n`)
+      // The version is the major of the plugin table unless the user asks for another (--latest, --tag)
+      else plugins.push(tagged ? `${plugin}@${tag}` : (command === 'install') ? `${plugin}@${version}` : plugin)
 
-      if (errMsg) {
-        this.log(`\n${errMsg}: ${clColor.cli.plugin(pluginArg)}\n`)
-        if (command === 'install') this.log(`To install its latest version, a new major included, run '${clColor.italic(`${this.config.bin} plugins:install ${pluginArg} --latest`)}'\n`)
-        throw new CLIError('HOOK_EXIT')
-      } else this.log('')
+    }
 
+    if (plugins.length === 0) throw new CLIError('HOOK_EXIT')
+    this.log('')
 
-      // Set version: the major of the plugin table unless the user asks for another (--latest, --tag)
-      if (tagged) plugin = `${plugin}@${tag}`
-      else if ((command === 'install') && pluginInfo) plugin = `${plugin}@${pluginInfo.version}`
+    // Overwrite the plugin short names with their full names
+    opts.argv.splice(0, opts.argv.length, ...plugins, ...opts.argv.filter(a => a.startsWith('-')))
 
-      // Overwrite plugin short name whith its full name
-      opts.argv[index] = plugin
-
-    } else this.error('No Commerce Layer CLI plugin to ' + command)
 
   }
 
