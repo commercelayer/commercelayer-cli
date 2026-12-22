@@ -92,4 +92,25 @@ describe('cleanups:create', () => {
     const ctx = await runCommand(['cleanups:create', '-o', ORG, '--accessToken', token('sales_channel'), '-t', 'skus', '--blind'])
     expect(ctx.error?.message).to.match(/Invalid application kind: sales_channel/)
   })
+
+  it('sends the whole value of a filter that contains an =', async () => {
+    application()
+    api()
+      .get('/api/skus')
+      .query((q) => q['filter[q][name_start]'] === 'del=OLD')
+      .reply(200, { ...list([resource('skus', 'sku1')]), meta: { record_count: 1, page_count: 1 } })
+    const scope = api()
+      .post('/api/cleanups', (body) => body.data.attributes.filters.name_start === 'del=OLD')
+      .reply(201, single(cleanup('cLn9', { status: 'pending' })))
+    const ctx = await runCommand(['cleanups:create', ...AUTH, '-t', 'skus', '-w', 'name_start=del=OLD', '--blind'])
+    if (ctx.error) throw ctx.error
+    expect(scope.isDone(), 'cleanup created').to.equal(true)
+  })
+
+  // Only the token check is mocked: it must stop before listing or deleting anything
+  it('stops on two filters in the same flag', async () => {
+    application()
+    const ctx = await runCommand(['cleanups:create', ...AUTH, '-t', 'skus', '-w', 'code_not_start=KEEP,reference_origin_eq=OLD', '--blind'])
+    expect(ctx.error?.message).to.match(/Two filters in the same flag/)
+  })
 })

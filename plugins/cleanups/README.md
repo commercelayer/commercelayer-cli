@@ -70,7 +70,7 @@ FLAGS
   -b, --blind                                       execute in blind mode without showing the progress monitor
   -q, --quiet                                       execute command without showing warning messages
   -t, --type=bundles|coupons|gift_cards|prices|...  (required) the type of resource to clean up
-  -w, --where=<value>...                            comma separated list of query filters
+  -w, --where=<value>...                            query filter predicate=value (repeatable)
 
 DESCRIPTION
   create a new cleanup

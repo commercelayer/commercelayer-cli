@@ -185,7 +185,7 @@ FLAGS
   -p, --page=<value>        page number
   -s, --sort=<value>...     define results ordering
   -u, --unformatted         print unformatted JSON output
-  -w, --where=<value>...    comma separated list of query filters
+  -w, --where=<value>...    query filter predicate=value (repeatable)
 
 DOCUMENTATION FLAGS
   -l, --lang=<option>  show the CLI command in the specified language syntax
@@ -240,7 +240,7 @@ FLAGS
   -p, --page=<value>        page number
   -s, --sort=<value>...     define results ordering
   -u, --unformatted         print unformatted JSON output
-  -w, --where=<value>...    comma separated list of query filters
+  -w, --where=<value>...    query filter predicate=value (repeatable)
 
 DOCUMENTATION FLAGS
   -l, --lang=<option>  show the CLI command in the specified language syntax
@@ -293,7 +293,7 @@ FLAGS
   -p, --page=<value>        page number
   -s, --sort=<value>...     define results ordering
   -u, --unformatted         print unformatted JSON output
-  -w, --where=<value>...    comma separated list of query filters
+  -w, --where=<value>...    query filter predicate=value (repeatable)
 
 DOCUMENTATION FLAGS
   -l, --lang=<option>  show the CLI command in the specified language syntax
