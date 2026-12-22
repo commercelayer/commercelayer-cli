@@ -101,6 +101,12 @@ export default class CleanupsList extends Command {
 			}
 			cliux.action.stop()
 
+			// The last page can go over the limit
+			if (flags.limit && (tableData.length > flags.limit)) {
+				tableData.length = flags.limit
+				itemCount = flags.limit
+			}
+
 			this.log()
 
 			if (tableData?.length) {
