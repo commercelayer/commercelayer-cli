@@ -110,24 +110,27 @@ export { aliasExists, checkAlias, deleteArgsFile, loadCommandData, readCommandAr
 
 
 
+/**
+ * Adds the saved arguments to those of the command. Includes and fields are
+ * joined; a filter, sort or page of the command replaces the saved one
+ */
 export const mergeCommandParams = (params: QueryParams, saved: QueryParams): void => {
 
-  const include = saved.include || []
-  if (params.include) params.include.forEach(i => {
-    if (!include.includes(i)) include.push(i)
-  })
+  const include = [...new Set([...(saved.include || []), ...(params.include || [])])]
 
-  const fields = saved.fields || {}
-  if (params.fields) Object.entries(params.fields).forEach(([k, v]) => { Object.assign((fields as KeyValArray)[k] || {}, v) })
+  const fields: KeyValArray = {}
+  for (const source of [saved.fields, params.fields]) {
+    for (const [type, names] of Object.entries((source || {}) as KeyValArray)) fields[type] = [...new Set([...(fields[type] || []), ...names])]
+  }
 
   const sl = saved as QueryParamsList
   const pl = params as QueryParamsList
 
-  const sort = (sl.sort || {}) as KeyValSort
-  if (pl.sort) Object.entries(pl.sort).forEach(([k, v]) => { Object.assign(sort[k] || {}, v) })
+  // The sort fields of the command come first: the first one is the main order
+  const sort: KeyValSort = { ...(pl.sort as KeyValSort) }
+  for (const [field, direction] of Object.entries((sl.sort || {}) as KeyValSort)) sort[field] ??= direction
 
-  const filters = sl.filters || {}
-  if (pl.filters) Object.entries(pl.filters).forEach(([k, v]) => { Object.assign(filters[k] || {}, v) })
+  const filters = { ...sl.filters, ...pl.filters }
 
   const pageSize = pl.pageSize || sl.pageSize
 

@@ -15,13 +15,13 @@ const analyzeItem = (
 ): Set<string> => {
 	const keys = new Set<string>()
 
-	if (item)
+	if (item !== undefined)
 		if (Array.isArray(item)) {
 			for (const i of item) {
 				const ks = analyzeItem(name, i, flags)
 				ks.forEach((k) => { keys.add(k) })
 			}
-		} else if (typeof item === "object") {
+		} else if (item && typeof item === "object") {
 			const type = (item as { type: string }).type
 			const fields: string[] = []
 			flags.fields.forEach((f: string) => {
@@ -39,12 +39,16 @@ const analyzeItem = (
 				ks.forEach((k) => { keys.add(k) })
 			}
 		} else if (name && name !== "type" && !name.endsWith(".type")) {
+			// Any value, also null, false, 0 or empty text, needs its column
 			// 'type' field can't be included in CLI filter but is always included in API response
 			keys.add(name)
 		}
 
 	return keys
 }
+
+/** An object that is null in some records (customer) is already in the columns of its fields (customer.email) */
+const isParent = (key: string, keys: Set<string>): boolean => [...keys].some((k) => k.startsWith(`${key}.`))
 
 const exportCsv = async (
 	output: any,
@@ -65,7 +69,7 @@ const exportCsv = async (
 
 	// Include fields
 	const keys = analyzeItem(undefined, output, flags)
-	const includeKeys = [...keys].map((k) => {
+	const includeKeys = [...keys].filter((k) => !isParent(k, keys)).map((k) => {
 		return { field: k, title: header[k] || k }
 	})
 
