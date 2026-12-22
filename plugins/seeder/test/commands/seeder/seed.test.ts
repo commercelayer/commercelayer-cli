@@ -68,7 +68,7 @@ describe('seeder:seed', () => {
       .post('/api/shipping_categories')
       .reply(422, apiError(422, 'Invalid name', 'name - has already been taken'))
     const ctx = await runCommand(['seeder:seed', ...AUTH, ...MODEL])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout).to.contain('Data seeding not completed')
     expect(nock.pendingMocks()).to.deep.equal([])
   })
@@ -80,7 +80,7 @@ describe('seeder:seed', () => {
     byReference(scope, 'skus', 'SKU_ORPHAN')
     byReference(scope, 'shipping_categories', 'SC_GHOST')
     const ctx = await runCommand(['seeder:seed', ...AUTH, ...model('orphan_model'), '-k'])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout + ctx.stderr).to.contain('Unable to find resource of type shipping_categories with reference SC_GHOST')
     expect(ctx.stdout).to.contain('Data seeding not completed')
     expect(nock.pendingMocks()).to.deep.equal([])

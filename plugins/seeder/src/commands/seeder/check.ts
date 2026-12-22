@@ -42,6 +42,8 @@ export default class SeederCheck extends Command {
 
     this.log()
 
+    let failed = false
+
     try {
 
       // Initialize OpenAPI schema
@@ -67,12 +69,17 @@ export default class SeederCheck extends Command {
       // Execute tasks
       await tasks.run()
         .then(() => { this.log(`\n${clColor.msg.success.bold('SUCCESS')} - Data check completed! ${clText.symbols.check.bkgGreen}`) })
-        .catch(() => { this.log(`\n${clColor.msg.error.bold('ERROR')} - Data check completed with errors`) })
+        .catch(() => {
+          failed = true
+          this.log(`\n${clColor.msg.error.bold('ERROR')} - Data check completed with errors`)
+        })
         .finally(() => { this.log() })
 
     } catch (error) {
       this.error((error as Error).message)
     }
+
+    if (failed) this.exit(1)
 
   }
 

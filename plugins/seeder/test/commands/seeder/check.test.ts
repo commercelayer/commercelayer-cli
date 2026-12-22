@@ -20,7 +20,7 @@ describe('seeder:check', () => {
     this.timeout(20000)
     await mockOpenApiSchema()
     const ctx = await runCommand(['seeder:check', '-u', join(__dirname, '..', '..', 'fixtures', 'model'), '-b', 'custom', '-n', 'broken_model'])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout + ctx.stderr).to.contain('Data check completed with errors')
   })
 
@@ -34,7 +34,7 @@ describe('seeder:check', () => {
   it('reports a related resource created after the resource with -r', async () => {
     mockOpenApiSchema()
     const ctx = await runCommand(['seeder:check', ...model('wrong_order_model'), '-r'])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout + ctx.stderr).to.contain('Resource shipping_categories.SC1 must be created before resource skus.SKU1')
     expect(ctx.stdout).to.contain('Data check completed with errors')
   })
@@ -49,7 +49,7 @@ describe('seeder:check', () => {
   it('reports a related resource missing from the data files with -r', async () => {
     mockOpenApiSchema()
     const ctx = await runCommand(['seeder:check', ...model('orphan_model'), '-r'])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout + ctx.stderr).to.contain('Resource of type shipping_categories and reference SC_GHOST not found')
     expect(ctx.stdout).to.contain('Data check completed with errors')
   })
@@ -57,7 +57,7 @@ describe('seeder:check', () => {
   it('reports a reference key missing from the data file', async () => {
     mockOpenApiSchema()
     const ctx = await runCommand(['seeder:check', ...model('missing_key_model')])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout + ctx.stderr).to.contain('Resource not found in skus file: SKU_NOPE')
     expect(ctx.stdout).to.contain('Data check completed with errors')
   })
@@ -65,7 +65,7 @@ describe('seeder:check', () => {
   it('reports an invalid resource type', async () => {
     mockOpenApiSchema()
     const ctx = await runCommand(['seeder:check', ...model('invalid_type_model')])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout + ctx.stderr).to.contain('Invalid resource type: spaceships')
     expect(ctx.stdout).to.contain('Data check completed with errors')
   })

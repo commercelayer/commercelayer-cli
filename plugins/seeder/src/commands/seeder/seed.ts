@@ -78,6 +78,8 @@ export default class SeederSeed extends Command {
     const name = this.modelNameCheck(flags)
 
 
+    let failed = false
+
     try {
 
       const tokenInfo = clToken.decodeAccessToken(accessToken)
@@ -128,12 +130,17 @@ export default class SeederSeed extends Command {
       // Execute tasks
       await tasks.run()
         .then(() => { this.log(`\n${clColor.msg.success.bold('SUCCESS')} - Data seeding completed! ${clText.symbols.check.bkgGreen}`) })
-        .catch(() => { this.log(`\n${clColor.msg.error.bold('ERROR')} - Data seeding not completed, correct errors and rerun the ${clColor.cli.command('seed')} command`) })
+        .catch(() => {
+          failed = true
+          this.log(`\n${clColor.msg.error.bold('ERROR')} - Data seeding not completed, correct errors and rerun the ${clColor.cli.command('seed')} command`)
+        })
         .finally(() => { this.log() })
 
     } catch (error) {
       this.error((error as Error).message)
     }
+
+    if (failed) this.exit(1)
 
   }
 

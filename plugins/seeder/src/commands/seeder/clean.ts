@@ -59,6 +59,8 @@ export default class SeederClean extends Command {
 
     this.log()
 
+    let failed = false
+
     try {
 
       // Read business model data
@@ -95,12 +97,17 @@ export default class SeederClean extends Command {
       // Execute tasks
       await tasks.run()
         .then(() => { this.log(`\n${clColor.msg.success.bold('SUCCESS')} - Data cleaning completed! ${clText.symbols.check.bkgGreen}`) })
-        .catch(() => { this.log(`\n${clColor.msg.error.bold('ERROR')} - Data cleaning not completed, correct errors and rerun the ${clColor.cli.command('clean')} command`) })
+        .catch(() => {
+          failed = true
+          this.log(`\n${clColor.msg.error.bold('ERROR')} - Data cleaning not completed, correct errors and rerun the ${clColor.cli.command('clean')} command`)
+        })
         .finally(() => { this.log() })
 
     } catch (error) {
       this.error((error as Error).message)
     }
+
+    if (failed) this.exit(1)
 
   }
 
