@@ -209,16 +209,21 @@ export default class ImportsCreate extends Command {
 
       if (monitor) {
         let withErrors = false
+        const failed: Error[] = []
         for (const batch of batches) {
           if (multiBatch) this.log(`\nProcessing batch # ${clColor.yellowBright(String(batch.batch_number))} of ${clColor.yellowBright(String(batch.total_batches))}...`)
           this.monitor = Monitor.create(batch.items_count, clUtil.log)
-          const impOk = await this.parallelizeImports(batch.chunks, monitor)
-          withErrors ||= !impOk
+          const result = await this.parallelizeImports(batch.chunks, monitor)
+          withErrors ||= !result.ok
+          failed.push(...result.failed)
         }
 
         this.log(`\n${clColor.reset('Import of')} ${clColor.yellowBright(String(inputsLength))} ${humanized} completed${withErrors ? ' with errors' : ''}.`)
+        if (failed.length > 0) this.reportFailed(failed, chunks.length, flags)
+        if (withErrors) this.exit(1)
       } else {
-        await this.parallelizeImports(chunks, monitor)
+        const { failed } = await this.parallelizeImports(chunks, monitor)
+        if (failed.length > 0) this.reportFailed(failed, chunks.length, flags)
         this.log(`\nThe import of ${clColor.yellowBright(String(inputsLength))} ${resource} has been started`)
       }
 
@@ -244,7 +249,15 @@ export default class ImportsCreate extends Command {
   }
 
 
-  private async parallelizeImports(chunks: Chunk[], monitor: boolean): Promise<boolean> {
+  /** Stops with the error of the first import that failed, and says how many did */
+  private reportFailed(failed: Error[], total: number, flags: any): never {
+    this.log(`\n${clColor.msg.error(`${failed.length} of ${total} imports failed`)}\n`)
+    return this.handleError(failed[0], flags)
+  }
+
+
+  /** Runs the imports of the chunks: failed has the errors of those not created, or lost while monitored */
+  private async parallelizeImports(chunks: Chunk[], monitor: boolean): Promise<{ ok: boolean; failed: Error[] }> {
 
     const imports: Array<Promise<Import>> = []
 
@@ -255,13 +268,13 @@ export default class ImportsCreate extends Command {
       if (imp) imports.push(imp)
     }
 
-    if (monitor && this.monitor) {
-      const results = await Promise.allSettled(imports)
-      this.monitor.stop()
-      return !results.some((r: any) => ((r.value === undefined) || (r.value.status === 'interrupted') || (r.value.errors_count > 0) || (r.status === 'rejected')))
-    }
+    const results = await Promise.allSettled(imports)
+    if (monitor && this.monitor) this.monitor.stop()
 
-    return true
+    return {
+      ok: results.every(r => (r.status === 'fulfilled') && (r.value.status !== 'interrupted') && !r.value.errors_count),
+      failed: results.filter(r => r.status === 'rejected').map(r => r.reason as Error),
+    }
 
   }
 
@@ -306,7 +319,8 @@ export default class ImportsCreate extends Command {
             if (this.cl.isApiError(error) && (error.status === 429)) {
               if (imp?.status) barValue = this.monitor.updateBar(bar, barValue, { status: clColor.cyanBright(imp.status) })
               await clUtil.sleep(ERROR_429_DELAY)
-            }
+            // Any other request error is permanent (e.g. the token has expired): asking again would never end
+            } else if (this.cl.isApiError(error) && error.status && (error.status >= 400) && (error.status < 500)) throw error
           })
 
           if (tmp) {
@@ -330,9 +344,7 @@ export default class ImportsCreate extends Command {
       return imp
 
     }).catch(async error => {
-      console.log(error)
-      this.monitor.updateBar(bar, undefined, { message: this.monitor.message(/* error.message || */'Error', 'error') })
-      // console.log(error)
+      if (monitor && this.monitor && bar) this.monitor.updateBar(bar, undefined, { message: this.monitor.message(/* error.message || */'Error', 'error') })
       return Promise.reject(error)
     })
 
