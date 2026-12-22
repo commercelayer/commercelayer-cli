@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runCommand } from '@oclif/test'
 import { expect } from 'chai'
-import { AUTH, api, resource, single, useMockedApi } from '../../helpers'
+import { AUTH, api, apiError, resource, single, useMockedApi, versionedApi } from '../../helpers'
 
 const attributes = { email: 'jane@example.com' }
 
@@ -59,5 +59,24 @@ describe('resources: --data file', () => {
   it('rejects an update from a file with another id', async () => {
     const ctx = await update({ data: { type: 'customers', id: 'cUs2', attributes } })
     expect(ctx.error?.message).to.match(/contains the resource with id cUs2, but the command is for cUs1/)
+  })
+
+  it('shows the errors of the API', async () => {
+    const error = apiError(422, 'Validation error', 'email - is invalid')
+    api().post('/api/customers').reply(422, error).patch('/api/customers/cUs1').reply(422, error)
+    expect((await create({ attributes })).error?.message).to.match(/email - is invalid/)
+    expect((await update({ attributes })).error?.message).to.match(/email - is invalid/)
+  })
+
+  it('shows the status of an error that is not JSON', async () => {
+    api().post('/api/customers').reply(502, '<html></html>')
+    expect((await create({ attributes })).error?.message).to.match(/Bad Gateway/)
+  })
+
+  it('calls the version of the API of the other requests', async () => {
+    const reply = single(resource('customers', 'cUs1', attributes))
+    const scope = versionedApi().post('/api/2026-05/customers').reply(201, reply).patch('/api/2026-05/customers/cUs1').reply(200, reply)
+    for (const ctx of [await create({ attributes }), await update({ attributes })]) if (ctx.error) throw ctx.error
+    expect(scope.isDone()).to.equal(true)
   })
 })

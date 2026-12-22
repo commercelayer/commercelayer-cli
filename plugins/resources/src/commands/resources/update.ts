@@ -101,7 +101,7 @@ export default class ResourcesUpdate extends Command {
 
         const rawData = this.readResourceFile(dataPath, resource.api, id)
 
-        const rawRes = await clApi.request.raw({ operation: clApi.Operation.Update, baseUrl, accessToken, resource: resource.api }, rawData, id)
+        const rawRes = await clApi.request.raw({ operation: clApi.Operation.Update, baseUrl, accessToken, resource: resource.api, apiVersion: clApi.apiVersion(flags) }, rawData, id)
 
         const out = flags.raw ? rawRes : clApi.response.denormalize(rawRes)
         this.printOutput(out, flags)
@@ -110,7 +110,7 @@ export default class ResourcesUpdate extends Command {
         return out
 
       } catch (error) {
-        this.printError(error)
+        this.printError(error, flags, args)
       }
     }
 
