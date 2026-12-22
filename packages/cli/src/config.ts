@@ -1,9 +1,10 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, unlinkSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { type AccessToken, type AppInfo, type AppKey, clApi, clConfig } from '@commercelayer/cli-core'
 import type { Interfaces } from '@oclif/core'
 import Configstore from 'configstore'
+import { privateDir, writePrivateFile } from './private'
 
 type Config = Interfaces.Config
 
@@ -35,7 +36,7 @@ const appsDirExists = (config: Config): boolean => {
 }
 
 const appsDirCreate = (config: Config): void => {
-	mkdirSync(appsDir(config), { recursive: true })
+	privateDir(appsDir(config))
 }
 
 
@@ -62,7 +63,7 @@ const tokenFileExists = (config: Config, app: AppKey): boolean => {
 const writeConfigFile = (config: Config, app: AppInfo): void => {
 	const filePath = configFilePath(config, app)
 	try {
-		writeFileSync(filePath, JSON.stringify(app, null, 4))
+		writePrivateFile(filePath, JSON.stringify(app, null, 4))
 	} catch (err: any) {
 		throw new Error(`Error saving config file: ${err.message}`)
 	}
@@ -71,7 +72,7 @@ const writeConfigFile = (config: Config, app: AppInfo): void => {
 const writeTokenFile = (config: Config, app: AppKey, token: any): void => {
 	const filePath = tokenFilePath(config, app)
 	try {
-		writeFileSync(filePath, JSON.stringify(token, null, 4))
+		writePrivateFile(filePath, JSON.stringify(token, null, 4))
 	} catch (err: any) {
 		throw new Error(`Error saving access token: ${err.message}`)
 	}
@@ -168,7 +169,7 @@ const filterApplications = (config: Config, flags: any): AppInfo[] => {
 		if (mode && (mode !== app.mode)) return false
 		if (flags.id && (flags.id !== app.id)) return false
 		if (flags.alias && (flags.alias !== app.alias)) return false
-		if (flags.api && (flags.api !== app.api)) return false
+		if (flags.api && (flags.api !== (app.api || 'core'))) return false
 
 		return true
 

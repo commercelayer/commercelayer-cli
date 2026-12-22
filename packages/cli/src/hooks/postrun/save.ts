@@ -1,8 +1,9 @@
-import { appendFileSync, existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Hook } from '@oclif/core'
 import kebabCase from 'lodash.kebabcase'
 import { ConfigParams, configParam } from '../../config'
+import { maskArgs, maskResult, maskSavedSecrets, privateDir, writePrivateFile } from '../../private'
 
 
 const hook: Hook<'postrun'> = async function (opts) {
@@ -11,17 +12,23 @@ const hook: Hook<'postrun'> = async function (opts) {
   if (opts.Command.id?.toLowerCase().endsWith('noc')) return
   if (opts.Command.name?.toLowerCase().endsWith('noc')) return
 
+  const saveDir = join(opts.config.dataDir, 'results')
+  const commDir = join(opts.config.dataDir, 'commands')
+
+  if (opts.result || existsSync(saveDir)) privateDir(saveDir)
+  privateDir(commDir)
+  // The applications saved by an older CLI are readable by other users
+  const appsDir = join(opts.config.configDir, 'applications')
+  if (existsSync(appsDir)) privateDir(appsDir)
+  maskSavedSecrets(commDir, saveDir)
+
   // Save last results
   if (opts.result) {
-
-    const saveDir = join(opts.config.dataDir, 'results')
-    if (!existsSync(saveDir)) mkdirSync(saveDir, { recursive: true })
 
     const filePath = join(saveDir, kebabCase(opts.Command.name) + '.last.json')
 
     try {
-      const data = JSON.stringify(opts.result, null, 4)
-      writeFileSync(filePath, data)
+      writePrivateFile(filePath, maskResult(opts.result))
     } catch (_error) {
       this.warn(`Error saving ouput for command ${opts.Command.name}`)
     }
@@ -32,16 +39,13 @@ const hook: Hook<'postrun'> = async function (opts) {
   // Save last command
   if (opts.argv && (opts.argv.length > 0)) {
 
-    const commDir = join(opts.config.dataDir, 'commands')
-    if (!existsSync(commDir)) mkdirSync(commDir, { recursive: true })
-
     const tstamp = new Date().toISOString()
     const date = tstamp.substring(0, tstamp.indexOf('T'))
 
     const filePath = join(commDir, date + '_command.list')
-    const data = ['>', opts.Command.id, ...opts.argv]
+    const data = ['>', opts.Command.id, ...maskArgs(opts.argv, opts.Command)]
 
-    appendFileSync(filePath, `${data.join(' ')}\n`)
+    writePrivateFile(filePath, `${data.join(' ')}\n`, { append: true })
 
     deleteOldFiles(commDir)
 
