@@ -16,17 +16,21 @@ export const linkStatus = (status?: Link['status']): string => {
 }
 
 
+/** The time zone at the end of a date and time: Z, +02:00 */
+export const TIME_ZONE = /(Z|[+-]\d{2}:\d{2})$/i
+
+
 export const fillUTCDate = (date: string): string => {
   const parsed = Date.parse(date)
   if (Number.isNaN(parsed)) throw new Error('Invalid date: ' + date)
+  if (TIME_ZONE.test(date)) return date	// already complete
   switch (date.length) {
     case 4: return fillUTCDate(date + '-01')
     case 7: return fillUTCDate(date + '-01')
     case 10: return fillUTCDate(date + 'T00:00')
     case 16: return fillUTCDate(date + ':00')
     case 19: return fillUTCDate(date + '.000Z')
-    case 20: return fillUTCDate(date + '000Z')
-    default: return date.endsWith('Z') ? date : fillUTCDate(date + 'Z')
+    default: return fillUTCDate(date + 'Z')
   }
 }
 
