@@ -20,7 +20,7 @@ export default class LinksList extends BaseCommand {
 	static examples = [
 		'$ commercelayer links',
 		'$ cl links:list -A',
-		'$ cl links --status=pending',
+		'$ cl links:list -n <link-name>',
 	]
 
 	static help: 'help for command links:list'

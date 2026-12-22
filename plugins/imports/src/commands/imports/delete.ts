@@ -11,8 +11,8 @@ export default class ImportsDelete extends Command {
 	static aliases = ['imp:delete']
 
 	static examples = [
-		'$ commercelayer imports:delete <import-id>>',
-		'$ cl imp:delete <import-id>>',
+		'$ commercelayer imports:delete <import-id>',
+		'$ cl imp:delete <import-id>',
 	]
 
 

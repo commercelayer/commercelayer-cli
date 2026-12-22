@@ -244,7 +244,7 @@ EXAMPLES
 
   $ cl links:list -A
 
-  $ cl links --status=pending
+  $ cl links:list -n <link-name>
 
 FLAG DESCRIPTIONS
   -e, --expires=<value>...  the link's expiration date and time
