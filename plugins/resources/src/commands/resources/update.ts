@@ -99,11 +99,7 @@ export default class ResourcesUpdate extends Command {
         const accessToken = flags.accessToken
         const dataPath = clUtil.specialFolder(flags.data)
 
-        const rawData = clApi.request.readDataFile(dataPath)
-
-        if (!rawData?.data) this.error('Empty data file')
-        if (!rawData.data.type) rawData.data.type = resource.api
-        if (!rawData.data.id) rawData.data.id = id
+        const rawData = this.readResourceFile(dataPath, resource.api, id)
 
         const rawRes = await clApi.request.raw({ operation: clApi.Operation.Update, baseUrl, accessToken, resource: resource.api }, rawData, id)
 

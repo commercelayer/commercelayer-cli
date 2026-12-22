@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import type { KeyVal, KeyValArray, KeyValObj, KeyValRel, KeyValSort, KeyValString, ResAttributes } from '@commercelayer/cli-core'
-import { accessTokenFlag, CLCommand, clColor, clCommand, clConfig, clFilter, clText, clUtil, domainFlag, organizationFlag } from '@commercelayer/cli-core'
+import { accessTokenFlag, CLCommand, clApi, clColor, clCommand, clConfig, clFilter, clText, clUtil, domainFlag, organizationFlag } from '@commercelayer/cli-core'
 import * as cliux from '@commercelayer/cli-ux'
 import type { ApiVersion, CommerceLayerClient, QueryParams, QueryParamsRetrieve, ResourceId, ResourceType, ResourceTypeLock } from '@commercelayer/sdk'
 import commercelayer, { CommerceLayerStatic } from '@commercelayer/sdk'
@@ -73,6 +73,25 @@ export abstract class BaseCommand extends CLCommand {
       { suggestions: [`Execute command ${clColor.style.command('resources')} to get a list of all available CLI resources`] }
     )
     return resource
+  }
+
+
+  /**
+   * The request body in a data file: { data: { type, id, attributes } } or just
+   * { attributes }. A missing type or id is the one of the command, a different
+   * one is an error: the file is probably meant for another resource
+   */
+  protected readResourceFile(path: string, type: string, id?: string): any {
+    const body = clApi.request.readDataFile(path)
+    if (!body?.data) this.error('Empty data file')
+    const { data } = body
+    if (data.type && (data.type !== type))
+      this.error(`The data file contains a resource of type ${clColor.msg.error(data.type)}, but the command is for ${clColor.style.resource(type)}`)
+    if (id && data.id && (data.id !== id))
+      this.error(`The data file contains the resource with id ${clColor.msg.error(data.id)}, but the command is for ${clColor.style.id(id)}`)
+    if (!data.type) data.type = type
+    if (id && !data.id) data.id = id
+    return body
   }
 
 
