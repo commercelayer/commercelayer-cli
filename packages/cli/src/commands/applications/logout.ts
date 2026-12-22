@@ -1,5 +1,6 @@
 import { clApplication, clColor, clToken } from '@commercelayer/cli-core'
 import Command, { cliux, Flags } from '../../base'
+import { isTokenRevocable } from '../../common'
 import clicfg, { ConfigParams, configFileExists, currentApplication, deleteConfigFile, deleteTokenFile, readConfigFile, readTokenFile, tokenFileExists } from '../../config'
 
 
@@ -41,8 +42,10 @@ export default class ApplicationsLogout extends Command {
           if (flags.revoke) {
             const configData = readConfigFile(this.config, app)
             const tokenData = readTokenFile(this.config, app)
-            await clToken.revokeAccessToken(configData, tokenData.accessToken)
-            this.log('\nCurrent access token has been revoked')
+            if (isTokenRevocable(configData, tokenData.accessToken)) {
+              await clToken.revokeAccessToken(configData, tokenData.accessToken)
+              this.log('\nCurrent access token has been revoked')
+            } else this.log(`\n${clColor.italic('The access token of a sales channel without a customer cannot be revoked: it expires on its own')}`)
           }
 
           deleteTokenFile(this.config, app)
