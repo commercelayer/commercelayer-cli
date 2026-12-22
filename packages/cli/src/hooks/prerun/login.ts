@@ -77,24 +77,30 @@ const hook: Hook<'prerun'> = async function (opts) {
 	// Check command flags
 	const _flags = clCommand.allFlags(opts.Command)
 
-	const ffIdx = Math.max(opts.argv.findIndex(arg => !arg.startsWith('-'))+1, opts.argv.findIndex(arg => arg.startsWith('-')))
+	// Whether the user has passed a flag, in any form: --name value, --name=value, -c value, -cvalue
+	const passed = (name: string): boolean => {
+		const char = _flags[name]?.char
+		return opts.argv.some(arg => (arg === `--${name}`) || arg.startsWith(`--${name}=`) || (char && arg.startsWith(`-${char}`)))
+	}
 
-	// Add to command line args application info read from config file
-	if (_flags.organization && configData.slug) opts.argv.splice(ffIdx, 0, '--organization=' + configData.slug)
-	if (_flags.domain && configData.domain) opts.argv.splice(ffIdx, 0, '--domain=' + configData.domain)
-	if (_flags['api-version'] && configData.apiVersion) opts.argv.splice(ffIdx, 0, '--api-version=' + configData.apiVersion)
+	// Add to command line args application info read from config file, unless passed by the user.
+	// At the end: in the middle they would split the values of a flag that accepts many (-n one two)
+	const addFlag = (name: string, value?: string): void => {
+		if (_flags[name] && value && !passed(name)) opts.argv.push(`--${name}=${value}`)
+	}
+
+	addFlag('organization', configData.slug)
+	addFlag('domain', configData.domain)
+	addFlag('api-version', configData.apiVersion)
 
 	// If command requires clientId and clientSecret (or scope) add them to the command line arguments
-	if (_flags.clientId && configData.clientId) opts.argv.splice(ffIdx, 0, '--clientId=' + configData.clientId)
-	if (_flags.clientSecret && configData.clientSecret) opts.argv.splice(ffIdx, 0, '--clientSecret=' + configData.clientSecret)
+	addFlag('clientId', configData.clientId)
+	addFlag('clientSecret', configData.clientSecret)
 
-	const scope = clApplication.arrayScope(configData.scope)
-	if (_flags.scope && (scope.length > 0)) opts.argv.splice(ffIdx, 0, scope.map(s => `--scope=${s}`).join(' '))
+	if (_flags.scope && !passed('scope')) opts.argv.push(...clApplication.arrayScope(configData.scope).map(s => `--scope=${s}`))
 
 
-	const atFlag = clCommand.findLongStringFlag(opts.argv, 'accessToken')
-
-	if (!atFlag && _flags.accessToken) { // accessToken not passed in comman line but required by the command
+	if (_flags.accessToken && !passed('accessToken')) { // accessToken not passed in comman line but required by the command
 
 		let tokenData = null
 		let refresh = false
