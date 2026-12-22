@@ -2,6 +2,7 @@ import { clColor } from '@commercelayer/cli-core'
 import inquirer from 'inquirer'
 import Command from '../../base'
 import exec from '../../exec'
+import { promptValue } from '../../prompt'
 import { type ActionType, triggers } from '../../triggers'
 
 
@@ -24,10 +25,11 @@ export default class OrdersIndex extends Command {
     const id = args.id
 
     const action = await promptAction(id)
+    const value = await promptValue(triggers[action])
 
     const fields = [] as string[] // ['id', 'status', 'payment_status', 'fulfillment_status', 'customer_email']
 
-    const res = await exec(id, action, flags, fields)
+    const res = await exec(id, action, { ...flags, value }, fields)
 
     this.log()
     this.printOutput(res, flags)

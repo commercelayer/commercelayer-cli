@@ -11,9 +11,9 @@ describe('shipment:remove_tags', () => {
     api()
       .get('/api/shipments/rEs1')
       .reply(200, single(resource('shipments', 'rEs1')))
-      .patch('/api/shipments/rEs1', (body) => body.data.attributes._remove_tags === true)
+      .patch('/api/shipments/rEs1', (body) => body.data.attributes._remove_tags === 'vAlUe1')
       .reply(200, single(resource('shipments', 'rEs1')))
-    const ctx = await runCommand(['shipment:remove_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['shipment:remove_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action remove_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

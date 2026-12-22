@@ -7,6 +7,7 @@ export const triggers: Record<string, Trigger> = {
   refresh: {
       action: 'refresh',
       trigger: '_refresh',
+      type: 'boolean',
       description: 'Send this attribute if you want to refresh all the pending transactions, can be used as webhooks fallback logic.',
     },
 }

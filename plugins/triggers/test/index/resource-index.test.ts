@@ -26,4 +26,32 @@ describe('<resource> index commands', () => {
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action refresh executed without errors')
   })
+
+  it('asks the value of a trigger that needs one', async () => {
+    inquirer.prompt = (async ([question]: Array<{ name: string }>) => (question.name === 'trigger' ? { trigger: 'balance_change_cents' } : { value: '-500' })) as unknown as typeof inquirer.prompt
+    const scope = api()
+      .get('/api/gift_cards/rEs1')
+      .reply(200, single(resource('gift_cards', 'rEs1')))
+      .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._balance_change_cents === -500)
+      .reply(200, single(resource('gift_cards', 'rEs1')))
+    const ctx = await runCommand(['gift_card', 'rEs1', ...AUTH])
+    if (ctx.error) throw ctx.error
+    expect(scope.isDone()).to.equal(true)
+  })
+
+  for (const value of ['0', '-500'])
+    it(`sends the integer value ${value}`, async () => {
+      api()
+        .get('/api/gift_cards/rEs1')
+        .reply(200, single(resource('gift_cards', 'rEs1')))
+        .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._balance_change_cents === Number(value))
+        .reply(200, single(resource('gift_cards', 'rEs1')))
+      const ctx = await runCommand(['gift_card:balance_change_cents', 'rEs1', ...AUTH, '-v', value])
+      if (ctx.error) throw ctx.error
+    })
+
+  it('requires the value of a trigger that needs one', async () => {
+    const ctx = await runCommand(['sku:add_tags', 'rEs1', ...AUTH])
+    expect(ctx.error?.message).to.match(/Missing required flag value/)
+  })
 })

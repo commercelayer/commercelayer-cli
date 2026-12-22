@@ -35,12 +35,16 @@ export const writeSnapshot = (schema: OpenApiSchema, url: string, openapi: any):
 
 export const readSnapshot = (schema: OpenApiSchema): Snapshot => JSON.parse(readFileSync(schema.snapshot, { encoding: 'utf-8' }))
 
-export type Trigger = { action: string; trigger: string; description: string }
+/** The attribute types a trigger command can send: a boolean trigger is sent as true, the others need a value */
+const TRIGGER_TYPES = ['boolean', 'string', 'integer'] as const
+export type TriggerType = (typeof TRIGGER_TYPES)[number]
+export type Trigger = { action: string; trigger: string; type: TriggerType; description: string }
 
 /**
  * Trigger attributes (`_action`) of every resource's update schema, keyed by
  * snake_case resource name, in schema order. Resources without triggers are
- * left out.
+ * left out, and so are the triggers whose value can't be passed on a command
+ * line (e.g. an object): they are logged.
  */
 export const extractTriggers = (openapi: any): Record<string, Trigger[]> => {
   const resources: Record<string, Trigger[]> = {}
@@ -48,7 +52,11 @@ export const extractTriggers = (openapi: any): Record<string, Trigger[]> => {
     if (!name.endsWith('Update')) continue
     const triggers: Trigger[] = []
     for (const [attribute, definition] of Object.entries<any>(schema.properties.data.properties.attributes.properties)) {
-      if (attribute.startsWith('_')) triggers.push({ action: attribute.substring(1), trigger: attribute, description: definition.description })
+      if (!attribute.startsWith('_')) continue
+      // A nullable attribute has a list of types: ['string', 'null']
+      const type = [definition.type].flat().find((t) => t !== 'null')
+      if (TRIGGER_TYPES.includes(type)) triggers.push({ action: attribute.substring(1), trigger: attribute, type, description: definition.description })
+      else console.log(`>> Skipped ${name}.${attribute}: a trigger of type ${type} has no command`)
     }
     if (triggers.length > 0) resources[snakeCase(name.replace('Update', ''))] = triggers
   }

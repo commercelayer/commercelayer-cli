@@ -11,9 +11,9 @@ describe('customer_password_reset:reset_password_token', () => {
     api()
       .get('/api/customer_password_resets/rEs1')
       .reply(200, single(resource('customer_password_resets', 'rEs1')))
-      .patch('/api/customer_password_resets/rEs1', (body) => body.data.attributes._reset_password_token === true)
+      .patch('/api/customer_password_resets/rEs1', (body) => body.data.attributes._reset_password_token === 'vAlUe1')
       .reply(200, single(resource('customer_password_resets', 'rEs1')))
-    const ctx = await runCommand(['customer_password_reset:reset_password_token', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['customer_password_reset:reset_password_token', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action reset_password_token executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

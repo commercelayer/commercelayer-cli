@@ -7,6 +7,7 @@ export const triggers: Record<string, Trigger> = {
   restock: {
       action: 'restock',
       trigger: '_restock',
+      type: 'boolean',
       description: 'Send this attribute if you want to restock the line item.',
     },
 }

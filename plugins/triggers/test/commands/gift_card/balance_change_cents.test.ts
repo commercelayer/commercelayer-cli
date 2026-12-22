@@ -11,9 +11,9 @@ describe('gift_card:balance_change_cents', () => {
     api()
       .get('/api/gift_cards/rEs1')
       .reply(200, single(resource('gift_cards', 'rEs1')))
-      .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._balance_change_cents === true)
+      .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._balance_change_cents === 500)
       .reply(200, single(resource('gift_cards', 'rEs1')))
-    const ctx = await runCommand(['gift_card:balance_change_cents', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['gift_card:balance_change_cents', 'rEs1', ...AUTH, '-v', '500'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action balance_change_cents executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

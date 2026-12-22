@@ -12,10 +12,10 @@ describe('orders:authorization_amount_cents', () => {
       .get('/api/orders/oRd1')
       .query(true)
       .reply(200, single(resource('orders', 'oRd1')))
-      .patch('/api/orders/oRd1', (body) => body.data.attributes._authorization_amount_cents === true)
+      .patch('/api/orders/oRd1', (body) => body.data.attributes._authorization_amount_cents === 500)
       .query(true)
       .reply(200, single(resource('orders', 'oRd1')))
-    const ctx = await runCommand(['orders:authorization_amount_cents', 'oRd1', ...AUTH])
+    const ctx = await runCommand(['orders:authorization_amount_cents', 'oRd1', ...AUTH, '-v', '500'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action authorization_amount_cents executed without errors on order oRd1')
   })

@@ -7,26 +7,31 @@ export const triggers: Record<string, Trigger> = {
   disable: {
       action: 'disable',
       trigger: '_disable',
+      type: 'boolean',
       description: 'Send this attribute if you want to mark this resource as disabled.',
     },
 	enable: {
       action: 'enable',
       trigger: '_enable',
+      type: 'boolean',
       description: 'Send this attribute if you want to mark this resource as enabled.',
     },
 	check: {
       action: 'check',
       trigger: '_check',
+      type: 'boolean',
       description: 'Send this attribute if you want to check the credentials against the payment gateway\'s APIs.',
     },
 	update_webhooks: {
       action: 'update_webhooks',
       trigger: '_update_webhooks',
+      type: 'boolean',
       description: 'Send this attribute if you want to sync the gateway webhook endpoint subscribed event topics.',
     },
 	refresh_webhook_secrets: {
       action: 'refresh_webhook_secrets',
       trigger: '_refresh_webhook_secrets',
+      type: 'boolean',
       description: 'Send this attribute if you want to refresh the gateway webhook endpoint secret.',
     },
 }

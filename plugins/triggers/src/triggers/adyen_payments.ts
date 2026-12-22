@@ -7,16 +7,19 @@ export const triggers: Record<string, Trigger> = {
   authorize: {
       action: 'authorize',
       trigger: '_authorize',
+      type: 'boolean',
       description: 'Send this attribute if you want to authorize the payment.',
     },
 	details: {
       action: 'details',
       trigger: '_details',
+      type: 'boolean',
       description: 'Send this attribute if you want to send additional details the payment request.',
     },
 	balance: {
       action: 'balance',
       trigger: '_balance',
+      type: 'boolean',
       description: 'Send this attribute if you want retrieve the balance remaining on a shopper\'s gift card.',
     },
 }

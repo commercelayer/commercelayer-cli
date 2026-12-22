@@ -7,11 +7,13 @@ export const triggers: Record<string, Trigger> = {
   start: {
       action: 'start',
       trigger: '_start',
+      type: 'boolean',
       description: 'Send this attribute if you want to restart an \'interrupted\' export.',
     },
 	interrupt: {
       action: 'interrupt',
       trigger: '_interrupt',
+      type: 'boolean',
       description: 'Send this attribute if you want to mark status as \'interrupted\'.',
     },
 }

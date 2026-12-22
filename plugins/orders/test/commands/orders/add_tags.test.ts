@@ -12,10 +12,10 @@ describe('orders:add_tags', () => {
       .get('/api/orders/oRd1')
       .query(true)
       .reply(200, single(resource('orders', 'oRd1')))
-      .patch('/api/orders/oRd1', (body) => body.data.attributes._add_tags === true)
+      .patch('/api/orders/oRd1', (body) => body.data.attributes._add_tags === 'vAlUe1')
       .query(true)
       .reply(200, single(resource('orders', 'oRd1')))
-    const ctx = await runCommand(['orders:add_tags', 'oRd1', ...AUTH])
+    const ctx = await runCommand(['orders:add_tags', 'oRd1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action add_tags executed without errors on order oRd1')
   })

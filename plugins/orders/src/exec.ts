@@ -27,7 +27,7 @@ const exec = async (id: string, action: ActionType, flags: any, fields?: string[
 
   await checkOrder(cl, id)
 
-  const res: OrderUpdate = { id, [`_${action}`]: flags.value || true }
+  const res: OrderUpdate = { id, [`_${action}`]: flags.value ?? true }
   const params: QueryParamsRetrieve<Order> = {}
   if (fields && (fields.length > 0)) params.fields = { orders: fields as Array<keyof Order> }
 

@@ -94,15 +94,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer orders:add_tags ID [-u [-j -p]]
+  $ commercelayer orders:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified order
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -183,15 +184,16 @@ Send this attribute as a value in cents if you want to overwrite the amount to b
 
 ```sh-session
 USAGE
-  $ commercelayer orders:authorization_amount_cents ID [-u [-j -p]]
+  $ commercelayer orders:authorization_amount_cents ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified order
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
@@ -588,15 +590,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer orders:remove_tags ID [-u [-j -p]]
+  $ commercelayer orders:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified order
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed

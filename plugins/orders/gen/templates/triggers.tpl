@@ -2,6 +2,7 @@
 type Trigger = {
 	action: string;
   trigger: string;
+  type: 'boolean' | 'string' | 'integer';
   description: string;
 }
 

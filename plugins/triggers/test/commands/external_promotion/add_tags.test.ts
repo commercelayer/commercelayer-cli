@@ -11,9 +11,9 @@ describe('external_promotion:add_tags', () => {
     api()
       .get('/api/external_promotions/rEs1')
       .reply(200, single(resource('external_promotions', 'rEs1')))
-      .patch('/api/external_promotions/rEs1', (body) => body.data.attributes._add_tags === true)
+      .patch('/api/external_promotions/rEs1', (body) => body.data.attributes._add_tags === 'vAlUe1')
       .reply(200, single(resource('external_promotions', 'rEs1')))
-    const ctx = await runCommand(['external_promotion:add_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['external_promotion:add_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action add_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

@@ -11,9 +11,9 @@ describe('sku_option:add_tags', () => {
     api()
       .get('/api/sku_options/rEs1')
       .reply(200, single(resource('sku_options', 'rEs1')))
-      .patch('/api/sku_options/rEs1', (body) => body.data.attributes._add_tags === true)
+      .patch('/api/sku_options/rEs1', (body) => body.data.attributes._add_tags === 'vAlUe1')
       .reply(200, single(resource('sku_options', 'rEs1')))
-    const ctx = await runCommand(['sku_option:add_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['sku_option:add_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action add_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

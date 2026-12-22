@@ -15,7 +15,7 @@ import { join } from 'node:path'
 import snakeCase from 'lodash.snakecase'
 import type { Context } from '../context'
 import { generated, render } from '../context'
-import type { Trigger } from '../schema'
+import type { Trigger, TriggerType } from '../schema'
 
 const Inflector: any = require('inflector-js')
 
@@ -45,7 +45,7 @@ export type TriggerCommandsOptions =
       keep?: { commands?: string[]; specs?: string[] }
     })
 
-const FLAG_VALUE = `value: Flags.string({
+const flagValue = (type: TriggerType) => `value: Flags.${type}({
       char: 'v',
       description: 'the trigger attribute value',
       multiple: false,
@@ -63,6 +63,7 @@ const triggersModule = (template: string, triggers: Trigger[], indent: number): 
       (t) => `${t.action}: {
 ${pad}action: '${t.action}',
 ${pad}trigger: '${t.trigger}',
+${pad}type: '${t.type}',
 ${pad}description: '${quote(t.description)}',
 ${close}},`,
     )
@@ -70,24 +71,33 @@ ${close}},`,
   return generated(render(template, {}, { TRIGGERS: entries, ACTION: triggers.map((t) => `'${t.action}'`).join(' |\n\t') }))
 }
 
-const flagPlaceholders = (action: string) => ({
-  FLAG_VALUE: action.endsWith('_id') ? FLAG_VALUE : '',
-  FLAGS_IMPORT: action.endsWith('_id') ? ', { Flags }' : '',
+/** Whether the trigger needs a value (-v), by the type of its attribute in the schema: a boolean one is sent as true */
+const needsValue = ({ type }: Trigger): boolean => type !== 'boolean'
+
+const flagPlaceholders = (trigger: Trigger) => ({
+  FLAG_VALUE: needsValue(trigger) ? flagValue(trigger.type) : '',
+  FLAGS_IMPORT: needsValue(trigger) ? ', { Flags }' : '',
 })
 
 const specName = (fileName: string) => fileName.replace(/\.ts$/, '.test.ts')
 
-/**
- * Spec placeholders for the trigger value: `_<action>_id` triggers take a
- * value (-v), the others are sent as `true`.
- */
-const specValuePlaceholders = (action: string) =>
-  action.endsWith('_id') ? { TRIGGER_VALUE: "'vAlUe1'", TRIGGER_VALUE_ARGS: ", '-v', 'vAlUe1'" } : { TRIGGER_VALUE: 'true', TRIGGER_VALUE_ARGS: '' }
+/** Spec placeholders for the trigger value: what the command is given, and what the API must receive */
+const specValuePlaceholders = (trigger: Trigger) => {
+  if (!needsValue(trigger)) return { TRIGGER_VALUE: 'true', TRIGGER_VALUE_ARGS: '' }
+  return trigger.type === 'integer' ? { TRIGGER_VALUE: '500', TRIGGER_VALUE_ARGS: ", '-v', '500'" } : { TRIGGER_VALUE: "'vAlUe1'", TRIGGER_VALUE_ARGS: ", '-v', 'vAlUe1'" }
+}
+
+/** A snapshot written before the types were extracted would generate commands without values */
+const checkTypes = (all: Record<string, Trigger[]>): void => {
+  const untyped = Object.values(all).flat().find((t) => !t.type)
+  if (untyped) throw new Error(`The snapshot has no type for ${untyped.trigger}: refresh it with cl-generate`)
+}
 
 export const triggerCommands =
   (options: TriggerCommandsOptions) =>
   (ctx: Context): void => {
     const all: Record<string, Trigger[]> = ctx.snapshot
+    checkTypes(all)
 
     if (options.mode === 'per-resource') {
       ctx.clean(options.triggersPath)
@@ -117,17 +127,18 @@ export const triggerCommands =
           generated(render(indexTpl, { RESOURCE_NAME: resource.replace(/_/g, ' '), RESOURCE_TYPE: resType, RESOURCE_CLASS: resClass })),
         )
 
-        for (const { action } of triggers) {
+        for (const trigger of triggers) {
+      const { action } = trigger
           const fileName = `${action}.ts`
           const command = render(
             actionTpl,
             { ACTION_ID: action, ACTION_NAME: Inflector.camelize(action), RESOURCE_NAME: resource, RESOURCE_TYPE: resType, RESOURCE_CLASS: resClass },
-            flagPlaceholders(action),
+            flagPlaceholders(trigger),
           )
           ctx.write(join(cmdDir, fileName), generated(command))
           ctx.write(
             join(spcDir, specName(fileName)),
-            generated(render(specTpl, { ACTION_ID: action, RESOURCE_NAME: resource, RESOURCE_TYPE: resType, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(action) })),
+            generated(render(specTpl, { ACTION_ID: action, RESOURCE_NAME: resource, RESOURCE_TYPE: resType, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(trigger) })),
           )
         }
         ctx.log(`Created ${triggers.length} ${resource} command(s)`)
@@ -150,12 +161,13 @@ export const triggerCommands =
     const specTpl = ctx.template('spec')
     const specTimeout = String(options.specTimeout ?? 15000)
 
-    for (const { action } of triggers) {
+    for (const trigger of triggers) {
+      const { action } = trigger
       const fileName = `${snakeCase(action)}.ts`
-      ctx.write(join(options.commandsDir, fileName), generated(render(actionTpl, { ACTION_ID: action, ACTION_NAME: Inflector.camelize(action) }, flagPlaceholders(action))))
+      ctx.write(join(options.commandsDir, fileName), generated(render(actionTpl, { ACTION_ID: action, ACTION_NAME: Inflector.camelize(action) }, flagPlaceholders(trigger))))
       ctx.write(
         join(options.specsDir, specName(fileName)),
-        generated(render(specTpl, { ACTION_ID: action, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(action) })),
+        generated(render(specTpl, { ACTION_ID: action, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(trigger) })),
       )
     }
     ctx.log(`Created ${triggers.length} ${options.resource} command(s)`)

@@ -11,9 +11,9 @@ describe('capture:refund_amount_cents', () => {
     api()
       .get('/api/captures/rEs1')
       .reply(200, single(resource('captures', 'rEs1')))
-      .patch('/api/captures/rEs1', (body) => body.data.attributes._refund_amount_cents === true)
+      .patch('/api/captures/rEs1', (body) => body.data.attributes._refund_amount_cents === 500)
       .reply(200, single(resource('captures', 'rEs1')))
-    const ctx = await runCommand(['capture:refund_amount_cents', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['capture:refund_amount_cents', 'rEs1', ...AUTH, '-v', '500'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action refund_amount_cents executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

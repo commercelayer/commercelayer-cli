@@ -7,6 +7,7 @@ export const triggers: Record<string, Trigger> = {
   refresh: {
       action: 'refresh',
       trigger: '_refresh',
+      type: 'boolean',
       description: 'Send this attribute if you want to refresh the payment\'s pending transactions and reconcile their status with PayPal.',
     },
 }

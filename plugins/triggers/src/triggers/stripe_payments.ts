@@ -7,11 +7,13 @@ export const triggers: Record<string, Trigger> = {
   update: {
       action: 'update',
       trigger: '_update',
+      type: 'boolean',
       description: 'Send this attribute if you want to update the created payment intent with fresh order data.',
     },
 	refresh: {
       action: 'refresh',
       trigger: '_refresh',
+      type: 'boolean',
       description: 'Send this attribute if you want to refresh the payment status, can be used as webhooks fallback logic.',
     },
 }

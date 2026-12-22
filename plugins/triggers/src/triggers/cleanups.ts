@@ -7,6 +7,7 @@ export const triggers: Record<string, Trigger> = {
   interrupt: {
       action: 'interrupt',
       trigger: '_interrupt',
+      type: 'boolean',
       description: 'Send this attribute if you want to mark status as \'interrupted\'.',
     },
 }
