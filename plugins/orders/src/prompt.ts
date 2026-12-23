@@ -17,3 +17,11 @@ export const promptValue = async (trigger: Trigger): Promise<string | number | u
   return (trigger.type === 'integer') ? Number(value) : value
 
 }
+
+
+/** The triggers to pick from: the deprecated ones say which API versions have them */
+export const triggerChoices = (triggers: Record<string, Trigger>): Array<{ name: string; value: string }> =>
+  Object.keys(triggers).sort().map((action) => {
+    const { deprecated } = triggers[action]
+    return { name: deprecated ? `${action} (deprecated, only in the API version ${deprecated.versions.join(', ')})` : action, value: action }
+  })

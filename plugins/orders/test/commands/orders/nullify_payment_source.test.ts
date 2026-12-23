@@ -17,6 +17,7 @@ describe('orders:nullify_payment_source', () => {
       .reply(200, single(resource('orders', 'oRd1')))
     const ctx = await runCommand(['orders:nullify_payment_source', 'oRd1', ...AUTH])
     if (ctx.error) throw ctx.error
+    expect(ctx.stderr.replace(/[\s›]+/g, ' ')).to.contain('is only in the API version 2017-08')
     expect(ctx.stdout).to.contain('Action nullify_payment_source executed without errors on order oRd1')
   })
 })

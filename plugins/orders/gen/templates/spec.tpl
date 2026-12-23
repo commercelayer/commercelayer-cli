@@ -15,7 +15,7 @@ describe('orders:##__ACTION_ID__##', () => {
       .query(true)
       .reply(200, single(resource('orders', 'oRd1')))
     const ctx = await runCommand(['orders:##__ACTION_ID__##', 'oRd1', ...AUTH##__TRIGGER_VALUE_ARGS__##])
-    if (ctx.error) throw ctx.error
+    if (ctx.error) throw ctx.error##__WARNING_CHECK__##
     expect(ctx.stdout).to.contain('Action ##__ACTION_ID__## executed without errors on order oRd1')
   })
 })

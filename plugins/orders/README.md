@@ -49,6 +49,7 @@ $ commercelayer plugins:install orders
 * [`commercelayer orders:nullify_payment_source ID`](#commercelayer-ordersnullify_payment_source-id)
 * [`commercelayer orders:pending ID`](#commercelayer-orderspending-id)
 * [`commercelayer orders:place ID`](#commercelayer-ordersplace-id)
+* [`commercelayer orders:placeable ID`](#commercelayer-ordersplaceable-id)
 * [`commercelayer orders:refresh ID`](#commercelayer-ordersrefresh-id)
 * [`commercelayer orders:refresh_prices ID`](#commercelayer-ordersrefresh_prices-id)
 * [`commercelayer orders:refund ID`](#commercelayer-ordersrefund-id)
@@ -65,6 +66,7 @@ $ commercelayer plugins:install orders
 * [`commercelayer orders:unarchive ID`](#commercelayer-ordersunarchive-id)
 * [`commercelayer orders:update_taxes ID`](#commercelayer-ordersupdate_taxes-id)
 * [`commercelayer orders:validate ID`](#commercelayer-ordersvalidate-id)
+* [`commercelayer orders:validate_tax_exemption_code ID`](#commercelayer-ordersvalidate_tax_exemption_code-id)
 
 ### `commercelayer orders ID`
 
@@ -136,22 +138,30 @@ _See code: [src/commands/orders/approve.ts](https://github.com/commercelayer/com
 
 ### `commercelayer orders:approve_and_capture ID`
 
-Send this attribute if you want to approve and capture a placed order. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to approve and capture a placed order. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:approve_and_capture ID [-u [-j -p]]
+  $ commercelayer orders:approve_and_capture ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to approve and capture a placed order. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to approve and capture a placed order. Cannot
+  be passed by sales channels.
+
+EXAMPLES
+  $ commercelayer orders:approve_and_capture <id>
+
+  $ commercelayer orders:approve_and_capture <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/approve_and_capture.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/approve_and_capture.ts)_
@@ -180,45 +190,60 @@ _See code: [src/commands/orders/archive.ts](https://github.com/commercelayer/com
 
 ### `commercelayer orders:authorization_amount_cents ID`
 
-Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
+(deprecated since API version 2026-05) Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:authorization_amount_cents ID -v <value> [-u [-j -p]]
+  $ commercelayer orders:authorization_amount_cents ID -v <value> [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json           print result in JSON format
-  -p, --print          print out the modified order
-  -u, --unformatted    print JSON output without indentation
-  -v, --value=<value>  (required) the trigger attribute value
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+  -v, --value=<value>        (required) the trigger attribute value
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
+  (deprecated since API version 2026-05) Send this attribute as a value in cents if you want to overwrite the amount to
+  be authorized.
+
+EXAMPLES
+  $ commercelayer orders:authorization_amount_cents <id> -v <value>
+
+  $ commercelayer orders:authorization_amount_cents <id> -v <value> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/authorization_amount_cents.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/authorization_amount_cents.ts)_
 
 ### `commercelayer orders:authorize ID`
 
-Send this attribute if you want to authorize the order's payment source.
+(deprecated since API version 2026-05) Send this attribute if you want to authorize the order's payment source.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:authorize ID [-u [-j -p]]
+  $ commercelayer orders:authorize ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to authorize the order's payment source.
+  (deprecated since API version 2026-05) Send this attribute if you want to authorize the order's payment source.
+
+EXAMPLES
+  $ commercelayer orders:authorize <id>
+
+  $ commercelayer orders:authorize <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/authorize.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/authorize.ts)_
@@ -292,22 +317,30 @@ _See code: [src/commands/orders/cancel.ts](https://github.com/commercelayer/comm
 
 ### `commercelayer orders:capture ID`
 
-Send this attribute if you want to capture an authorized order. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to capture an authorized order. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:capture ID [-u [-j -p]]
+  $ commercelayer orders:capture ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to capture an authorized order. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to capture an authorized order. Cannot be
+  passed by sales channels.
+
+EXAMPLES
+  $ commercelayer orders:capture <id>
+
+  $ commercelayer orders:capture <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/capture.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/capture.ts)_
@@ -360,47 +393,63 @@ _See code: [src/commands/orders/create_subscriptions.ts](https://github.com/comm
 
 ### `commercelayer orders:customer_payment_source_id ID`
 
-The id of the customer payment source (i.e. credit card) that you want to use as the order's payment source.
+(deprecated since API version 2026-05) The id of the customer payment source (i.e. credit card) that you want to use as the order's payment source.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:customer_payment_source_id ID -v <value> [-u [-j -p]]
+  $ commercelayer orders:customer_payment_source_id ID -v <value> [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json           print result in JSON format
-  -p, --print          print out the modified order
-  -u, --unformatted    print JSON output without indentation
-  -v, --value=<value>  (required) the trigger attribute value
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+  -v, --value=<value>        (required) the trigger attribute value
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  The id of the customer payment source (i.e. credit card) that you want to use as the order's payment source.
+  (deprecated since API version 2026-05) The id of the customer payment source (i.e. credit card) that you want to use
+  as the order's payment source.
+
+EXAMPLES
+  $ commercelayer orders:customer_payment_source_id <id> -v <value>
+
+  $ commercelayer orders:customer_payment_source_id <id> -v <value> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/customer_payment_source_id.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/customer_payment_source_id.ts)_
 
 ### `commercelayer orders:fix_payment_source ID`
 
-Send this attribute if you want to set the payment source associated with the last succeeded authorization. At the end of the fix the order should be placed and authorized and ready to be approved. A tentative to fix the payment source is done before approval automatically. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to set the payment source associated with the last succeeded authorization. At the end of the fix the order should be placed and authorized and ready to be approved. A tentative to fix the payment source is done before approval automatically. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:fix_payment_source ID [-u [-j -p]]
+  $ commercelayer orders:fix_payment_source ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to set the payment source associated with the last succeeded authorization. At the end
-  of the fix the order should be placed and authorized and ready to be approved. A tentative to fix the payment source
-  is done before approval automatically. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to set the payment source associated with the
+  last succeeded authorization. At the end of the fix the order should be placed and authorized and ready to be
+  approved. A tentative to fix the payment source is done before approval automatically. Cannot be passed by sales
+  channels.
+
+EXAMPLES
+  $ commercelayer orders:fix_payment_source <id>
+
+  $ commercelayer orders:fix_payment_source <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/fix_payment_source.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/fix_payment_source.ts)_
@@ -430,22 +479,29 @@ _See code: [src/commands/orders/fulfill.ts](https://github.com/commercelayer/com
 
 ### `commercelayer orders:nullify_payment_source ID`
 
-Send this attribute if you want to nullify the payment source for this order.
+(deprecated since API version 2026-05) Send this attribute if you want to nullify the payment source for this order.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:nullify_payment_source ID [-u [-j -p]]
+  $ commercelayer orders:nullify_payment_source ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to nullify the payment source for this order.
+  (deprecated since API version 2026-05) Send this attribute if you want to nullify the payment source for this order.
+
+EXAMPLES
+  $ commercelayer orders:nullify_payment_source <id>
+
+  $ commercelayer orders:nullify_payment_source <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/nullify_payment_source.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/nullify_payment_source.ts)_
@@ -494,6 +550,28 @@ DESCRIPTION
 
 _See code: [src/commands/orders/place.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/place.ts)_
 
+### `commercelayer orders:placeable ID`
+
+Send this attribute if you want to check if the order is placeable.
+
+```sh-session
+USAGE
+  $ commercelayer orders:placeable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the order
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified order
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to check if the order is placeable.
+```
+
+_See code: [src/commands/orders/placeable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/placeable.ts)_
+
 ### `commercelayer orders:refresh ID`
 
 Send this attribute if you want to manually refresh the order.
@@ -541,22 +619,30 @@ _See code: [src/commands/orders/refresh_prices.ts](https://github.com/commercela
 
 ### `commercelayer orders:refund ID`
 
-Send this attribute if you want to refund a captured order. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to refund a captured order. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:refund ID [-u [-j -p]]
+  $ commercelayer orders:refund ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to refund a captured order. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to refund a captured order. Cannot be passed by
+  sales channels.
+
+EXAMPLES
+  $ commercelayer orders:refund <id>
+
+  $ commercelayer orders:refund <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/refund.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/refund.ts)_
@@ -656,23 +742,30 @@ _See code: [src/commands/orders/save_billing_address_to_customer_address_book.ts
 
 ### `commercelayer orders:save_payment_source_to_customer_wallet ID`
 
-Send this attribute if you want the order's payment source to be saved in the customer's wallet as a customer payment source.
+(deprecated since API version 2026-05) Send this attribute if you want the order's payment source to be saved in the customer's wallet as a customer payment source.
 
 ```sh-session
 USAGE
-  $ commercelayer orders:save_payment_source_to_customer_wallet ID [-u [-j -p]]
+  $ commercelayer orders:save_payment_source_to_customer_wallet ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the order
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified order
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified order
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want the order's payment source to be saved in the customer's wallet as a customer payment
-  source.
+  (deprecated since API version 2026-05) Send this attribute if you want the order's payment source to be saved in the
+  customer's wallet as a customer payment source.
+
+EXAMPLES
+  $ commercelayer orders:save_payment_source_to_customer_wallet <id>
+
+  $ commercelayer orders:save_payment_source_to_customer_wallet <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/orders/save_payment_source_to_customer_wallet.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/save_payment_source_to_customer_wallet.ts)_
@@ -857,4 +950,28 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/orders/validate.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/validate.ts)_
+
+### `commercelayer orders:validate_tax_exemption_code ID`
+
+Send this attribute if you want to check the customer tax exemption code against the order's tax calculator, before taxes are calculated. Returns an error if the code is not valid for the tax calculator or the order's country (currently checked for Avalara and Vertex accounts passing the tax exemption code only).
+
+```sh-session
+USAGE
+  $ commercelayer orders:validate_tax_exemption_code ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the order
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified order
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to check the customer tax exemption code against the order's tax calculator, before
+  taxes are calculated. Returns an error if the code is not valid for the tax calculator or the order's country
+  (currently checked for Avalara and Vertex accounts passing the tax exemption code only).
+```
+
+_See code: [src/commands/orders/validate_tax_exemption_code.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/orders/src/commands/orders/validate_tax_exemption_code.ts)_
 <!-- commandsstop -->

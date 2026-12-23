@@ -2,7 +2,7 @@ import { clColor } from '@commercelayer/cli-core'
 import inquirer from 'inquirer'
 import Command from '../../base'
 import exec from '../../exec'
-import { promptValue } from '../../prompt'
+import { promptValue, triggerChoices } from '../../prompt'
 import { type ActionType, triggers } from '../../triggers'
 
 
@@ -25,6 +25,8 @@ export default class OrdersIndex extends Command {
     const id = args.id
 
     const action = await promptAction(id)
+    const { deprecated } = triggers[action]
+    if (deprecated) this.warn(deprecated.message)
     const value = await promptValue(triggers[action])
 
     const fields = [] as string[] // ['id', 'status', 'payment_status', 'fulfillment_status', 'customer_email']
@@ -49,9 +51,7 @@ const promptAction = async (id: string): Promise<ActionType> => {
     type: 'select',
     name: 'trigger',
     message: `Select an action to execute on order ${clColor.yellowBright(id)}:`,
-    choices: Object.keys(triggers).sort().map(a => {
-      return { name: a, value: a }
-    }),
+    choices: triggerChoices(triggers),
     loop: false,
     pageSize: 10,
   }])

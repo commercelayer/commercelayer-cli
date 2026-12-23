@@ -28,6 +28,12 @@ export const triggers: Record<string, Trigger> = {
       type: 'boolean',
       description: 'Send this attribute if you want to place the order.',
     },
+	placeable: {
+      action: 'placeable',
+      trigger: '_placeable',
+      type: 'boolean',
+      description: 'Send this attribute if you want to check if the order is placeable.',
+    },
 	cancel: {
       action: 'cancel',
       trigger: '_cancel',
@@ -45,30 +51,35 @@ export const triggers: Record<string, Trigger> = {
       trigger: '_approve_and_capture',
       type: 'boolean',
       description: 'Send this attribute if you want to approve and capture a placed order. Cannot be passed by sales channels.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger approve_and_capture is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	authorize: {
       action: 'authorize',
       trigger: '_authorize',
       type: 'boolean',
       description: 'Send this attribute if you want to authorize the order\'s payment source.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger authorize is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	authorization_amount_cents: {
       action: 'authorization_amount_cents',
       trigger: '_authorization_amount_cents',
       type: 'integer',
       description: 'Send this attribute as a value in cents if you want to overwrite the amount to be authorized.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger authorization_amount_cents is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	capture: {
       action: 'capture',
       trigger: '_capture',
       type: 'boolean',
       description: 'Send this attribute if you want to capture an authorized order. Cannot be passed by sales channels.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger capture is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	refund: {
       action: 'refund',
       trigger: '_refund',
       type: 'boolean',
       description: 'Send this attribute if you want to refund a captured order. Cannot be passed by sales channels.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger refund is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	fulfill: {
       action: 'fulfill',
@@ -82,17 +93,25 @@ export const triggers: Record<string, Trigger> = {
       type: 'boolean',
       description: 'Send this attribute if you want to force tax calculation for this order (a tax calculator must be associated to the order\'s market).',
     },
+	validate_tax_exemption_code: {
+      action: 'validate_tax_exemption_code',
+      trigger: '_validate_tax_exemption_code',
+      type: 'boolean',
+      description: 'Send this attribute if you want to check the customer tax exemption code against the order\'s tax calculator, before taxes are calculated. Returns an error if the code is not valid for the tax calculator or the order\'s country (currently checked for Avalara and Vertex accounts passing the tax exemption code only).',
+    },
 	nullify_payment_source: {
       action: 'nullify_payment_source',
       trigger: '_nullify_payment_source',
       type: 'boolean',
       description: 'Send this attribute if you want to nullify the payment source for this order.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger nullify_payment_source is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	fix_payment_source: {
       action: 'fix_payment_source',
       trigger: '_fix_payment_source',
       type: 'boolean',
       description: 'Send this attribute if you want to set the payment source associated with the last succeeded authorization. At the end of the fix the order should be placed and authorized and ready to be approved. A tentative to fix the payment source is done before approval automatically. Cannot be passed by sales channels.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger fix_payment_source is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	billing_address_clone_id: {
       action: 'billing_address_clone_id',
@@ -111,6 +130,7 @@ export const triggers: Record<string, Trigger> = {
       trigger: '_customer_payment_source_id',
       type: 'string',
       description: 'The id of the customer payment source (i.e. credit card) that you want to use as the order\'s payment source.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger customer_payment_source_id is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	shipping_address_same_as_billing: {
       action: 'shipping_address_same_as_billing',
@@ -141,6 +161,7 @@ export const triggers: Record<string, Trigger> = {
       trigger: '_save_payment_source_to_customer_wallet',
       type: 'boolean',
       description: 'Send this attribute if you want the order\'s payment source to be saved in the customer\'s wallet as a customer payment source.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger save_payment_source_to_customer_wallet is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	save_shipping_address_to_customer_address_book: {
       action: 'save_shipping_address_to_customer_address_book',
@@ -216,6 +237,7 @@ export type ActionType =
 	'unarchive' |
 	'pending' |
 	'place' |
+	'placeable' |
 	'cancel' |
 	'approve' |
 	'approve_and_capture' |
@@ -225,6 +247,7 @@ export type ActionType =
 	'refund' |
 	'fulfill' |
 	'update_taxes' |
+	'validate_tax_exemption_code' |
 	'nullify_payment_source' |
 	'fix_payment_source' |
 	'billing_address_clone_id' |

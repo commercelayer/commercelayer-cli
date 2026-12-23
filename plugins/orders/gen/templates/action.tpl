@@ -7,7 +7,7 @@ const TRIGGER = '##__ACTION_ID__##'
 
 export default class Orders##__ACTION_NAME__## extends Command {
 
-	static description = triggers[TRIGGER].description
+	static description = ##__DESCRIPTION__####__DEPRECATION__##
 
   static flags = {
 		##__FLAG_VALUE__##

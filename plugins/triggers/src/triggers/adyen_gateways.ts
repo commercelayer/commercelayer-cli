@@ -22,10 +22,24 @@ export const triggers: Record<string, Trigger> = {
       type: 'boolean',
       description: 'Send this attribute if you want to check the credentials against the payment gateway\'s APIs.',
     },
+	update_webhooks: {
+      action: 'update_webhooks',
+      trigger: '_update_webhooks',
+      type: 'boolean',
+      description: 'Send this attribute if you want to create or sync the gateway webhook, adopting any webhook already pointing to the gateway URL, and refresh its secret.',
+    },
+	refresh_webhook_secrets: {
+      action: 'refresh_webhook_secrets',
+      trigger: '_refresh_webhook_secrets',
+      type: 'boolean',
+      description: 'Send this attribute if you want to refresh the gateway webhook endpoint secret.',
+    },
 }
 
 
 export type ActionType =
   'disable' |
 	'enable' |
-	'check'
+	'check' |
+	'update_webhooks' |
+	'refresh_webhook_secrets'

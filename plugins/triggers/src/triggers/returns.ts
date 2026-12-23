@@ -63,12 +63,14 @@ export const triggers: Record<string, Trigger> = {
       trigger: '_refund',
       type: 'boolean',
       description: 'Send this attribute if you want to create a refund for this return.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger refund is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	refund_amount_cents: {
       action: 'refund_amount_cents',
       trigger: '_refund_amount_cents',
       type: 'integer',
       description: 'Send this attribute as a value in cents to specify the amount to be refunded.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger refund_amount_cents is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	add_tags: {
       action: 'add_tags',

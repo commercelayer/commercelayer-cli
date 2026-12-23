@@ -23,16 +23,30 @@ export type OpenApiSchema = {
   extract: (openapi: any) => unknown
 }
 
+export type PublicResourcesSchema = {
+  /**
+   * The schema commercelayer-sdk is generated from. Unlike the OpenAPI one,
+   * which describes the latest API version only, it covers all of them.
+   */
+  kind: 'public-resources'
+  snapshot: string
+  /** Reduces the downloaded document to the data the plugin needs */
+  extract: (publicResources: any) => unknown
+}
+
+export type Schema = OpenApiSchema | PublicResourcesSchema
+
 export type GeneratorConfig = {
   /** Shown in the logs */
   name: string
   /**
    * API domains by environment, for the `--env` option. `production` is the
-   * default. The OpenAPI schema is served by `data.<domain>`.
+   * default. The OpenAPI schema is served by `data.<domain>`, the public
+   * resources by `core.<domain>`.
    */
   environments?: Readonly<Record<string, string>> & { production: string }
   /** Input downloaded by `generate` and snapshotted for `generate-local` */
-  schema?: OpenApiSchema
+  schema?: Schema
   /**
    * Paths (files or folders) the generator owns. They get the "generated"
    * attributes and are what CI checks for drift.

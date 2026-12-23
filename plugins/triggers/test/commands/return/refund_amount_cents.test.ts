@@ -15,6 +15,7 @@ describe('return:refund_amount_cents', () => {
       .reply(200, single(resource('returns', 'rEs1')))
     const ctx = await runCommand(['return:refund_amount_cents', 'rEs1', ...AUTH, '-v', '500'])
     if (ctx.error) throw ctx.error
+    expect(ctx.stderr.replace(/[\s›]+/g, ' ')).to.contain('is only in the API version 2017-08')
     expect(ctx.stdout).to.contain('Action refund_amount_cents executed without errors')
     expect(ctx.stdout).to.contain('rEs1')
   })

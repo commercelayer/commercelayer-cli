@@ -8,7 +8,18 @@ const TRIGGER = 'authorization_amount_cents'
 
 export default class OrdersAuthorizationAmountCents extends Command {
 
-	static description = triggers[TRIGGER].description
+	static description = `(deprecated since API version 2026-05) ${triggers[TRIGGER].description}`
+
+  static state = 'deprecated'
+
+  static deprecationOptions = {
+    message: triggers[TRIGGER].deprecated?.message,
+  }
+
+  static examples = [
+    '$ commercelayer orders:authorization_amount_cents <id> -v <value>',
+    '$ commercelayer orders:authorization_amount_cents <id> -v <value> --api-version 2017-08',
+  ]
 
   static flags = {
 		value: Flags.integer({
@@ -16,6 +27,10 @@ export default class OrdersAuthorizationAmountCents extends Command {
       description: 'the trigger attribute value',
       multiple: false,
       required: true,
+    }),
+    'api-version': Flags.string({
+      description: 'the Core API version of the request: this trigger is only in 2017-08',
+      env: 'CL_CLI_API_VERSION',
     }),
 	}
 
