@@ -8,7 +8,18 @@ const TRIGGER = 'customer_payment_source_id'
 
 export default class OrdersCustomerPaymentSourceId extends Command {
 
-	static description = triggers[TRIGGER].description
+	static description = `(deprecated since API version 2026-05) ${triggers[TRIGGER].description}`
+
+  static state = 'deprecated'
+
+  static deprecationOptions = {
+    message: triggers[TRIGGER].deprecated?.message,
+  }
+
+  static examples = [
+    '$ commercelayer orders:customer_payment_source_id <id> -v <value>',
+    '$ commercelayer orders:customer_payment_source_id <id> -v <value> --api-version 2017-08',
+  ]
 
   static flags = {
 		value: Flags.string({
@@ -16,6 +27,10 @@ export default class OrdersCustomerPaymentSourceId extends Command {
       description: 'the trigger attribute value',
       multiple: false,
       required: true,
+    }),
+    'api-version': Flags.string({
+      description: 'the Core API version of the request: this trigger is only in 2017-08',
+      env: 'CL_CLI_API_VERSION',
     }),
 	}
 

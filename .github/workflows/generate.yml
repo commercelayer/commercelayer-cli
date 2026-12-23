@@ -18,7 +18,7 @@ on:
         options:
           - production
       api_version:
-        description: 'Schema version (e.g. 7.11.6). Leave empty for the latest.'
+        description: 'OpenAPI schema version (e.g. 7.11.6), for cli-core only. Leave empty for the latest.'
         type: string
 
 permissions:

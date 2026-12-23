@@ -55,6 +55,10 @@ const flagValue = (type: TriggerType) => `value: Flags.${type}({
 /** A text as the content of a single-quoted string literal: backslashes and quotes escaped */
 const quote = (text: string): string => text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
 
+/** What the user is told when using a trigger that the latest API version doesn't have */
+const deprecationMessage = ({ action, deprecated }: Trigger): string =>
+  deprecated ? `The trigger ${action} is deprecated: it is only in the API version ${deprecated.versions.join(', ')}, not in the latest ones (from ${deprecated.since})` : ''
+
 const triggersModule = (template: string, triggers: Trigger[], indent: number): string => {
   const pad = ' '.repeat(indent)
   const close = ' '.repeat(indent - 2)
@@ -64,7 +68,8 @@ const triggersModule = (template: string, triggers: Trigger[], indent: number): 
 ${pad}action: '${t.action}',
 ${pad}trigger: '${t.trigger}',
 ${pad}type: '${t.type}',
-${pad}description: '${quote(t.description)}',
+${pad}description: '${quote(t.description)}',${t.deprecated ? `
+${pad}deprecated: { since: '${t.deprecated.since}', versions: [${t.deprecated.versions.map((v) => `'${v}'`).join(', ')}], message: '${deprecationMessage(t)}' },` : ''}
 ${close}},`,
     )
     .join('\n\t')
@@ -74,9 +79,39 @@ ${close}},`,
 /** Whether the trigger needs a value (-v), by the type of its attribute in the schema: a boolean one is sent as true */
 const needsValue = ({ type }: Trigger): boolean => type !== 'boolean'
 
+/** Shown in the help of the commands of the deprecated triggers, while it is hidden in all the others */
+const flagApiVersion = (versions: string[]) => `'api-version': Flags.string({
+      description: 'the Core API version of the request: this trigger is only in ${versions.join(', ')}',
+      env: 'CL_CLI_API_VERSION',
+    }),`
+
 const flagPlaceholders = (trigger: Trigger) => ({
-  FLAG_VALUE: needsValue(trigger) ? flagValue(trigger.type) : '',
-  FLAGS_IMPORT: needsValue(trigger) ? ', { Flags }' : '',
+  FLAG_VALUE: [needsValue(trigger) ? flagValue(trigger.type) : '', trigger.deprecated ? flagApiVersion(trigger.deprecated.versions) : ''].filter(Boolean).join('\n    '),
+  FLAGS_IMPORT: needsValue(trigger) || trigger.deprecated ? ', { Flags }' : '',
+})
+
+/** The description of a command, and what marks it as deprecated in the help and in the README */
+const helpPlaceholders = ({ deprecated, type }: Trigger, command: string) => ({
+  DESCRIPTION: deprecated ? `\`(deprecated since API version ${deprecated.since}) \${triggers[TRIGGER].description}\`` : 'triggers[TRIGGER].description',
+  DEPRECATION: deprecated
+    ? `
+
+  static state = 'deprecated'
+
+  static deprecationOptions = {
+    message: triggers[TRIGGER].deprecated?.message,
+  }
+
+  static examples = [
+    '$ commercelayer ${command} <id>${type === 'boolean' ? '' : ' -v <value>'}',
+    '$ commercelayer ${command} <id>${type === 'boolean' ? '' : ' -v <value>'} --api-version ${deprecated.versions[deprecated.versions.length - 1]}',
+  ]`
+    : '',
+})
+
+/** The spec of a deprecated trigger also checks the warning */
+const specWarningPlaceholder = ({ deprecated }: Trigger) => ({
+  WARNING_CHECK: deprecated ? `\n    expect(ctx.stderr.replace(/[\\s›]+/g, ' ')).to.contain('is only in the API version ${deprecated.versions.join(', ')}')` : '',
 })
 
 const specName = (fileName: string) => fileName.replace(/\.ts$/, '.test.ts')
@@ -133,12 +168,12 @@ export const triggerCommands =
           const command = render(
             actionTpl,
             { ACTION_ID: action, ACTION_NAME: Inflector.camelize(action), RESOURCE_NAME: resource, RESOURCE_TYPE: resType, RESOURCE_CLASS: resClass },
-            flagPlaceholders(trigger),
+            { ...flagPlaceholders(trigger), ...helpPlaceholders(trigger, `${resource}:${action}`) },
           )
           ctx.write(join(cmdDir, fileName), generated(command))
           ctx.write(
             join(spcDir, specName(fileName)),
-            generated(render(specTpl, { ACTION_ID: action, RESOURCE_NAME: resource, RESOURCE_TYPE: resType, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(trigger) })),
+            generated(render(specTpl, { ACTION_ID: action, RESOURCE_NAME: resource, RESOURCE_TYPE: resType, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(trigger), ...specWarningPlaceholder(trigger) })),
           )
         }
         ctx.log(`Created ${triggers.length} ${resource} command(s)`)
@@ -159,15 +194,16 @@ export const triggerCommands =
 
     const actionTpl = ctx.template('action')
     const specTpl = ctx.template('spec')
+    const topic = Inflector.pluralize(options.resource)
     const specTimeout = String(options.specTimeout ?? 15000)
 
     for (const trigger of triggers) {
       const { action } = trigger
       const fileName = `${snakeCase(action)}.ts`
-      ctx.write(join(options.commandsDir, fileName), generated(render(actionTpl, { ACTION_ID: action, ACTION_NAME: Inflector.camelize(action) }, flagPlaceholders(trigger))))
+      ctx.write(join(options.commandsDir, fileName), generated(render(actionTpl, { ACTION_ID: action, ACTION_NAME: Inflector.camelize(action) }, { ...flagPlaceholders(trigger), ...helpPlaceholders(trigger, `${topic}:${action}`) })))
       ctx.write(
         join(options.specsDir, specName(fileName)),
-        generated(render(specTpl, { ACTION_ID: action, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(trigger) })),
+        generated(render(specTpl, { ACTION_ID: action, SPEC_TIMEOUT: specTimeout, ...specValuePlaceholders(trigger), ...specWarningPlaceholder(trigger) })),
       )
     }
     ctx.log(`Created ${triggers.length} ${options.resource} command(s)`)

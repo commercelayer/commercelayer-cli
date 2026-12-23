@@ -15,6 +15,7 @@ describe('order:approve_and_capture', () => {
       .reply(200, single(resource('orders', 'rEs1')))
     const ctx = await runCommand(['order:approve_and_capture', 'rEs1', ...AUTH])
     if (ctx.error) throw ctx.error
+    expect(ctx.stderr.replace(/[\s›]+/g, ' ')).to.contain('is only in the API version 2017-08')
     expect(ctx.stdout).to.contain('Action approve_and_capture executed without errors')
     expect(ctx.stdout).to.contain('rEs1')
   })

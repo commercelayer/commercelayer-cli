@@ -17,6 +17,7 @@ describe('orders:customer_payment_source_id', () => {
       .reply(200, single(resource('orders', 'oRd1')))
     const ctx = await runCommand(['orders:customer_payment_source_id', 'oRd1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
+    expect(ctx.stderr.replace(/[\s›]+/g, ' ')).to.contain('is only in the API version 2017-08')
     expect(ctx.stdout).to.contain('Action customer_payment_source_id executed without errors on order oRd1')
   })
 })

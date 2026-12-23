@@ -15,6 +15,7 @@ describe('checkout_com_payment:authorize', () => {
       .reply(200, single(resource('checkout_com_payments', 'rEs1')))
     const ctx = await runCommand(['checkout_com_payment:authorize', 'rEs1', ...AUTH])
     if (ctx.error) throw ctx.error
+    expect(ctx.stderr.replace(/[\s›]+/g, ' ')).to.contain('is only in the API version 2017-08')
     expect(ctx.stdout).to.contain('Action authorize executed without errors')
     expect(ctx.stdout).to.contain('rEs1')
   })

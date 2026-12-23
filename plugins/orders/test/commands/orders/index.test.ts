@@ -42,4 +42,22 @@ describe('orders', () => {
     if (ctx.error) throw ctx.error
     expect(scope.isDone()).to.equal(true)
   })
+
+  it('warns about a deprecated trigger picked from the list', async () => {
+    let choices: Array<{ name: string; value: string }> = []
+    inquirer.prompt = (async ([question]: Array<{ choices: typeof choices }>) => {
+      choices = question.choices
+      return { trigger: 'capture' }
+    }) as unknown as typeof inquirer.prompt
+    api()
+      .get('/api/orders/oRd1')
+      .reply(200, single(resource('orders', 'oRd1')))
+      .patch('/api/orders/oRd1', (body) => body.data.attributes._capture === true)
+      .reply(200, single(resource('orders', 'oRd1')))
+    const ctx = await runCommand(['orders', 'oRd1', ...AUTH])
+    if (ctx.error) throw ctx.error
+    expect(choices.find((c) => c.value === 'capture')?.name).to.equal('capture (deprecated, only in the API version 2017-08)')
+    expect(ctx.stderr.replace(/[\s›]+/g, ' ')).to.contain('is only in the API version 2017-08')
+    expect(ctx.stdout).to.contain('Action capture executed without errors')
+  })
 })

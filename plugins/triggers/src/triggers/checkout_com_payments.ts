@@ -9,6 +9,7 @@ export const triggers: Record<string, Trigger> = {
       trigger: '_authorize',
       type: 'boolean',
       description: 'Send this attribute if you want to authorize the payment.',
+      deprecated: { since: '2026-05', versions: ['2017-08'], message: 'The trigger authorize is deprecated: it is only in the API version 2017-08, not in the latest ones (from 2026-05)' },
     },
 	details: {
       action: 'details',

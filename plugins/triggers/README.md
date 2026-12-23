@@ -37,6 +37,8 @@ $ commercelayer plugins:install triggers
 * [`commercelayer adyen_gateway:check ID`](#commercelayer-adyen_gatewaycheck-id)
 * [`commercelayer adyen_gateway:disable ID`](#commercelayer-adyen_gatewaydisable-id)
 * [`commercelayer adyen_gateway:enable ID`](#commercelayer-adyen_gatewayenable-id)
+* [`commercelayer adyen_gateway:refresh_webhook_secrets ID`](#commercelayer-adyen_gatewayrefresh_webhook_secrets-id)
+* [`commercelayer adyen_gateway:update_webhooks ID`](#commercelayer-adyen_gatewayupdate_webhooks-id)
 * [`commercelayer adyen_payment ID`](#commercelayer-adyen_payment-id)
 * [`commercelayer adyen_payment:authorize ID`](#commercelayer-adyen_paymentauthorize-id)
 * [`commercelayer adyen_payment:balance ID`](#commercelayer-adyen_paymentbalance-id)
@@ -196,6 +198,7 @@ $ commercelayer plugins:install triggers
 * [`commercelayer order:nullify_payment_source ID`](#commercelayer-ordernullify_payment_source-id)
 * [`commercelayer order:pending ID`](#commercelayer-orderpending-id)
 * [`commercelayer order:place ID`](#commercelayer-orderplace-id)
+* [`commercelayer order:placeable ID`](#commercelayer-orderplaceable-id)
 * [`commercelayer order:refresh ID`](#commercelayer-orderrefresh-id)
 * [`commercelayer order:refresh_prices ID`](#commercelayer-orderrefresh_prices-id)
 * [`commercelayer order:refund ID`](#commercelayer-orderrefund-id)
@@ -212,6 +215,7 @@ $ commercelayer plugins:install triggers
 * [`commercelayer order:unarchive ID`](#commercelayer-orderunarchive-id)
 * [`commercelayer order:update_taxes ID`](#commercelayer-orderupdate_taxes-id)
 * [`commercelayer order:validate ID`](#commercelayer-ordervalidate-id)
+* [`commercelayer order:validate_tax_exemption_code ID`](#commercelayer-ordervalidate_tax_exemption_code-id)
 * [`commercelayer order_subscription ID`](#commercelayer-order_subscription-id)
 * [`commercelayer order_subscription:activate ID`](#commercelayer-order_subscriptionactivate-id)
 * [`commercelayer order_subscription:add_tags ID`](#commercelayer-order_subscriptionadd_tags-id)
@@ -219,9 +223,56 @@ $ commercelayer plugins:install triggers
 * [`commercelayer order_subscription:convert ID`](#commercelayer-order_subscriptionconvert-id)
 * [`commercelayer order_subscription:deactivate ID`](#commercelayer-order_subscriptiondeactivate-id)
 * [`commercelayer order_subscription:remove_tags ID`](#commercelayer-order_subscriptionremove_tags-id)
+* [`commercelayer payment_link ID`](#commercelayer-payment_link-id)
+* [`commercelayer payment_link:cancel ID`](#commercelayer-payment_linkcancel-id)
+* [`commercelayer payment_link:refresh ID`](#commercelayer-payment_linkrefresh-id)
 * [`commercelayer payment_method ID`](#commercelayer-payment_method-id)
 * [`commercelayer payment_method:disable ID`](#commercelayer-payment_methoddisable-id)
 * [`commercelayer payment_method:enable ID`](#commercelayer-payment_methodenable-id)
+* [`commercelayer payment_rule ID`](#commercelayer-payment_rule-id)
+* [`commercelayer payment_rule:disable ID`](#commercelayer-payment_ruledisable-id)
+* [`commercelayer payment_rule:enable ID`](#commercelayer-payment_ruleenable-id)
+* [`commercelayer payment_session ID`](#commercelayer-payment_session-id)
+* [`commercelayer payment_session:additional_data ID`](#commercelayer-payment_sessionadditional_data-id)
+* [`commercelayer payment_session:refresh ID`](#commercelayer-payment_sessionrefresh-id)
+* [`commercelayer payment_setting_adyen ID`](#commercelayer-payment_setting_adyen-id)
+* [`commercelayer payment_setting_adyen:check ID`](#commercelayer-payment_setting_adyencheck-id)
+* [`commercelayer payment_setting_adyen:disable ID`](#commercelayer-payment_setting_adyendisable-id)
+* [`commercelayer payment_setting_adyen:enable ID`](#commercelayer-payment_setting_adyenenable-id)
+* [`commercelayer payment_setting_adyen:provision_webhook ID`](#commercelayer-payment_setting_adyenprovision_webhook-id)
+* [`commercelayer payment_setting_braintree ID`](#commercelayer-payment_setting_braintree-id)
+* [`commercelayer payment_setting_braintree:check ID`](#commercelayer-payment_setting_braintreecheck-id)
+* [`commercelayer payment_setting_braintree:disable ID`](#commercelayer-payment_setting_braintreedisable-id)
+* [`commercelayer payment_setting_braintree:enable ID`](#commercelayer-payment_setting_braintreeenable-id)
+* [`commercelayer payment_setting_checkout_com ID`](#commercelayer-payment_setting_checkout_com-id)
+* [`commercelayer payment_setting_checkout_com:check ID`](#commercelayer-payment_setting_checkout_comcheck-id)
+* [`commercelayer payment_setting_checkout_com:disable ID`](#commercelayer-payment_setting_checkout_comdisable-id)
+* [`commercelayer payment_setting_checkout_com:enable ID`](#commercelayer-payment_setting_checkout_comenable-id)
+* [`commercelayer payment_setting_checkout_com:provision_webhook ID`](#commercelayer-payment_setting_checkout_comprovision_webhook-id)
+* [`commercelayer payment_setting_external ID`](#commercelayer-payment_setting_external-id)
+* [`commercelayer payment_setting_external:disable ID`](#commercelayer-payment_setting_externaldisable-id)
+* [`commercelayer payment_setting_external:enable ID`](#commercelayer-payment_setting_externalenable-id)
+* [`commercelayer payment_setting_external:regenerate_shared_secret ID`](#commercelayer-payment_setting_externalregenerate_shared_secret-id)
+* [`commercelayer payment_setting_external:reset_circuit ID`](#commercelayer-payment_setting_externalreset_circuit-id)
+* [`commercelayer payment_setting_gift_card ID`](#commercelayer-payment_setting_gift_card-id)
+* [`commercelayer payment_setting_gift_card:disable ID`](#commercelayer-payment_setting_gift_carddisable-id)
+* [`commercelayer payment_setting_gift_card:enable ID`](#commercelayer-payment_setting_gift_cardenable-id)
+* [`commercelayer payment_setting_manual ID`](#commercelayer-payment_setting_manual-id)
+* [`commercelayer payment_setting_manual:disable ID`](#commercelayer-payment_setting_manualdisable-id)
+* [`commercelayer payment_setting_manual:enable ID`](#commercelayer-payment_setting_manualenable-id)
+* [`commercelayer payment_setting_paypal ID`](#commercelayer-payment_setting_paypal-id)
+* [`commercelayer payment_setting_paypal:check ID`](#commercelayer-payment_setting_paypalcheck-id)
+* [`commercelayer payment_setting_paypal:disable ID`](#commercelayer-payment_setting_paypaldisable-id)
+* [`commercelayer payment_setting_paypal:enable ID`](#commercelayer-payment_setting_paypalenable-id)
+* [`commercelayer payment_setting_paypal:provision_webhook ID`](#commercelayer-payment_setting_paypalprovision_webhook-id)
+* [`commercelayer payment_setting_stripe ID`](#commercelayer-payment_setting_stripe-id)
+* [`commercelayer payment_setting_stripe:check ID`](#commercelayer-payment_setting_stripecheck-id)
+* [`commercelayer payment_setting_stripe:disable ID`](#commercelayer-payment_setting_stripedisable-id)
+* [`commercelayer payment_setting_stripe:enable ID`](#commercelayer-payment_setting_stripeenable-id)
+* [`commercelayer payment_setting_stripe:provision_webhook ID`](#commercelayer-payment_setting_stripeprovision_webhook-id)
+* [`commercelayer payment_wallet ID`](#commercelayer-payment_wallet-id)
+* [`commercelayer payment_wallet:cancel ID`](#commercelayer-payment_walletcancel-id)
+* [`commercelayer payment_wallet:refresh ID`](#commercelayer-payment_walletrefresh-id)
 * [`commercelayer paypal_gateway ID`](#commercelayer-paypal_gateway-id)
 * [`commercelayer paypal_gateway:check ID`](#commercelayer-paypal_gatewaycheck-id)
 * [`commercelayer paypal_gateway:disable ID`](#commercelayer-paypal_gatewaydisable-id)
@@ -479,6 +530,51 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/adyen_gateway/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/adyen_gateway/enable.ts)_
+
+### `commercelayer adyen_gateway:refresh_webhook_secrets ID`
+
+Send this attribute if you want to refresh the gateway webhook endpoint secret.
+
+```sh-session
+USAGE
+  $ commercelayer adyen_gateway:refresh_webhook_secrets ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to refresh the gateway webhook endpoint secret.
+```
+
+_See code: [src/commands/adyen_gateway/refresh_webhook_secrets.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/adyen_gateway/refresh_webhook_secrets.ts)_
+
+### `commercelayer adyen_gateway:update_webhooks ID`
+
+Send this attribute if you want to create or sync the gateway webhook, adopting any webhook already pointing to the gateway URL, and refresh its secret.
+
+```sh-session
+USAGE
+  $ commercelayer adyen_gateway:update_webhooks ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to create or sync the gateway webhook, adopting any webhook already pointing to the
+  gateway URL, and refresh its secret.
+```
+
+_See code: [src/commands/adyen_gateway/update_webhooks.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/adyen_gateway/update_webhooks.ts)_
 
 ### `commercelayer adyen_payment ID`
 
@@ -1398,22 +1494,29 @@ _See code: [src/commands/checkout_com_payment/index.ts](https://github.com/comme
 
 ### `commercelayer checkout_com_payment:authorize ID`
 
-Send this attribute if you want to authorize the payment.
+(deprecated since API version 2026-05) Send this attribute if you want to authorize the payment.
 
 ```sh-session
 USAGE
-  $ commercelayer checkout_com_payment:authorize ID [-u [-j -p]]
+  $ commercelayer checkout_com_payment:authorize ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to authorize the payment.
+  (deprecated since API version 2026-05) Send this attribute if you want to authorize the payment.
+
+EXAMPLES
+  $ commercelayer checkout_com_payment:authorize <id>
+
+  $ commercelayer checkout_com_payment:authorize <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/checkout_com_payment/authorize.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/checkout_com_payment/authorize.ts)_
@@ -3701,22 +3804,30 @@ _See code: [src/commands/order/approve.ts](https://github.com/commercelayer/comm
 
 ### `commercelayer order:approve_and_capture ID`
 
-Send this attribute if you want to approve and capture a placed order. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to approve and capture a placed order. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer order:approve_and_capture ID [-u [-j -p]]
+  $ commercelayer order:approve_and_capture ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to approve and capture a placed order. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to approve and capture a placed order. Cannot
+  be passed by sales channels.
+
+EXAMPLES
+  $ commercelayer order:approve_and_capture <id>
+
+  $ commercelayer order:approve_and_capture <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/approve_and_capture.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/approve_and_capture.ts)_
@@ -3745,45 +3856,60 @@ _See code: [src/commands/order/archive.ts](https://github.com/commercelayer/comm
 
 ### `commercelayer order:authorization_amount_cents ID`
 
-Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
+(deprecated since API version 2026-05) Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
 
 ```sh-session
 USAGE
-  $ commercelayer order:authorization_amount_cents ID -v <value> [-u [-j -p]]
+  $ commercelayer order:authorization_amount_cents ID -v <value> [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json           print result in JSON format
-  -p, --print          print out the modified resource
-  -u, --unformatted    print JSON output without indentation
-  -v, --value=<value>  (required) the trigger attribute value
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+  -v, --value=<value>        (required) the trigger attribute value
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
+  (deprecated since API version 2026-05) Send this attribute as a value in cents if you want to overwrite the amount to
+  be authorized.
+
+EXAMPLES
+  $ commercelayer order:authorization_amount_cents <id> -v <value>
+
+  $ commercelayer order:authorization_amount_cents <id> -v <value> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/authorization_amount_cents.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/authorization_amount_cents.ts)_
 
 ### `commercelayer order:authorize ID`
 
-Send this attribute if you want to authorize the order's payment source.
+(deprecated since API version 2026-05) Send this attribute if you want to authorize the order's payment source.
 
 ```sh-session
 USAGE
-  $ commercelayer order:authorize ID [-u [-j -p]]
+  $ commercelayer order:authorize ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to authorize the order's payment source.
+  (deprecated since API version 2026-05) Send this attribute if you want to authorize the order's payment source.
+
+EXAMPLES
+  $ commercelayer order:authorize <id>
+
+  $ commercelayer order:authorize <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/authorize.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/authorize.ts)_
@@ -3857,22 +3983,30 @@ _See code: [src/commands/order/cancel.ts](https://github.com/commercelayer/comme
 
 ### `commercelayer order:capture ID`
 
-Send this attribute if you want to capture an authorized order. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to capture an authorized order. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer order:capture ID [-u [-j -p]]
+  $ commercelayer order:capture ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to capture an authorized order. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to capture an authorized order. Cannot be
+  passed by sales channels.
+
+EXAMPLES
+  $ commercelayer order:capture <id>
+
+  $ commercelayer order:capture <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/capture.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/capture.ts)_
@@ -3925,47 +4059,63 @@ _See code: [src/commands/order/create_subscriptions.ts](https://github.com/comme
 
 ### `commercelayer order:customer_payment_source_id ID`
 
-The id of the customer payment source (i.e. credit card) that you want to use as the order's payment source.
+(deprecated since API version 2026-05) The id of the customer payment source (i.e. credit card) that you want to use as the order's payment source.
 
 ```sh-session
 USAGE
-  $ commercelayer order:customer_payment_source_id ID -v <value> [-u [-j -p]]
+  $ commercelayer order:customer_payment_source_id ID -v <value> [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json           print result in JSON format
-  -p, --print          print out the modified resource
-  -u, --unformatted    print JSON output without indentation
-  -v, --value=<value>  (required) the trigger attribute value
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+  -v, --value=<value>        (required) the trigger attribute value
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  The id of the customer payment source (i.e. credit card) that you want to use as the order's payment source.
+  (deprecated since API version 2026-05) The id of the customer payment source (i.e. credit card) that you want to use
+  as the order's payment source.
+
+EXAMPLES
+  $ commercelayer order:customer_payment_source_id <id> -v <value>
+
+  $ commercelayer order:customer_payment_source_id <id> -v <value> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/customer_payment_source_id.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/customer_payment_source_id.ts)_
 
 ### `commercelayer order:fix_payment_source ID`
 
-Send this attribute if you want to set the payment source associated with the last succeeded authorization. At the end of the fix the order should be placed and authorized and ready to be approved. A tentative to fix the payment source is done before approval automatically. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to set the payment source associated with the last succeeded authorization. At the end of the fix the order should be placed and authorized and ready to be approved. A tentative to fix the payment source is done before approval automatically. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer order:fix_payment_source ID [-u [-j -p]]
+  $ commercelayer order:fix_payment_source ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to set the payment source associated with the last succeeded authorization. At the end
-  of the fix the order should be placed and authorized and ready to be approved. A tentative to fix the payment source
-  is done before approval automatically. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to set the payment source associated with the
+  last succeeded authorization. At the end of the fix the order should be placed and authorized and ready to be
+  approved. A tentative to fix the payment source is done before approval automatically. Cannot be passed by sales
+  channels.
+
+EXAMPLES
+  $ commercelayer order:fix_payment_source <id>
+
+  $ commercelayer order:fix_payment_source <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/fix_payment_source.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/fix_payment_source.ts)_
@@ -3995,22 +4145,29 @@ _See code: [src/commands/order/fulfill.ts](https://github.com/commercelayer/comm
 
 ### `commercelayer order:nullify_payment_source ID`
 
-Send this attribute if you want to nullify the payment source for this order.
+(deprecated since API version 2026-05) Send this attribute if you want to nullify the payment source for this order.
 
 ```sh-session
 USAGE
-  $ commercelayer order:nullify_payment_source ID [-u [-j -p]]
+  $ commercelayer order:nullify_payment_source ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to nullify the payment source for this order.
+  (deprecated since API version 2026-05) Send this attribute if you want to nullify the payment source for this order.
+
+EXAMPLES
+  $ commercelayer order:nullify_payment_source <id>
+
+  $ commercelayer order:nullify_payment_source <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/nullify_payment_source.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/nullify_payment_source.ts)_
@@ -4059,6 +4216,28 @@ DESCRIPTION
 
 _See code: [src/commands/order/place.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/place.ts)_
 
+### `commercelayer order:placeable ID`
+
+Send this attribute if you want to check if the order is placeable.
+
+```sh-session
+USAGE
+  $ commercelayer order:placeable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to check if the order is placeable.
+```
+
+_See code: [src/commands/order/placeable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/placeable.ts)_
+
 ### `commercelayer order:refresh ID`
 
 Send this attribute if you want to manually refresh the order.
@@ -4106,22 +4285,30 @@ _See code: [src/commands/order/refresh_prices.ts](https://github.com/commercelay
 
 ### `commercelayer order:refund ID`
 
-Send this attribute if you want to refund a captured order. Cannot be passed by sales channels.
+(deprecated since API version 2026-05) Send this attribute if you want to refund a captured order. Cannot be passed by sales channels.
 
 ```sh-session
 USAGE
-  $ commercelayer order:refund ID [-u [-j -p]]
+  $ commercelayer order:refund ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to refund a captured order. Cannot be passed by sales channels.
+  (deprecated since API version 2026-05) Send this attribute if you want to refund a captured order. Cannot be passed by
+  sales channels.
+
+EXAMPLES
+  $ commercelayer order:refund <id>
+
+  $ commercelayer order:refund <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/refund.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/refund.ts)_
@@ -4221,23 +4408,30 @@ _See code: [src/commands/order/save_billing_address_to_customer_address_book.ts]
 
 ### `commercelayer order:save_payment_source_to_customer_wallet ID`
 
-Send this attribute if you want the order's payment source to be saved in the customer's wallet as a customer payment source.
+(deprecated since API version 2026-05) Send this attribute if you want the order's payment source to be saved in the customer's wallet as a customer payment source.
 
 ```sh-session
 USAGE
-  $ commercelayer order:save_payment_source_to_customer_wallet ID [-u [-j -p]]
+  $ commercelayer order:save_payment_source_to_customer_wallet ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want the order's payment source to be saved in the customer's wallet as a customer payment
-  source.
+  (deprecated since API version 2026-05) Send this attribute if you want the order's payment source to be saved in the
+  customer's wallet as a customer payment source.
+
+EXAMPLES
+  $ commercelayer order:save_payment_source_to_customer_wallet <id>
+
+  $ commercelayer order:save_payment_source_to_customer_wallet <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/order/save_payment_source_to_customer_wallet.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/save_payment_source_to_customer_wallet.ts)_
@@ -4423,6 +4617,30 @@ DESCRIPTION
 
 _See code: [src/commands/order/validate.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/validate.ts)_
 
+### `commercelayer order:validate_tax_exemption_code ID`
+
+Send this attribute if you want to check the customer tax exemption code against the order's tax calculator, before taxes are calculated. Returns an error if the code is not valid for the tax calculator or the order's country (currently checked for Avalara and Vertex accounts passing the tax exemption code only).
+
+```sh-session
+USAGE
+  $ commercelayer order:validate_tax_exemption_code ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to check the customer tax exemption code against the order's tax calculator, before
+  taxes are calculated. Returns an error if the code is not valid for the tax calculator or the order's country
+  (currently checked for Avalara and Vertex accounts passing the tax exemption code only).
+```
+
+_See code: [src/commands/order/validate_tax_exemption_code.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order/validate_tax_exemption_code.ts)_
+
 ### `commercelayer order_subscription ID`
 
 Execute an action on a resource of type order_subscriptions.
@@ -4582,6 +4800,72 @@ DESCRIPTION
 
 _See code: [src/commands/order_subscription/remove_tags.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/order_subscription/remove_tags.ts)_
 
+### `commercelayer payment_link ID`
+
+Execute an action on a resource of type payment_links.
+
+```sh-session
+USAGE
+  $ commercelayer payment_link ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_links
+```
+
+_See code: [src/commands/payment_link/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_link/index.ts)_
+
+### `commercelayer payment_link:cancel ID`
+
+Send this attribute if you want to cancel this payment link. Cannot be passed by sales channels.
+
+```sh-session
+USAGE
+  $ commercelayer payment_link:cancel ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to cancel this payment link. Cannot be passed by sales channels.
+```
+
+_See code: [src/commands/payment_link/cancel.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_link/cancel.ts)_
+
+### `commercelayer payment_link:refresh ID`
+
+Send this attribute if you want to sync the payment link status with the payment gateway.
+
+```sh-session
+USAGE
+  $ commercelayer payment_link:refresh ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to sync the payment link status with the payment gateway.
+```
+
+_See code: [src/commands/payment_link/refresh.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_link/refresh.ts)_
+
 ### `commercelayer payment_method ID`
 
 Execute an action on a resource of type payment_methods.
@@ -4647,6 +4931,975 @@ DESCRIPTION
 ```
 
 _See code: [src/commands/payment_method/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_method/enable.ts)_
+
+### `commercelayer payment_rule ID`
+
+Execute an action on a resource of type payment_rules.
+
+```sh-session
+USAGE
+  $ commercelayer payment_rule ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_rules
+```
+
+_See code: [src/commands/payment_rule/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_rule/index.ts)_
+
+### `commercelayer payment_rule:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_rule:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_rule/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_rule/disable.ts)_
+
+### `commercelayer payment_rule:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_rule:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_rule/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_rule/enable.ts)_
+
+### `commercelayer payment_session ID`
+
+Execute an action on a resource of type payment_sessions.
+
+```sh-session
+USAGE
+  $ commercelayer payment_session ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_sessions
+```
+
+_See code: [src/commands/payment_session/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_session/index.ts)_
+
+### `commercelayer payment_session:additional_data ID`
+
+Send this attribute if you want to request additional data for the payment.
+
+```sh-session
+USAGE
+  $ commercelayer payment_session:additional_data ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to request additional data for the payment.
+```
+
+_See code: [src/commands/payment_session/additional_data.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_session/additional_data.ts)_
+
+### `commercelayer payment_session:refresh ID`
+
+Send this attribute if you want to update the payment session with fresh data from the payment gateway.
+
+```sh-session
+USAGE
+  $ commercelayer payment_session:refresh ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to update the payment session with fresh data from the payment gateway.
+```
+
+_See code: [src/commands/payment_session/refresh.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_session/refresh.ts)_
+
+### `commercelayer payment_setting_adyen ID`
+
+Execute an action on a resource of type payment_setting_adyens.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_adyen ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_adyens
+```
+
+_See code: [src/commands/payment_setting_adyen/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_adyen/index.ts)_
+
+### `commercelayer payment_setting_adyen:check ID`
+
+Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_adyen:check ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+```
+
+_See code: [src/commands/payment_setting_adyen/check.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_adyen/check.ts)_
+
+### `commercelayer payment_setting_adyen:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_adyen:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_adyen/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_adyen/disable.ts)_
+
+### `commercelayer payment_setting_adyen:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_adyen:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_adyen/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_adyen/enable.ts)_
+
+### `commercelayer payment_setting_adyen:provision_webhook ID`
+
+Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_adyen:provision_webhook ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+```
+
+_See code: [src/commands/payment_setting_adyen/provision_webhook.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_adyen/provision_webhook.ts)_
+
+### `commercelayer payment_setting_braintree ID`
+
+Execute an action on a resource of type payment_setting_braintrees.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_braintree ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_braintrees
+```
+
+_See code: [src/commands/payment_setting_braintree/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_braintree/index.ts)_
+
+### `commercelayer payment_setting_braintree:check ID`
+
+Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_braintree:check ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+```
+
+_See code: [src/commands/payment_setting_braintree/check.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_braintree/check.ts)_
+
+### `commercelayer payment_setting_braintree:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_braintree:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_braintree/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_braintree/disable.ts)_
+
+### `commercelayer payment_setting_braintree:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_braintree:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_braintree/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_braintree/enable.ts)_
+
+### `commercelayer payment_setting_checkout_com ID`
+
+Execute an action on a resource of type payment_setting_checkout_coms.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_checkout_com ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_checkout_coms
+```
+
+_See code: [src/commands/payment_setting_checkout_com/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_checkout_com/index.ts)_
+
+### `commercelayer payment_setting_checkout_com:check ID`
+
+Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_checkout_com:check ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+```
+
+_See code: [src/commands/payment_setting_checkout_com/check.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_checkout_com/check.ts)_
+
+### `commercelayer payment_setting_checkout_com:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_checkout_com:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_checkout_com/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_checkout_com/disable.ts)_
+
+### `commercelayer payment_setting_checkout_com:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_checkout_com:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_checkout_com/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_checkout_com/enable.ts)_
+
+### `commercelayer payment_setting_checkout_com:provision_webhook ID`
+
+Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_checkout_com:provision_webhook ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+```
+
+_See code: [src/commands/payment_setting_checkout_com/provision_webhook.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_checkout_com/provision_webhook.ts)_
+
+### `commercelayer payment_setting_external ID`
+
+Execute an action on a resource of type payment_setting_externals.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_external ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_externals
+```
+
+_See code: [src/commands/payment_setting_external/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_external/index.ts)_
+
+### `commercelayer payment_setting_external:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_external:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_external/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_external/disable.ts)_
+
+### `commercelayer payment_setting_external:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_external:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_external/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_external/enable.ts)_
+
+### `commercelayer payment_setting_external:regenerate_shared_secret ID`
+
+Send this attribute if you want to regenerate the shared secret.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_external:regenerate_shared_secret ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to regenerate the shared secret.
+```
+
+_See code: [src/commands/payment_setting_external/regenerate_shared_secret.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_external/regenerate_shared_secret.ts)_
+
+### `commercelayer payment_setting_external:reset_circuit ID`
+
+Send this attribute if you want to reset the circuit breaker associated to this resource to 'closed' state and zero failures count. Cannot be passed by sales channels.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_external:reset_circuit ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to reset the circuit breaker associated to this resource to 'closed' state and zero
+  failures count. Cannot be passed by sales channels.
+```
+
+_See code: [src/commands/payment_setting_external/reset_circuit.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_external/reset_circuit.ts)_
+
+### `commercelayer payment_setting_gift_card ID`
+
+Execute an action on a resource of type payment_setting_gift_cards.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_gift_card ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_gift_cards
+```
+
+_See code: [src/commands/payment_setting_gift_card/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_gift_card/index.ts)_
+
+### `commercelayer payment_setting_gift_card:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_gift_card:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_gift_card/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_gift_card/disable.ts)_
+
+### `commercelayer payment_setting_gift_card:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_gift_card:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_gift_card/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_gift_card/enable.ts)_
+
+### `commercelayer payment_setting_manual ID`
+
+Execute an action on a resource of type payment_setting_manuals.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_manual ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_manuals
+```
+
+_See code: [src/commands/payment_setting_manual/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_manual/index.ts)_
+
+### `commercelayer payment_setting_manual:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_manual:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_manual/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_manual/disable.ts)_
+
+### `commercelayer payment_setting_manual:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_manual:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_manual/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_manual/enable.ts)_
+
+### `commercelayer payment_setting_paypal ID`
+
+Execute an action on a resource of type payment_setting_paypals.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_paypal ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_paypals
+```
+
+_See code: [src/commands/payment_setting_paypal/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_paypal/index.ts)_
+
+### `commercelayer payment_setting_paypal:check ID`
+
+Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_paypal:check ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+```
+
+_See code: [src/commands/payment_setting_paypal/check.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_paypal/check.ts)_
+
+### `commercelayer payment_setting_paypal:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_paypal:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_paypal/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_paypal/disable.ts)_
+
+### `commercelayer payment_setting_paypal:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_paypal:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_paypal/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_paypal/enable.ts)_
+
+### `commercelayer payment_setting_paypal:provision_webhook ID`
+
+Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_paypal:provision_webhook ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+```
+
+_See code: [src/commands/payment_setting_paypal/provision_webhook.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_paypal/provision_webhook.ts)_
+
+### `commercelayer payment_setting_stripe ID`
+
+Execute an action on a resource of type payment_setting_stripes.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_stripe ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_setting_stripes
+```
+
+_See code: [src/commands/payment_setting_stripe/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_stripe/index.ts)_
+
+### `commercelayer payment_setting_stripe:check ID`
+
+Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_stripe:check ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to validate the payment gateway credentials using the gateway’s own APIs.
+```
+
+_See code: [src/commands/payment_setting_stripe/check.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_stripe/check.ts)_
+
+### `commercelayer payment_setting_stripe:disable ID`
+
+Send this attribute if you want to mark this resource as disabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_stripe:disable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as disabled.
+```
+
+_See code: [src/commands/payment_setting_stripe/disable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_stripe/disable.ts)_
+
+### `commercelayer payment_setting_stripe:enable ID`
+
+Send this attribute if you want to mark this resource as enabled.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_stripe:enable ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to mark this resource as enabled.
+```
+
+_See code: [src/commands/payment_setting_stripe/enable.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_stripe/enable.ts)_
+
+### `commercelayer payment_setting_stripe:provision_webhook ID`
+
+Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+
+```sh-session
+USAGE
+  $ commercelayer payment_setting_stripe:provision_webhook ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to retry the automatic creation of the gateway webhook for a pending payment setting.
+```
+
+_See code: [src/commands/payment_setting_stripe/provision_webhook.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_setting_stripe/provision_webhook.ts)_
+
+### `commercelayer payment_wallet ID`
+
+Execute an action on a resource of type payment_wallets.
+
+```sh-session
+USAGE
+  $ commercelayer payment_wallet ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  execute an action on a resource of type payment_wallets
+```
+
+_See code: [src/commands/payment_wallet/index.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_wallet/index.ts)_
+
+### `commercelayer payment_wallet:cancel ID`
+
+Send this attribute if you want to cancel this payment wallet.
+
+```sh-session
+USAGE
+  $ commercelayer payment_wallet:cancel ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to cancel this payment wallet.
+```
+
+_See code: [src/commands/payment_wallet/cancel.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_wallet/cancel.ts)_
+
+### `commercelayer payment_wallet:refresh ID`
+
+Send this attribute if you want to update the payment wallet with fresh data from the payment gateway.
+
+```sh-session
+USAGE
+  $ commercelayer payment_wallet:refresh ID [-u [-j -p]]
+
+ARGUMENTS
+  ID  the unique id of the resource
+
+FLAGS
+  -j, --json         print result in JSON format
+  -p, --print        print out the modified resource
+  -u, --unformatted  print JSON output without indentation
+
+DESCRIPTION
+  Send this attribute if you want to update the payment wallet with fresh data from the payment gateway.
+```
+
+_See code: [src/commands/payment_wallet/refresh.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/payment_wallet/refresh.ts)_
 
 ### `commercelayer paypal_gateway ID`
 
@@ -5141,45 +6394,59 @@ _See code: [src/commands/return/receive.ts](https://github.com/commercelayer/com
 
 ### `commercelayer return:refund ID`
 
-Send this attribute if you want to create a refund for this return.
+(deprecated since API version 2026-05) Send this attribute if you want to create a refund for this return.
 
 ```sh-session
 USAGE
-  $ commercelayer return:refund ID [-u [-j -p]]
+  $ commercelayer return:refund ID [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute if you want to create a refund for this return.
+  (deprecated since API version 2026-05) Send this attribute if you want to create a refund for this return.
+
+EXAMPLES
+  $ commercelayer return:refund <id>
+
+  $ commercelayer return:refund <id> --api-version 2017-08
 ```
 
 _See code: [src/commands/return/refund.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/return/refund.ts)_
 
 ### `commercelayer return:refund_amount_cents ID`
 
-Send this attribute as a value in cents to specify the amount to be refunded.
+(deprecated since API version 2026-05) Send this attribute as a value in cents to specify the amount to be refunded.
 
 ```sh-session
 USAGE
-  $ commercelayer return:refund_amount_cents ID -v <value> [-u [-j -p]]
+  $ commercelayer return:refund_amount_cents ID -v <value> [--api-version <value>] [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json           print result in JSON format
-  -p, --print          print out the modified resource
-  -u, --unformatted    print JSON output without indentation
-  -v, --value=<value>  (required) the trigger attribute value
+  -j, --json                 print result in JSON format
+  -p, --print                print out the modified resource
+  -u, --unformatted          print JSON output without indentation
+  -v, --value=<value>        (required) the trigger attribute value
+      --api-version=<value>  [env: CL_CLI_API_VERSION] the Core API version of the request: this trigger is only in
+                             2017-08
 
 DESCRIPTION
-  Send this attribute as a value in cents to specify the amount to be refunded.
+  (deprecated since API version 2026-05) Send this attribute as a value in cents to specify the amount to be refunded.
+
+EXAMPLES
+  $ commercelayer return:refund_amount_cents <id> -v <value>
+
+  $ commercelayer return:refund_amount_cents <id> -v <value> --api-version 2017-08
 ```
 
 _See code: [src/commands/return/refund_amount_cents.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/triggers/src/commands/return/refund_amount_cents.ts)_

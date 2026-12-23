@@ -17,6 +17,7 @@ describe('orders:authorization_amount_cents', () => {
       .reply(200, single(resource('orders', 'oRd1')))
     const ctx = await runCommand(['orders:authorization_amount_cents', 'oRd1', ...AUTH, '-v', '500'])
     if (ctx.error) throw ctx.error
+    expect(ctx.stderr.replace(/[\s›]+/g, ' ')).to.contain('is only in the API version 2017-08')
     expect(ctx.stdout).to.contain('Action authorization_amount_cents executed without errors on order oRd1')
   })
 })
