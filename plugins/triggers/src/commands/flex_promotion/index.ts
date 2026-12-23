@@ -4,6 +4,7 @@ import { clColor } from '@commercelayer/cli-core'
 import inquirer from 'inquirer'
 import Command from '../../base'
 import exec from '../../exec'
+import { promptValue } from '../../prompt'
 import { triggers } from '../../triggers/flex_promotions'
 
 
@@ -41,10 +42,11 @@ export default class FlexPromotionIndex extends Command {
     const id = args.id
 
     const action = await promptAction(id)
+    const value = await promptValue(triggers[action])
 
     const fields = [] as string[]
 
-    const res = await exec('flex_promotions', id, action, flags, fields)
+    const res = await exec('flex_promotions', id, action, { ...flags, value }, fields)
 
     this.log()
     this.printOutput(res, flags)

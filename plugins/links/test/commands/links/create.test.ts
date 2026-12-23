@@ -69,4 +69,24 @@ describe('links:create', () => {
     const ctx = await runCommand(['links:create', ...AUTH, '-t', 'skus', '-i', 'nope', '-I', CLIENT_ID, '-S', 'market:id:mkT1', '-e', '2027-09-01'])
     expect(ctx.error?.message).to.match(/Non existent or not accessible sku with id nope/)
   })
+
+  for (const [date, expected] of [
+    ['2027-09-01T10:30:00Z', '2027-09-01T10:30:00.000Z'],
+    ['2027-09-01T10:30Z', '2027-09-01T10:30:00.000Z'],
+    ['2027-09-01T10:30:00', '2027-09-01T10:30:00.000Z'],
+    ['2027-09-01T10:30:00.123', '2027-09-01T10:30:00.123Z'],
+    ['2027-09-01T10:30:00+02:00', '2027-09-01T08:30:00.000Z'],
+    ['2027', '2027-01-01T00:00:00.000Z'],
+  ])
+    it(`accepts the date ${date}`, async () => {
+      api()
+        .get('/api/skus/skuId')
+        .reply(200, sku)
+        .post('/api/links', (body) => body.data.attributes.expires_at === expected)
+        .query(true)
+        .reply(201, created)
+      const ctx = await runCommand(['links:create', ...AUTH, ...FLAGS.slice(0, -1), date])
+      if (ctx.error) throw ctx.error
+      expect(ctx.stdout).to.contain('created new link lnK1')
+    })
 })

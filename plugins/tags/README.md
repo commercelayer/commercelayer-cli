@@ -63,10 +63,10 @@ Add one or more tags to a set of resources.
 
 ```sh-session
 USAGE
-  $ commercelayer tags:add -n <value>... -t <value> -i <value>... [-C <value>] [-v]
+  $ commercelayer tags:add -n <value>... -t <value> -i <value>... [-C] [-v]
 
 FLAGS
-  -C, --create=<value>   create tags if doesn't exist
+  -C, --create           create the tags that don't exist
   -i, --id=<value>...    (required) the IDs of the resources to tag
   -n, --name=<value>...  (required) the tag name
   -t, --type=<value>     (required) the type of the resource to tag
@@ -105,9 +105,9 @@ DESCRIPTION
   count resources tagged with a specific tag
 
 EXAMPLES
-  $ commercelayer tags:count
+  $ commercelayer tags:count <tag-id>
 
-  $ cl tags:count -t <resource-type>
+  $ cl tags:count <tag-name> -t <resource-type>
 ```
 
 _See code: [src/commands/tags/count.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/tags/src/commands/tags/count.ts)_
@@ -219,7 +219,7 @@ DESCRIPTION
 EXAMPLES
   $ commercelayer tags:remove -t <resource-type> -n <tag-names> -i <resources-id>
 
-  $ cl tags:rm -t customers -i aBcDeFghIL mnOPqRstUV -n groupA
+  $ cl tags:remove -t customers -i aBcDeFghIL mnOPqRstUV -n groupA
 ```
 
 _See code: [src/commands/tags/remove.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/tags/src/commands/tags/remove.ts)_

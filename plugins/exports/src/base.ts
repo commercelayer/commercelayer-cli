@@ -83,7 +83,8 @@ export default abstract class BaseCommand extends CLCommand {
     if (!status) return ''
     switch (status.toLowerCase()) {
       case 'completed': return clColor.msg.success(status)
-      case 'interrupted': return clColor.msg.error(status)
+      case 'interrupted':
+      case 'failed': return clColor.msg.error(status)
       // case 'pending':
       // case 'in_progress':
       default: return status
@@ -161,9 +162,7 @@ export abstract class ExportCommand extends BaseCommand {
           if (existsSync(filePath) && !flags.quiet) this.log(`Exported file saved to ${clColor.style.path(filePath)}\n`)
           return filePath
         })
-        .catch(() => this.error(`Unable to save export file ${clColor.style.path(filePath)}`,
-          { suggestions: ['Please check you have the right file system permissions'] }
-        ))
+        .catch(error => this.handleSaveError(error, filePath))
 
     } catch (error: any) {
       if (error.code === 'ENOENT') this.warn(`Path not found ${clColor.msg.error(error.path)}: execute command with flag ${clColor.cli.flag('-X')} to force path creation`)

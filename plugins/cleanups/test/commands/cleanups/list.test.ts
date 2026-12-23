@@ -48,4 +48,19 @@ describe('cleanups:list', () => {
     const ctx = await runCommand(['cleanups:list', ...AUTH])
     expect(ctx.error?.message).to.match(/Invalid token/)
   })
+
+  it('shows no more items than the limit', async function () {
+    this.timeout(10000)
+    const items = Array.from({ length: 50 }, (_, i) => cleanup(`iTm${i}`))
+    for (const page of [1, 2])
+      api()
+        .get('/api/cleanups')
+        .query((q) => q['page[number]'] === String(page) && q['page[size]'] === '25')
+        .reply(200, { data: items.slice((page - 1) * 25, page * 25), meta: { record_count: 60, page_count: 3 } })
+    const ctx = await runCommand(['cleanups:list', ...AUTH, '-l', '30'])
+    if (ctx.error) throw ctx.error
+    expect(ctx.stdout).to.contain('iTm29')
+    expect(ctx.stdout).not.to.contain('iTm30')
+    expect(ctx.stdout).to.match(/Total displayed [a-z ]+: 30/)
+  })
 })

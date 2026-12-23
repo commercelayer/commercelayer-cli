@@ -7,16 +7,19 @@ export const triggers: Record<string, Trigger> = {
   authorize: {
       action: 'authorize',
       trigger: '_authorize',
+      type: 'boolean',
       description: 'Send this attribute if you want to authorize the payment.',
     },
 	details: {
       action: 'details',
       trigger: '_details',
+      type: 'boolean',
       description: 'Send this attribute if you want to send additional details the payment request (i.e. upon 3DS check).',
     },
 	refresh: {
       action: 'refresh',
       trigger: '_refresh',
+      type: 'boolean',
       description: 'Send this attribute if you want to refresh all the pending transactions, can be used as webhooks fallback logic.',
     },
 }

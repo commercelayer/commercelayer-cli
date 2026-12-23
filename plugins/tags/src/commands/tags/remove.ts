@@ -10,7 +10,7 @@ export default class TagsRemove extends BaseCommand {
 
   static examples = [
     '$ commercelayer tags:remove -t <resource-type> -n <tag-names> -i <resources-id>',
-    '$ cl tags:rm -t customers -i aBcDeFghIL mnOPqRstUV -n groupA'
+    '$ cl tags:remove -t customers -i aBcDeFghIL mnOPqRstUV -n groupA'
   ]
 
 

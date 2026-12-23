@@ -31,4 +31,18 @@ describe('tags:add', () => {
     const ctx = await runCommand(['tags:add', ...AUTH, '-t', 'unicorns', '-n', 'vip', '-i', 'x'])
     expect(ctx.error?.message).to.match(/Invalid resource type: unicorns/)
   })
+
+  it('creates the missing tag with --create', async () => {
+    mockTagByName(api(), 'fresh')
+      .post('/api/tags', (body) => body.data.attributes.name === 'fresh')
+      .reply(201, single(tag('nEwTaG', 'fresh')))
+      .get('/api/customers/cust1')
+      .query(true)
+      .reply(200, customer([]))
+      .patch('/api/customers/cust1')
+      .reply(200, customer(['nEwTaG']))
+    const ctx = await runCommand(['tags:add', ...AUTH, '-C', '-t', 'customers', '-n', 'fresh', '-i', 'cust1'])
+    if (ctx.error) throw ctx.error
+    expect(ctx.stdout).to.contain('tagged with [fresh] the customer with ID cust1')
+  })
 })

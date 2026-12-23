@@ -1,6 +1,5 @@
-import { existsSync } from 'node:fs'
 import type { KeyVal, KeyValArray, KeyValObj, KeyValRel, KeyValSort, KeyValString, ResAttributes } from '@commercelayer/cli-core'
-import { accessTokenFlag, CLCommand, clColor, clCommand, clConfig, clFilter, clText, clUtil, domainFlag, organizationFlag } from '@commercelayer/cli-core'
+import { accessTokenFlag, CLCommand, clApi, clColor, clCommand, clConfig, clFilter, clText, clUtil, domainFlag, organizationFlag } from '@commercelayer/cli-core'
 import * as cliux from '@commercelayer/cli-ux'
 import type { ApiVersion, CommerceLayerClient, QueryParams, QueryParamsRetrieve, ResourceId, ResourceType, ResourceTypeLock } from '@commercelayer/sdk'
 import commercelayer, { CommerceLayerStatic } from '@commercelayer/sdk'
@@ -73,6 +72,25 @@ export abstract class BaseCommand extends CLCommand {
       { suggestions: [`Execute command ${clColor.style.command('resources')} to get a list of all available CLI resources`] }
     )
     return resource
+  }
+
+
+  /**
+   * The request body in a data file: { data: { type, id, attributes } } or just
+   * { attributes }. A missing type or id is the one of the command, a different
+   * one is an error: the file is probably meant for another resource
+   */
+  protected readResourceFile(path: string, type: string, id?: string): any {
+    const body = clApi.request.readDataFile(path)
+    if (!body?.data) this.error('Empty data file')
+    const { data } = body
+    if (data.type && (data.type !== type))
+      this.error(`The data file contains a resource of type ${clColor.msg.error(data.type)}, but the command is for ${clColor.style.resource(type)}`)
+    if (id && data.id && (data.id !== id))
+      this.error(`The data file contains the resource with id ${clColor.msg.error(data.id)}, but the command is for ${clColor.style.id(id)}`)
+    if (!data.type) data.type = type
+    if (id && !data.id) data.id = id
+    return body
   }
 
 
@@ -602,37 +620,22 @@ export abstract class BaseQueryCommand extends BaseCommand {
   }
 
 
-  protected saveOutput(output: any, flags: any): void {
+  protected async saveOutput(output: any, flags: any): Promise<void> {
+
+    let filePath: string = flags.save || flags['save-path']
 
     try {
-
-      let filePath: string = flags.save || flags['save-path']
-      if (!filePath) this.warn('Undefined output save path')
-
-      filePath = clUtil.specialFolder(filePath, flags['save-path'] as boolean)
-
+      filePath = clUtil.specialFolder(filePath, Boolean(flags['save-path']))
       const fileExport = flags.csv ? exportCsv : exportOutput
       cliux.action.start('Saving output file')
-      fileExport(output, flags, filePath)
-        .then(() => {
-          if (existsSync(filePath)) {
-            cliux.action.stop()
-            this.log(`\nCommand output saved to file ${clColor.style.path(filePath)}\n`)
-          }
-        })
-        .catch(() => {
-          cliux.action.stop(clColor.msg.error('failed'))
-          this.error(`Unable to save command output to file ${clColor.style.path(filePath)}`,
-            { suggestions: ['Please check you have the right file system permissions'] }
-          )
-        })
-
+      await fileExport(output, flags, filePath)
+      cliux.action.stop()
     } catch (error: any) {
-      if (error.code === 'ENOENT') this.warn(`Path not found ${clColor.msg.error(error.path)}: execute command with flag ${clColor.cli.flag('-X')} to force path creation`)
-      else throw error
-    } finally {
-      this.log()
+      cliux.action.stop(clColor.msg.error('failed'))
+      this.handleSaveError(error, filePath)
     }
+
+    this.log(`\nCommand output saved to file ${clColor.style.path(filePath)}\n`)
 
   }
 

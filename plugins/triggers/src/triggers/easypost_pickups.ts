@@ -7,6 +7,7 @@ export const triggers: Record<string, Trigger> = {
   purchase: {
       action: 'purchase',
       trigger: '_purchase',
+      type: 'boolean',
       description: 'Send this attribute if you want to purchase this pick up with the selected rate.',
     },
 }

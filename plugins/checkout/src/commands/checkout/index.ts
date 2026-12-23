@@ -1,5 +1,5 @@
-import { clColor, clCommand } from '@commercelayer/cli-core'
-import type { LineItemCreate } from '@commercelayer/sdk'
+import { clColor, clCommand, clConfig } from '@commercelayer/cli-core'
+import type { LineItemCreate, QueryPageSize, QueryParamsList } from '@commercelayer/sdk'
 import Command, { Flags } from '../../base'
 import { buildCheckoutUrl, openCheckoutUrl } from '../../url'
 import CheckoutOrder from './order'
@@ -85,7 +85,7 @@ export default class CheckoutIndex extends Command {
         const flagValue = flags[flag.name as keyof typeof flags]
         if (flagValue)
           if (flag.type === 'boolean') args.push(`--${flag.name}`)
-          else args.push(`-${flag.char}`, String(flagValue))
+          else args.push(`--${flag.name}=${flagValue}`)
       }
 
       return CheckoutOrder.run(args, this.config)
@@ -108,14 +108,14 @@ export default class CheckoutIndex extends Command {
 
     // Check SKUs existence
     const liSkus = lineItems.filter(li => li.item_type === 'skus')
-    const clSkus = await cl.skus.list({ filters: { code_matches_any: liSkus.map(li => li.sku_code).join(',') } })
+    const clSkus = await this.findByCodes(liSkus.map(li => String(li.sku_code)), params => cl.skus.list(params))
     for (const li of liSkus) {
       if (!clSkus.some(cls => cls.code === li.sku_code)) this.error(`Inexistent ${this.itemName('sku')}: ${clColor.msg.error(String(li.sku_code))}`)
     }
 
     // Check bundles existence
     const liBundles = lineItems.filter(li => li.item_type === 'bundles')
-    const clBundles = await cl.bundles.list({ filters: { code_matches_any: liBundles.map(li => li.bundle_code).join(',') } })
+    const clBundles = await this.findByCodes(liBundles.map(li => String(li.bundle_code)), params => cl.bundles.list(params))
     for (const li of liBundles) {
       if (!clBundles.some(clb => clb.code === li.bundle_code)) this.error(`Inexistent ${this.itemName('bundle')}: ${clColor.msg.error(String(li.bundle_code))}`)
     }
@@ -157,6 +157,19 @@ export default class CheckoutIndex extends Command {
 
     if (flags.open) await openCheckoutUrl(checkoutUrl)
 
+  }
+
+
+  /** The resources with the given codes, asked a page at a time: a list returns no more than a page */
+  private async findByCodes<T>(codes: string[], list: (params: QueryParamsList) => Promise<T[]>): Promise<T[]> {
+    const size = clConfig.api.page_max_size
+    const unique = [...new Set(codes)]
+    const found: T[] = []
+    for (let i = 0; i < unique.length; i += size) {
+      const code_matches_any = unique.slice(i, i + size).join(',')
+      found.push(...await list({ filters: { code_matches_any }, pageSize: size as QueryPageSize }))
+    }
+    return found
   }
 
 

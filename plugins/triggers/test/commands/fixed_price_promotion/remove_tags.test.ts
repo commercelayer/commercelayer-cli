@@ -11,9 +11,9 @@ describe('fixed_price_promotion:remove_tags', () => {
     api()
       .get('/api/fixed_price_promotions/rEs1')
       .reply(200, single(resource('fixed_price_promotions', 'rEs1')))
-      .patch('/api/fixed_price_promotions/rEs1', (body) => body.data.attributes._remove_tags === true)
+      .patch('/api/fixed_price_promotions/rEs1', (body) => body.data.attributes._remove_tags === 'vAlUe1')
       .reply(200, single(resource('fixed_price_promotions', 'rEs1')))
-    const ctx = await runCommand(['fixed_price_promotion:remove_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['fixed_price_promotion:remove_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action remove_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

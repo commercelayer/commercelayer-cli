@@ -75,4 +75,54 @@ describe('imports:create', () => {
     const ctx = await runCommand(['imports:create', '-o', ORG, '--accessToken', token('sales_channel'), '-t', 'skus', '-i', jsonFile, '--blind'])
     expect(ctx.error?.message).to.match(/Invalid application kind: sales_channel/)
   })
+
+  it('reports the imports the API refuses, instead of saying they started', async () => {
+    application()
+    api().post('/api/imports').reply(422, apiError(422, 'cannot be parsed correctly', 'inputs - cannot be parsed correctly'))
+    const ctx = await runCommand(['imports:create', ...AUTH, '-t', 'skus', '-i', jsonFile, '--blind'])
+    expect(ctx.stdout).not.to.contain('has been started')
+    expect(ctx.stdout).to.contain('1 of 1 imports failed')
+    expect(ctx.error?.message).to.match(/cannot be parsed correctly/)
+  })
+
+  it('stops monitoring when the token is no longer valid', async () => {
+    application()
+    api()
+      .post('/api/imports')
+      .reply(201, single(importJob('iMp9', { status: 'pending' })))
+      .get('/api/imports/iMp9')
+      .reply(401, apiError(401, 'Invalid token', 'The access token you provided is invalid.'))
+    const ctx = await runCommand(['imports:create', ...AUTH, '-t', 'skus', '-i', jsonFile, '-q'])
+    expect(ctx.error?.message).to.match(/Invalid token/)
+  })
+
+  it('fails when the import completes with errors', async () => {
+    application()
+    api()
+      .post('/api/imports')
+      .reply(201, single(importJob('iMp9', { status: 'pending' })))
+      .get('/api/imports/iMp9')
+      .reply(200, single(importJob('iMp9', { errors_count: 1 })))
+    const ctx = await runCommand(['imports:create', ...AUTH, '-t', 'skus', '-i', jsonFile, '-q'])
+    expect(ctx.stdout).to.contain('completed with errors')
+    expect(ctx.error?.oclif?.exit).to.equal(1)
+  })
+
+  it('keeps whole the CSV records with a line break, across chunks', async () => {
+    const file = join(dir, 'multiline.csv')
+    const rows = Array.from({ length: 101 }, (_, i) => (i === 99 ? 'S99,"first\nsecond, ""quoted"""' : `S${i},plain`))
+    writeFileSync(file, ['code,name', ...rows].join('\r\n'))
+    application()
+    const chunks: string[] = []
+    api()
+      .post('/api/imports', (body) => Boolean(chunks.push(String(body.data.attributes.inputs))))
+      .times(2)
+      .reply(201, single(importJob('iMp9', { status: 'pending', format: 'csv' })))
+    const ctx = await runCommand(['imports:create', ...AUTH, '-t', 'skus', '-i', file, '-C', '-s', '100', '--blind'])
+    if (ctx.error) throw ctx.error
+    expect(ctx.stdout).to.contain('The import of 101 skus has been started')
+    const [first, second] = [...new Set(chunks)].sort((a, b) => b.length - a.length)
+    expect(first.endsWith('S99,"first\nsecond, ""quoted"""')).to.equal(true)
+    expect(second).to.equal('code,name\nS100,plain')
+  })
 })

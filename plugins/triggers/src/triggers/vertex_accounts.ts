@@ -7,6 +7,7 @@ export const triggers: Record<string, Trigger> = {
   refresh_token: {
       action: 'refresh_token',
       trigger: '_refresh_token',
+      type: 'boolean',
       description: 'Send this attribute if you want to manually refresh the access token.',
     },
 }

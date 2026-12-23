@@ -57,11 +57,10 @@ const fixValueType = (val: string): string | number | boolean | null | undefined
 	let v: any = val
 
 	if (v === 'null') v = null	// null check
-	else
-		
-		// biome-ignore lint/suspicious/noDoubleEquals: intentional type coercion for number check
-				if (Number(v) == v) v = Number(v)	// number check
-		else v = (v === 'true') ? true : (v === 'false') ? false : v	// boolean check
+	// Number check: only when the text is the number itself. A postal code (00123), a phone (+39…),
+	// an empty value or an ID with too many digits would become another value
+	else if ((String(Number(v)) === v) && Number.isFinite(Number(v))) v = Number(v)
+	else v = (v === 'true') ? true : (v === 'false') ? false : v	// boolean check
 
 	return v
 

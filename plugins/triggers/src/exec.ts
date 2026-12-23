@@ -40,7 +40,7 @@ const exec = async <R extends Resource>(resourceType: string, id: string, action
     }
   })
 
-  const res: any = { id, [`_${action}`]: flags.value || true }
+  const res: any = { id, [`_${action}`]: flags.value ?? true }
   const params: QueryParamsRetrieve = {}
   if (fields && (fields.length > 0)) {
     params.fields = { [resourceType]: fields } as QueryParamsRetrieve['fields']

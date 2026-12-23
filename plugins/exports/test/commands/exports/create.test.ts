@@ -95,4 +95,32 @@ describe('exports:create', () => {
     const ctx = await runCommand(['exports:create', ...AUTH, '-t', 'skus', '-w', 'nope_eq=1', '-x', join(dir, 'x'), '--blind'])
     expect(ctx.error?.message).to.match(/filters - is invalid/)
   })
+
+  it('does not take the 0 of an export in progress as the final count', async function () {
+    this.timeout(15000)
+    api()
+      .post('/api/exports')
+      .reply(201, single(exportJob('eXp1', { status: 'pending', records_count: 0 })))
+      .get('/api/exports/eXp1')
+      .reply(200, single(exportJob('eXp1', { status: 'in_progress', records_count: 0 })))
+      .get('/api/exports/eXp1')
+      .reply(200, single(exportJob('eXp1')))
+    attachment()
+    const ctx = await runCommand(['exports:create', ...AUTH, '-t', 'skus', '-x', join(dir, 'provisional'), '--blind'])
+    if (ctx.error) throw ctx.error
+    expect(ctx.stdout).not.to.contain('No records found')
+    expect(ctx.stdout).to.contain('Exported 2 skus')
+  })
+
+  for (const records_count of [null, 2])
+    it(`stops when the export fails (${records_count} records)`, async function () {
+      this.timeout(15000)
+      api()
+        .post('/api/exports')
+        .reply(201, single(exportJob('eXp1', { status: 'pending', records_count: null })))
+        .get('/api/exports/eXp1')
+        .reply(200, single(exportJob('eXp1', { status: 'failed', records_count })))
+      const ctx = await runCommand(['exports:create', ...AUTH, '-t', 'skus', '-x', join(dir, 'failed'), '--blind'])
+      expect(ctx.error?.message).to.match(/Export eXp1 ended with errors/)
+    })
 })

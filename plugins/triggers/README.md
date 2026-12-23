@@ -350,15 +350,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer address:add_tags ID [-u [-j -p]]
+  $ commercelayer address:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -373,15 +374,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer address:remove_tags ID [-u [-j -p]]
+  $ commercelayer address:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -638,15 +640,16 @@ Send this attribute as a value in cents if you want to overwrite the amount to b
 
 ```sh-session
 USAGE
-  $ commercelayer authorization:capture_amount_cents ID [-u [-j -p]]
+  $ commercelayer authorization:capture_amount_cents ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Send this attribute as a value in cents if you want to overwrite the amount to be captured.
@@ -925,15 +928,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer bundle:add_tags ID [-u [-j -p]]
+  $ commercelayer bundle:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -994,15 +998,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer bundle:remove_tags ID [-u [-j -p]]
+  $ commercelayer bundle:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -1039,15 +1044,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer buy_x_pay_y_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer buy_x_pay_y_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -1106,15 +1112,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer buy_x_pay_y_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer buy_x_pay_y_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -1218,15 +1225,16 @@ Send this attribute as a value in cents if you want to overwrite the amount to b
 
 ```sh-session
 USAGE
-  $ commercelayer capture:refund_amount_cents ID [-u [-j -p]]
+  $ commercelayer capture:refund_amount_cents ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Send this attribute as a value in cents if you want to overwrite the amount to be refunded.
@@ -1526,15 +1534,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer coupon:add_tags ID [-u [-j -p]]
+  $ commercelayer coupon:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -1549,15 +1558,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer coupon:remove_tags ID [-u [-j -p]]
+  $ commercelayer coupon:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -1594,15 +1604,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer customer:add_tags ID [-u [-j -p]]
+  $ commercelayer customer:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -1639,15 +1650,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer customer:remove_tags ID [-u [-j -p]]
+  $ commercelayer customer:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -1706,15 +1718,16 @@ Send the 'reset_password_token' that you got on create when updating the custome
 
 ```sh-session
 USAGE
-  $ commercelayer customer_password_reset:reset_password_token ID [-u [-j -p]]
+  $ commercelayer customer_password_reset:reset_password_token ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Send the 'reset_password_token' that you got on create when updating the customer password.
@@ -2015,15 +2028,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer external_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer external_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -2104,15 +2118,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer external_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer external_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -2239,15 +2254,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer fixed_amount_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer fixed_amount_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -2306,15 +2322,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer fixed_amount_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer fixed_amount_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -2351,15 +2368,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer fixed_price_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer fixed_price_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -2418,15 +2436,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer fixed_price_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer fixed_price_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -2463,15 +2482,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer flex_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer flex_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -2530,15 +2550,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer flex_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer flex_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -2575,15 +2596,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer free_gift_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer free_gift_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -2642,15 +2664,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer free_gift_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer free_gift_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -2687,15 +2710,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer free_shipping_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer free_shipping_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -2754,15 +2778,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer free_shipping_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer free_shipping_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -2821,15 +2846,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer gift_card:add_tags ID [-u [-j -p]]
+  $ commercelayer gift_card:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -2844,15 +2870,16 @@ The balance change, in cents. Send a negative value to reduces the card balance 
 
 ```sh-session
 USAGE
-  $ commercelayer gift_card:balance_change_cents ID [-u [-j -p]]
+  $ commercelayer gift_card:balance_change_cents ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   The balance change, in cents. Send a negative value to reduces the card balance by the specified amount. Send a
@@ -2912,15 +2939,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer gift_card:remove_tags ID [-u [-j -p]]
+  $ commercelayer gift_card:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -3177,15 +3205,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer line_item:add_tags ID [-u [-j -p]]
+  $ commercelayer line_item:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -3224,15 +3253,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer line_item:remove_tags ID [-u [-j -p]]
+  $ commercelayer line_item:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -3339,15 +3369,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer line_item_option:add_tags ID [-u [-j -p]]
+  $ commercelayer line_item_option:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -3362,15 +3393,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer line_item_option:remove_tags ID [-u [-j -p]]
+  $ commercelayer line_item_option:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -3627,15 +3659,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer order:add_tags ID [-u [-j -p]]
+  $ commercelayer order:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -3716,15 +3749,16 @@ Send this attribute as a value in cents if you want to overwrite the amount to b
 
 ```sh-session
 USAGE
-  $ commercelayer order:authorization_amount_cents ID [-u [-j -p]]
+  $ commercelayer order:authorization_amount_cents ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Send this attribute as a value in cents if you want to overwrite the amount to be authorized.
@@ -4121,15 +4155,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer order:remove_tags ID [-u [-j -p]]
+  $ commercelayer order:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -4438,15 +4473,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer order_subscription:add_tags ID [-u [-j -p]]
+  $ commercelayer order_subscription:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -4528,15 +4564,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer order_subscription:remove_tags ID [-u [-j -p]]
+  $ commercelayer order_subscription:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -4771,15 +4808,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer percentage_discount_promotion:add_tags ID [-u [-j -p]]
+  $ commercelayer percentage_discount_promotion:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -4838,15 +4876,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer percentage_discount_promotion:remove_tags ID [-u [-j -p]]
+  $ commercelayer percentage_discount_promotion:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -4994,15 +5033,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer return:add_tags ID [-u [-j -p]]
+  $ commercelayer return:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -5127,15 +5167,16 @@ Send this attribute as a value in cents to specify the amount to be refunded.
 
 ```sh-session
 USAGE
-  $ commercelayer return:refund_amount_cents ID [-u [-j -p]]
+  $ commercelayer return:refund_amount_cents ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Send this attribute as a value in cents to specify the amount to be refunded.
@@ -5171,15 +5212,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer return:remove_tags ID [-u [-j -p]]
+  $ commercelayer return:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -5458,15 +5500,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer shipment:add_tags ID [-u [-j -p]]
+  $ commercelayer shipment:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -5704,15 +5747,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer shipment:remove_tags ID [-u [-j -p]]
+  $ commercelayer shipment:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -5816,15 +5860,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer shipping_method:add_tags ID [-u [-j -p]]
+  $ commercelayer shipping_method:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -5905,15 +5950,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer shipping_method:remove_tags ID [-u [-j -p]]
+  $ commercelayer shipping_method:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -5973,15 +6019,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer sku:add_tags ID [-u [-j -p]]
+  $ commercelayer sku:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -5996,15 +6043,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer sku:remove_tags ID [-u [-j -p]]
+  $ commercelayer sku:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed
@@ -6041,15 +6089,16 @@ Comma separated list of tags to be added. Duplicates, invalid and non existing o
 
 ```sh-session
 USAGE
-  $ commercelayer sku_option:add_tags ID [-u [-j -p]]
+  $ commercelayer sku_option:add_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by
@@ -6064,15 +6113,16 @@ Comma separated list of tags to be removed. Duplicates, invalid and non existing
 
 ```sh-session
 USAGE
-  $ commercelayer sku_option:remove_tags ID [-u [-j -p]]
+  $ commercelayer sku_option:remove_tags ID -v <value> [-u [-j -p]]
 
 ARGUMENTS
   ID  the unique id of the resource
 
 FLAGS
-  -j, --json         print result in JSON format
-  -p, --print        print out the modified resource
-  -u, --unformatted  print JSON output without indentation
+  -j, --json           print result in JSON format
+  -p, --print          print out the modified resource
+  -u, --unformatted    print JSON output without indentation
+  -v, --value=<value>  (required) the trigger attribute value
 
 DESCRIPTION
   Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed

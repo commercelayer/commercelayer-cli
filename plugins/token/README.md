@@ -52,7 +52,7 @@ EXAMPLES
 
   cl token:assertion -co <ownerId> -j
 
-  cl token:assertion -to <ownerId> -C key1=value1 -C key2=value2 key3=value3
+  cl token:assertion -uo <ownerId> -C key1=value1 -C key2=value2 key3=value3
 ```
 
 _See code: [src/commands/token/assertion.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/token/src/commands/token/assertion.ts)_

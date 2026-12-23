@@ -28,6 +28,12 @@ describe('command', () => {
     expect(fixValueType('true')).to.equal(true)
     expect(fixValueType('false')).to.equal(false)
     expect(fixValueType('abc')).to.equal('abc')
+    expect(fixValueType('-3')).to.equal(-3)
+    expect(fixValueType('0')).to.equal(0)
+  })
+
+  it('keeps as text what a number would change', () => {
+    for (const text of ['', ' ', '00123', '+393331234567', '12345678901234567890', '1e5', '0x10', '1.10', 'Infinity', 'NaN']) expect(fixValueType(text), text).to.equal(text)
   })
 
   describe('findLongStringFlag', () => {

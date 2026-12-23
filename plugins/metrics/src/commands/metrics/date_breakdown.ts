@@ -1,6 +1,6 @@
 import { clColor, clOutput } from '@commercelayer/cli-core'
 import * as cliux from '@commercelayer/cli-ux'
-import { BaseBreakdownCommand, BaseResourceCommand, Flags } from '../../base'
+import { BaseBreakdownCommand, BaseResourceCommand, Flags, formatValue } from '../../base'
 import type { MetricsInterval, MetricsOperator, MetricsQuery, MetricsQueryDateBreakdown, MetricsQueryDateBreakdownResponse, MetricsResource } from '../../common'
 import { intervals, operatorMap } from '../../common'
 import { metricsRequest } from '../../request'
@@ -89,7 +89,7 @@ export default class MetricsDateBreakdown extends BaseBreakdownCommand {
           this.log(`  ${op.padStart(5, ' ')}: ${clColor.yellow(item.value[op])}`)
         })
         this.log('}')
-      } else this.log(`${operator} = ${clColor.yellow(item.value)}`)
+      } else this.log(`${operator} = ${clColor.yellow(formatValue(item.value))}`)
 
       const extraFields = Object.keys(item).filter((field: any) => !['label', 'value', 'date'].includes(String(field)))
       const nestedBreakdown = (extraFields.length > 0) ? extraFields[0] : undefined

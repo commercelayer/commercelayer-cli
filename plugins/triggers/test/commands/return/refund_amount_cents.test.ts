@@ -11,9 +11,9 @@ describe('return:refund_amount_cents', () => {
     api()
       .get('/api/returns/rEs1')
       .reply(200, single(resource('returns', 'rEs1')))
-      .patch('/api/returns/rEs1', (body) => body.data.attributes._refund_amount_cents === true)
+      .patch('/api/returns/rEs1', (body) => body.data.attributes._refund_amount_cents === 500)
       .reply(200, single(resource('returns', 'rEs1')))
-    const ctx = await runCommand(['return:refund_amount_cents', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['return:refund_amount_cents', 'rEs1', ...AUTH, '-v', '500'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action refund_amount_cents executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

@@ -11,9 +11,9 @@ describe('gift_card:add_tags', () => {
     api()
       .get('/api/gift_cards/rEs1')
       .reply(200, single(resource('gift_cards', 'rEs1')))
-      .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._add_tags === true)
+      .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._add_tags === 'vAlUe1')
       .reply(200, single(resource('gift_cards', 'rEs1')))
-    const ctx = await runCommand(['gift_card:add_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['gift_card:add_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action add_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

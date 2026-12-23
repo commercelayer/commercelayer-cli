@@ -210,7 +210,7 @@ const config: Config = {
 	},
 	exports: {
 		max_size: 5_000,	// 10_000, --> https://github.com/commercelayer/support/issues/777
-		statuses: JOB_STATUSES,
+		statuses: [...JOB_STATUSES, 'failed'],
 		types: EXPORT_RESOURCE_TYPES,
 		max_queue_length: 10,
 		attachment_expiration: 5

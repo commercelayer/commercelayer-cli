@@ -1,6 +1,6 @@
 import { runCommand } from '@oclif/test'
 import { expect } from 'chai'
-import { AUTH, api, apiError, list, ORG, resource, single, token, useMockedApi } from '../../helpers'
+import { AUTH, api, apiError, list, ORG, resource, single, token, useMockedApi, versionedApi } from '../../helpers'
 
 describe('checkout', () => {
   useMockedApi()
@@ -142,5 +142,25 @@ describe('checkout', () => {
     const ctx = await runCommand(['checkout', ...AUTH, '-d', 'commercelayer.co', '-O', 'oRd1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain(`https://${ORG}.stg.commercelayer.app/checkout/oRd1?accessToken=`)
+  })
+
+  it('passes the API version on to checkout:order', async () => {
+    const scope = versionedApi().get('/api/2017-08/orders/oRd1').query(true).reply(200, order)
+    const ctx = await runCommand(['checkout', ...AUTH, '--api-version', '2017-08', '-O', 'oRd1'])
+    if (ctx.error) throw ctx.error
+    expect(scope.isDone()).to.equal(true)
+  })
+
+  it('finds more SKUs than a page', async () => {
+    const codes = Array.from({ length: 30 }, (_, i) => `SKU${i}`)
+    for (const part of [codes.slice(0, 25), codes.slice(25)])
+      api()
+        .get('/api/skus')
+        .query((q) => q['filter[q][code_matches_any]'] === part.join(',') && q['page[size]'] === '25')
+        .reply(200, list(part.map((code) => resource('skus', code, { code }))))
+    api().post('/api/orders').reply(201, order).post('/api/line_items').times(30).reply(201, lineItem('SKU'))
+    const ctx = await runCommand(['checkout', ...AUTH, '-S', codes.join(',')])
+    if (ctx.error) throw ctx.error
+    expect(ctx.stdout.match(/Created line item/g)).to.have.length(30)
   })
 })

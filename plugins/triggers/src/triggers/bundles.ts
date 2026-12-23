@@ -7,21 +7,25 @@ export const triggers: Record<string, Trigger> = {
   compute_price_amount: {
       action: 'compute_price_amount',
       trigger: '_compute_price_amount',
+      type: 'boolean',
       description: 'Send this attribute if you want to compute the price_amount_cents as the sum of the prices of the bundle SKUs for the market.',
     },
 	compute_compare_at_amount: {
       action: 'compute_compare_at_amount',
       trigger: '_compute_compare_at_amount',
+      type: 'boolean',
       description: 'Send this attribute if you want to compute the compare_at_amount_cents as the sum of the prices of the bundle SKUs for the market.',
     },
 	add_tags: {
       action: 'add_tags',
       trigger: '_add_tags',
+      type: 'string',
       description: 'Comma separated list of tags to be added. Duplicates, invalid and non existing ones are discarded. Cannot be passed by sales channels.',
     },
 	remove_tags: {
       action: 'remove_tags',
       trigger: '_remove_tags',
+      type: 'string',
       description: 'Comma separated list of tags to be removed. Duplicates, invalid and non existing ones are discarded. Cannot be passed by sales channels.',
     },
 }

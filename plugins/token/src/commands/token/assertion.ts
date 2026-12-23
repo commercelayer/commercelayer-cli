@@ -11,7 +11,7 @@ export default class TokenAssertion extends Command {
   static override examples = [
     'cl token:assertion -t <Customer|User> -o <ownerId>',
     'cl token:assertion -co <ownerId> -j',
-    'cl token:assertion -to <ownerId> -C key1=value1 -C key2=value2 key3=value3',
+    'cl token:assertion -uo <ownerId> -C key1=value1 -C key2=value2 key3=value3',
   ]
 
 

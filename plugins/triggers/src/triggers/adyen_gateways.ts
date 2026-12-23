@@ -7,16 +7,19 @@ export const triggers: Record<string, Trigger> = {
   disable: {
       action: 'disable',
       trigger: '_disable',
+      type: 'boolean',
       description: 'Send this attribute if you want to mark this resource as disabled.',
     },
 	enable: {
       action: 'enable',
       trigger: '_enable',
+      type: 'boolean',
       description: 'Send this attribute if you want to mark this resource as enabled.',
     },
 	check: {
       action: 'check',
       trigger: '_check',
+      type: 'boolean',
       description: 'Send this attribute if you want to check the credentials against the payment gateway\'s APIs.',
     },
 }

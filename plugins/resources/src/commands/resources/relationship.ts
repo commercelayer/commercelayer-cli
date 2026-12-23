@@ -110,7 +110,7 @@ export default class ResourcesRelationship extends Command {
         this.printHeaders(rawReader?.headers, flags)
         this.printOutput(out, flags)
         if (multiRel && !flags['headers-only']) this.log(`\nRecords: ${clColor.blueBright(out.length)} of ${clOutput.formatCount(res.meta.recordCount, clApi.isRecordCountEstimated(res.meta))} | Page: ${clColor.blueBright(String(flags.page || 1))} of ${clOutput.formatCount(res.meta.pageCount, clApi.isRecordCountEstimated(res.meta))}\n`)
-        if (flags.save || flags['save-path']) this.saveOutput(out, flags)
+        if (flags.save || flags['save-path']) await this.saveOutput(out, flags)
       }
 
 

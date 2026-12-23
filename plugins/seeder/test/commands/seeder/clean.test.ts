@@ -36,14 +36,14 @@ describe('seeder:clean', () => {
       .delete('/api/skus/sKu1')
       .reply(422, apiError(422, 'Cannot delete', 'sku - is referenced by other resources'))
     const ctx = await runCommand(['seeder:clean', ...AUTH, ...MODEL])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout).to.contain('Data cleaning not completed')
     expect(nock.pendingMocks()).to.deep.equal([])
   })
 
   it('stops at an invalid resource type', async () => {
     const ctx = await runCommand(['seeder:clean', ...AUTH, ...model('invalid_type_model')])
-    if (ctx.error) throw ctx.error
+    expect(ctx.error?.oclif?.exit).to.equal(1)
     expect(ctx.stdout + ctx.stderr).to.contain('Invalid resource type: spaceships')
     expect(ctx.stdout).to.contain('Data cleaning not completed')
   })

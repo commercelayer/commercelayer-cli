@@ -11,9 +11,9 @@ describe('bundle:remove_tags', () => {
     api()
       .get('/api/bundles/rEs1')
       .reply(200, single(resource('bundles', 'rEs1')))
-      .patch('/api/bundles/rEs1', (body) => body.data.attributes._remove_tags === true)
+      .patch('/api/bundles/rEs1', (body) => body.data.attributes._remove_tags === 'vAlUe1')
       .reply(200, single(resource('bundles', 'rEs1')))
-    const ctx = await runCommand(['bundle:remove_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['bundle:remove_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action remove_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

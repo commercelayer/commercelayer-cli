@@ -11,9 +11,9 @@ describe('gift_card:remove_tags', () => {
     api()
       .get('/api/gift_cards/rEs1')
       .reply(200, single(resource('gift_cards', 'rEs1')))
-      .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._remove_tags === true)
+      .patch('/api/gift_cards/rEs1', (body) => body.data.attributes._remove_tags === 'vAlUe1')
       .reply(200, single(resource('gift_cards', 'rEs1')))
-    const ctx = await runCommand(['gift_card:remove_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['gift_card:remove_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action remove_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

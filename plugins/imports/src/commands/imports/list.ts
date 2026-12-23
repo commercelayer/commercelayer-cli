@@ -93,7 +93,7 @@ export default class ImportsList extends Command {
 					if (flags.group) params.filters.reference_start = flags.group + '-'
 					if (flags.status) params.filters.status_eq = flags.status
 					if (flags.warnings) params.filters.warnings_count_gt = 0
-					if (flags.warnings) params.filters.errors_count_gt = 0
+					if (flags.errors) params.filters.errors_count_gt = 0
 				}
 
 				// eslint-disable-next-line no-await-in-loop
@@ -113,6 +113,12 @@ export default class ImportsList extends Command {
 
 			}
 			cliux.action.stop()
+
+			// The last page can go over the limit
+			if (flags.limit && (tableData.length > flags.limit)) {
+				tableData.length = flags.limit
+				itemCount = flags.limit
+			}
 
 			this.log()
 

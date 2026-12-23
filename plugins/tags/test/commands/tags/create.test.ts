@@ -27,4 +27,12 @@ describe('tags:create', () => {
     expect(ctx.stderr).to.contain('Error creating tag vip')
     expect(ctx.stdout).not.to.contain('Successfully')
   })
+
+  it('rejects an invalid name before creating any tag', async () => {
+    for (const names of [['my tag'], ['vip', 'my tag']]) {
+      const ctx = await runCommand(['tags:create', ...AUTH, '-n', ...names.map((n) => (n.includes(' ') ? `"${n}"` : n))])
+      expect(ctx.error?.message).to.match(/Invalid tag name: my tag/)
+      expect(ctx.stdout).not.to.contain('Created tag')
+    }
+  })
 })

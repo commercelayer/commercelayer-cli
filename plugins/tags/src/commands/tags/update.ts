@@ -36,7 +36,7 @@ export default class TagsUpdate extends BaseIdCommand {
 
     const idName = args.id_name
     
-    const tagName = this.checkName(flags.name, true)
+    const tagName = this.checkName(flags.name)
 
     try {
 

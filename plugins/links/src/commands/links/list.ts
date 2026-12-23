@@ -2,7 +2,7 @@ import { clApi, clColor, clConfig, clUtil, type KeyValSort } from '@commercelaye
 import type { Link, QueryPageSize, QueryParamsList, QuerySort } from '@commercelayer/sdk'
 import Table, { type HorizontalAlignment } from 'cli-table3'
 import { BaseCommand, cliux, Flags } from '../../base'
-import { fillUTCDate, formatDate, linkStatus } from '../../util'
+import { fillUTCDate, formatDate, linkStatus, TIME_ZONE } from '../../util'
 
 
 const MAX_LINKS = 1000
@@ -20,7 +20,7 @@ export default class LinksList extends BaseCommand {
 	static examples = [
 		'$ commercelayer links',
 		'$ cl links:list -A',
-		'$ cl links --status=pending',
+		'$ cl links:list -n <link-name>',
 	]
 
 	static help: 'help for command links:list'
@@ -156,6 +156,12 @@ Examples:
 			}
 			cliux.action.stop()
 
+			// The last page can go over the limit
+			if (flags.limit && (tableData.length > flags.limit)) {
+				tableData.length = flags.limit
+				itemCount = flags.limit
+			}
+
 			this.log()
 
 			if (tableData?.length) {
@@ -221,7 +227,7 @@ Examples:
 		const gteq = this.checkDateValue(param)	// check iso format
 		let lt: string
 
-		const dateTime = param.replace('Z', '').split('T')
+		const dateTime = param.replace(TIME_ZONE, '').split('T')
 		if (dateTime.length === 2) {	// date and time
 			const time = dateTime[1]
 			const hhmmss = (time.includes('.') ? time.substring(0, time.indexOf('.')) : time).split(':')

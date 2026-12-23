@@ -1,13 +1,15 @@
 /* eslint-disable no-await-in-loop */
 
-import { clColor, clOutput, clUtil } from '@commercelayer/cli-core'
-import type { EventCallback } from '@commercelayer/sdk'
+import { clColor, clConfig, clOutput, clUtil } from '@commercelayer/cli-core'
+import type { EventCallback, QueryPageSize } from '@commercelayer/sdk'
 import { BaseIdCommand, cliux, Flags } from '../../base'
 import { responseCodeColor } from './event'
 
 
 const MAX_LISTEN_TIME = 60 * 2	// 2 minutes
 const MIN_LISTEN_TIME = 5
+const PAGE_SIZE = clConfig.api.page_max_size as QueryPageSize
+const LOOK_BACK = 5000	// msec
 
 
 export default class WebhooksListen extends BaseIdCommand {
@@ -44,7 +46,9 @@ export default class WebhooksListen extends BaseIdCommand {
 
 		const cl = this.commercelayerInit(flags)
 
-		let lastEvent = new Date()
+		const start = new Date()
+		const shown = new Set<string>()
+		let lastEvent = start
 		let elapsedWithoutEvents = 0
 
 		this.log(`Listening webhook ${clColor.api.id(id)}...`)
@@ -54,19 +58,29 @@ export default class WebhooksListen extends BaseIdCommand {
 
 			do {
 
-				const events = await cl.event_callbacks.list({
-					filters: {
-						webhook_id_eq: id,
-						created_at_gt: lastEvent.toISOString(),
-					},
-					sort: ['-created_at'],
-				})
+				// An event can become visible later than a more recent one: look back a little, and skip those already shown
+				const since = new Date(Math.max(start.getTime(), lastEvent.getTime() - LOOK_BACK))
 
-				if (events.length > 0) {
-					for (const event of events) this.log(eventMessage(event))
-					lastEvent = new Date(events[0].created_at)
-					lastEvent.setMilliseconds(lastEvent.getMilliseconds() + 1)
-				}
+				let pageNumber = 1
+				let events: EventCallback[]
+				do {
+					events = await cl.event_callbacks.list({
+						filters: {
+							webhook_id_eq: id,
+							created_at_gteq: since.toISOString(),
+						},
+						sort: ['created_at'],
+						pageSize: PAGE_SIZE,
+						pageNumber: pageNumber++,
+					})
+					for (const event of events) {
+						if (shown.has(event.id)) continue
+						shown.add(event.id)
+						this.log(eventMessage(event))
+						const createdAt = new Date(event.created_at)
+						if (createdAt > lastEvent) lastEvent = createdAt
+					}
+				} while (events.length === PAGE_SIZE)
 
 				await clUtil.sleep(1000)
 				elapsedWithoutEvents = Math.floor((Date.now() - lastEvent.getTime()) / 1000)

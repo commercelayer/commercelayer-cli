@@ -43,4 +43,10 @@ describe('provisioning:list', () => {
     const ctx = await runCommand(['provisioning:list', 'roles', ...AUTH])
     expect(ctx.error?.message).to.match(/Invalid token/)
   })
+
+  it('shows the code of the request', async () => {
+    const ctx = await runCommand(['provisioning:list', 'roles', ...AUTH, '--doc', '--node'])
+    if (ctx.error) throw ctx.error
+    expect(ctx.stdout).to.contain('cl.roles.list().then')
+  })
 })

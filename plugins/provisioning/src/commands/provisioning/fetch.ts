@@ -45,16 +45,22 @@ export default class ResourcesFetch extends BaseFilterCommand {
 		const path = this.fixPath(args.path, args);
 		const id = args.id;
 
+		// The commands below read the arguments again: give them the cleaned path
+		const argv = [...this.argv]
+		const pathIdx = argv.indexOf(args.path)
+		// The id has replaced the placeholder, or is not needed by a relationship
+		const pathNodes = path.split("/")
+		const idx = id ? argv.indexOf(id, pathIdx + 1) : -1
+		if ((idx > -1) && ((pathNodes.length > 2) || args.path.includes("{"))) argv.splice(idx, 1)
+
 		// If no relationship is defined then run retrieve/list command
-		const pathNodes = path.split("/");
-		if (pathNodes.length < 3)
-			return await GetCommand.run(this.argv, this.config);
+		if (pathNodes.length < 3) {
+		  argv.splice(pathIdx, 1, path)
+		  return await GetCommand.run(argv, this.config)
+		}
 
-		// Build argv array to pass to Relationship command
-		const relArgs = [...this.argv];
-		relArgs.splice(0, id ? 2 : 1, ...pathNodes);
-
-		return await RelationshipCommand.run(relArgs, this.config);
+		argv.splice(pathIdx, 1, ...pathNodes)
+		return await RelationshipCommand.run(argv, this.config)
 	}
 
 	private fixPath(path: string, args: any, _flags?: any): string {

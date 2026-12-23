@@ -120,9 +120,9 @@ ALIASES
   $ commercelayer imp:delete
 
 EXAMPLES
-  $ commercelayer imports:delete <import-id>>
+  $ commercelayer imports:delete <import-id>
 
-  $ cl imp:delete <import-id>>
+  $ cl imp:delete <import-id>
 ```
 
 _See code: [src/commands/imports/delete.ts](https://github.com/commercelayer/commercelayer-cli/blob/main/plugins/imports/src/commands/imports/delete.ts)_

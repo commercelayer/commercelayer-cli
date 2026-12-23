@@ -168,16 +168,21 @@ export default class CleanupsCreate extends Command {
 
       if (monitor) {
         let withErrors = false
+        const failed: Error[] = []
         for (const batch of batches) {
           if (multiBatch) this.log(`\nProcessing batch # ${clColor.yellowBright(String(batch.batchNumber))} of ${clColor.yellowBright(String(batches.length))}...`)
           this.monitor = Monitor.create(batch.batchItems, clUtil.log)
-          const clpOk = await this.parallelizeCleanups(batch.chunks, monitor)
-          withErrors ||= !clpOk
+          const result = await this.parallelizeCleanups(batch.chunks, monitor)
+          withErrors ||= !result.ok
+          failed.push(...result.failed)
         }
 
         this.log(`\nCleanup of ${clColor.yellowBright(String(cleanupsLength))} ${humanized} completed${withErrors ? ' with errors' : ''}.`)
+        if (failed.length > 0) this.reportFailed(failed, chunks.length, flags)
+        if (withErrors) this.exit(1)
       } else {
-        await this.parallelizeCleanups(chunks, monitor)
+        const { failed } = await this.parallelizeCleanups(chunks, monitor)
+        if (failed.length > 0) this.reportFailed(failed, chunks.length, flags)
         this.log(`\nThe cleanup of ${clColor.yellowBright(String(cleanupsLength))} ${humanized} has been started`)
       }
 
@@ -203,7 +208,15 @@ export default class CleanupsCreate extends Command {
   }
 
 
-  private async parallelizeCleanups(chunks: Chunk[], monitor: boolean): Promise<boolean> {
+  /** Stops with the error of the first cleanup that failed, and says how many did */
+  private reportFailed(failed: Error[], total: number, flags: any): void {
+    this.log(`\n${clColor.msg.error(`${failed.length} of ${total} cleanups failed`)}\n`)
+    this.handleError(failed[0] as CommandError, flags)
+  }
+
+
+  /** Runs the cleanups of the chunks: failed has the errors of those not created, or lost while monitored */
+  private async parallelizeCleanups(chunks: Chunk[], monitor: boolean): Promise<{ ok: boolean; failed: Error[] }> {
 
     const cleanups: Array<Promise<Cleanup>> = []
 
@@ -217,7 +230,11 @@ export default class CleanupsCreate extends Command {
 
     const results = await Promise.allSettled(cleanups)
     if (monitor && this.monitor) this.monitor.stop()
-    return !results.some((r: any) => ((r.value === undefined) || (r.value.status === 'interrupted') || (r.value.errors_count > 0)))
+
+    return {
+      ok: results.every(r => (r.status === 'fulfilled') && (r.value.status !== 'interrupted') && !r.value.errors_count),
+      failed: results.filter(r => r.status === 'rejected').map(r => r.reason as Error),
+    }
 
   }
 
@@ -262,7 +279,8 @@ export default class CleanupsCreate extends Command {
             if (this.cl.isApiError(error) && (error.status === 429)) {
               if (clp?.status) barValue = this.monitor.updateBar(bar, barValue, { status: clColor.cyanBright(clp.status) })
               await clUtil.sleep(ERROR_429_DELAY)
-            }
+            // Any other request error is permanent (e.g. the token has expired): asking again would never end
+            } else if (this.cl.isApiError(error) && error.status && (error.status >= 400) && (error.status < 500)) throw error
           })
 
           if (tmp) {
@@ -286,8 +304,7 @@ export default class CleanupsCreate extends Command {
 
       
     }).catch(async error => {
-      this.handleError(error as CommandError)
-      this.monitor.updateBar(bar, undefined, { message: this.monitor.message(/* error.message || */'Error', 'error') })
+      if (monitor && this.monitor && bar) this.monitor.updateBar(bar, undefined, { message: this.monitor.message(/* error.message || */'Error', 'error') })
       return Promise.reject(error)
     })
 

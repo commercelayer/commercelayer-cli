@@ -21,10 +21,10 @@ describe('prerun hook: saved application flags', () => {
     writeFileSync(join(apps, `${key}.token.json`), JSON.stringify({ accessToken: 'token', expires: new Date(Date.now() + 3_600_000).toISOString() }))
   }
 
-  const run = async (flags: string[]): Promise<string[]> => {
+  const run = async (flags: string[], args: string[] = [], chars: Record<string, string> = {}): Promise<string[]> => {
     const config = { configDir } as any
-    const Command = { id: 'resources:list', flags: Object.fromEntries(flags.map((f) => [f, {}])), baseFlags: {} } as any
-    const argv = ['skus', `--appkey=${key}`]
+    const Command = { id: 'resources:list', flags: Object.fromEntries(flags.map((f) => [f, { char: chars[f] }])), baseFlags: {} } as any
+    const argv = ['skus', `--appkey=${key}`, ...args]
     await hook.call({ config, error: (msg: string) => { throw new Error(msg) }, log: () => {} } as any, { Command, argv, config } as any)
     return argv
   }
@@ -54,5 +54,21 @@ describe('prerun hook: saved application flags', () => {
     save({ apiVersion: '2026-05' })
     const argv = await run(['organization', 'accessToken'])
     expect(argv.some((a) => a.startsWith('--api-version'))).to.equal(false)
+  })
+
+  it('does not repeat the flags the user has passed', async () => {
+    save({ domain: 'commercelayer.co' })
+    const flags = ['organization', 'domain', 'accessToken']
+    for (const args of [['-o', 'other'], ['-oother'], ['--organization', 'other'], ['--organization=other']]) {
+      const argv = await run(flags, args, { organization: 'o' })
+      expect(argv).not.to.include('--organization=cli-test-org')
+      expect(argv).to.include('--domain=commercelayer.co')
+    }
+    expect(await run(flags, ['-a', 'mine'], { accessToken: 'a' })).not.to.include('--accessToken=token')
+  })
+
+  it('does not split the values of a flag that accepts many', async () => {
+    save({ scope: ['market:id:a', 'stock_location:id:b'] })
+    expect(await run(['organization', 'scope'], ['-n', 'one', 'two'])).to.deep.equal(['skus', '-n', 'one', 'two', '--organization=cli-test-org', '--scope=market:id:a', '--scope=stock_location:id:b'])
   })
 })

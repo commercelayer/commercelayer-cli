@@ -63,40 +63,17 @@ export default class CliUpdate extends Command {
     this.log()
     cliux.action.start('Updating Commerce Layer CLI')
 
-    const cp = exec(`npm install --location=global "${CLI_PACKAGE}@${target}"`, async (error, stdout, stderr) => {
+    try {
+      await promisify(exec)(`npm install --location=global "${CLI_PACKAGE}@${target}"`)
+    } catch (error: any) {
+      cliux.action.stop('failed')
+      // What npm printed says why (e.g. EACCES): the message of the error is only the command
+      this.error(`CLI update failed\n${String(error.stderr || error.message).trim()}`, { exit: 1 })
+    }
 
-      const errorMessage = this.getErrorMessage(error, stdout, stderr)
+    cliux.action.stop()
+    await this.showUpdate(current, Boolean(flags.version || flags.latest))
 
-      if (errorMessage) {
-        cliux.action.stop('failed')
-        this.log(errorMessage)
-        this.error('CLI update failed.')
-      } else {
-        cliux.action.stop()
-        await this.showUpdate(current, Boolean(flags.version || flags.latest))
-      }
-
-    })
-
-    cp.on('exit', async (code, signal) => {
-      if (code || signal) {
-        this.log(clColor.msg.error('Unexpected error occurred'))
-        this.log()
-        this.log(`Code: ${code}`)
-        this.log(`Signal: ${signal}`)
-        this.log()
-        process.exit()
-      }
-    })
-
-  }
-
-
-  private getErrorMessage(error: Error | null, _stdout: string, stderr: string): string {
-    let errorMessage = ''
-    if (error) errorMessage = error.message
-    if (stderr && !['Reshimming asdf nodejs', 'WARN', 'warn', 'npm'].some(str => stderr.includes(str))) errorMessage = String(stderr)
-    return errorMessage
   }
 
 

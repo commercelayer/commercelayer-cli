@@ -7,6 +7,7 @@ export const triggers: Record<string, Trigger> = {
   update: {
       action: 'update',
       trigger: '_update',
+      type: 'boolean',
       description: 'Send this attribute if you want to update the payment session with fresh order data.',
     },
 }

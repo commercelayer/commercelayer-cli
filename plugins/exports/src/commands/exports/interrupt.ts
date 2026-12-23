@@ -46,7 +46,7 @@ export default class ExportsInterrupt extends Command {
       let exp = await this.cl.exports.retrieve(id)
 
       this.log()
-      if (['completed', 'interrupted'].includes(exp.status)) this.log(`Export ${clColor.api.id(id)} is already ${this.exportStatus(exp.status)}.`)
+      if (['completed', 'interrupted', 'failed'].includes(exp.status)) this.log(`Export ${clColor.api.id(id)} is already ${this.exportStatus(exp.status)}.`)
       else {
         exp = await this.cl.exports._interrupt(id)
         if (exp.status === 'interrupted') this.log(`Export ${clColor.api.id(id)} has been successfully ${this.exportStatus(exp.status)}.`)

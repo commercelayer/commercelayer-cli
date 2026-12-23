@@ -93,6 +93,28 @@ describe('cleanups:create', () => {
     expect(ctx.error?.message).to.match(/Invalid application kind: sales_channel/)
   })
 
+  it('reports the cleanups the API refuses, instead of saying they started', async () => {
+    application()
+    count(3)
+    api().post('/api/cleanups').reply(422, apiError(422, 'is invalid', 'filters - is invalid'))
+    const ctx = await runCommand(['cleanups:create', ...AUTH, '-t', 'skus', '-w', 'code_start=OLD', '--blind'])
+    expect(ctx.stdout).not.to.contain('has been started')
+    expect(ctx.stdout).to.contain('1 of 1 cleanups failed')
+    expect(ctx.error?.message).to.match(/is invalid/)
+  })
+
+  it('stops monitoring when the token is no longer valid', async () => {
+    application()
+    count(3)
+    api()
+      .post('/api/cleanups')
+      .reply(201, single(cleanup('cLn9', { status: 'pending' })))
+      .get('/api/cleanups/cLn9')
+      .reply(401, apiError(401, 'Invalid token', 'The access token you provided is invalid.'))
+    const ctx = await runCommand(['cleanups:create', ...AUTH, '-t', 'skus', '-w', 'code_start=OLD', '-q'])
+    expect(ctx.error?.message).to.match(/Invalid token/)
+  })
+
   it('sends the whole value of a filter that contains an =', async () => {
     application()
     api()

@@ -53,4 +53,11 @@ describe('metrics:breakdown', () => {
     const { error } = await runCommand(['metrics:breakdown', 'orders', '-o', 'test-org', '-a', token('integration', 'other-org'), '-b', 'x', '-f', 'y', '-O', 'sum'])
     expect(error?.message).to.contain('belongs to a wrong organization: other-org')
   })
+
+  it('prints the values of an operator that returns an object', async () => {
+    mockQuery('orders/breakdown', 200, { data: { 'order.country_code': [{ label: 'IT', value: { count: 2, min: 10, max: 30, avg: 20, sum: 40 } }] } })
+    const { stdout, error } = await runCommand(['metrics:breakdown', 'orders', ...AUTH, '-b', 'order.country_code', '-f', 'order.total_amount', '-O', 'stats'])
+    expect(error).to.equal(undefined)
+    expect(stdout).to.contain('IT: count = 2, min = 10, max = 30, avg = 20, sum = 40')
+  })
 })

@@ -308,7 +308,7 @@ export default class ResourcesAll extends Command {
       // Print and save output
       if (out.length > 0) {
         this.log(`\nFetched ${clColor.yellowBright(out.length)} ${itemsDesc}`)
-        if (flags.save || flags['save-path']) this.saveOutput(out, flags)
+        if (flags.save || flags['save-path']) await this.saveOutput(out, flags)
       } else this.log(clColor.italic('\nNo records found\n'))
 
 

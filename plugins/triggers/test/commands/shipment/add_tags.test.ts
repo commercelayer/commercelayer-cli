@@ -11,9 +11,9 @@ describe('shipment:add_tags', () => {
     api()
       .get('/api/shipments/rEs1')
       .reply(200, single(resource('shipments', 'rEs1')))
-      .patch('/api/shipments/rEs1', (body) => body.data.attributes._add_tags === true)
+      .patch('/api/shipments/rEs1', (body) => body.data.attributes._add_tags === 'vAlUe1')
       .reply(200, single(resource('shipments', 'rEs1')))
-    const ctx = await runCommand(['shipment:add_tags', 'rEs1', ...AUTH])
+    const ctx = await runCommand(['shipment:add_tags', 'rEs1', ...AUTH, '-v', 'vAlUe1'])
     if (ctx.error) throw ctx.error
     expect(ctx.stdout).to.contain('Action add_tags executed without errors')
     expect(ctx.stdout).to.contain('rEs1')

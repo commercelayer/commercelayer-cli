@@ -86,11 +86,9 @@ export default class ResourcesCreate extends Command {
         const accessToken = flags.accessToken
         const dataPath = clUtil.specialFolder(flags.data)
 
-        const rawData = clApi.request.readDataFile(dataPath)
-        if (!rawData?.data) this.error('Empty data file')
-        if (!rawData.data.type) rawData.data.type = resource.api
+        const rawData = this.readResourceFile(dataPath, resource.api)
 
-        const rawRes = await clApi.request.raw({ operation: clApi.Operation.Create, baseUrl, accessToken, resource: resource.api }, rawData)
+        const rawRes = await clApi.request.raw({ operation: clApi.Operation.Create, baseUrl, accessToken, resource: resource.api, apiVersion: clApi.apiVersion(flags) }, rawData)
 
         const out = flags.raw ? rawRes : clApi.response.denormalize(rawRes)
         this.printOutput(out, flags)
