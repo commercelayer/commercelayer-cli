@@ -1,5 +1,5 @@
 import { expect } from 'chai'
-import { apply, available, documentation, filters, list } from '../../src/filter'
+import { apply, available, documentation, filters, list, parse, parseAll } from '../../src/filter'
 
 describe('filter', () => {
   it('lists the predicates without the attribute placeholder', () => {
@@ -31,5 +31,23 @@ describe('filter', () => {
 
   it('links the filtering documentation', () => {
     expect(documentation).to.match(/^https:\/\//)
+  })
+
+  it('parses a filter, keeping every = of the value', () => {
+    expect(parse('reference_eq=ab=cd==')).to.deep.equal({ predicate: 'reference_eq', value: 'ab=cd==' })
+    expect(parse('name_in=a,b,c')).to.deep.equal({ predicate: 'name_in', value: 'a,b,c' })
+    expect(parse('name_cont=a, x=1')).to.deep.equal({ predicate: 'name_cont', value: 'a, x=1' })
+    expect(parseAll(['code_start=A', 'name_eq=x=y'])).to.deep.equal({ code_start: 'A', name_eq: 'x=y' })
+    expect(parseAll(undefined)).to.deep.equal({})
+  })
+
+  it('rejects two filters in the same value', () => {
+    expect(() => parse('code_not_start=KEEP,reference_origin_eq=OLD')).to.throw('Two filters in the same flag')
+    expect(() => parse('code_start=A, name_eq=B')).to.throw('Two filters in the same flag')
+  })
+
+  it('rejects a malformed or unknown filter', () => {
+    expect(() => parse('code_eq')).to.throw('must be in the form')
+    expect(() => parse('code_like=A')).to.throw('Invalid query filter')
   })
 })

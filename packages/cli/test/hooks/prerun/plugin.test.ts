@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect } from 'chai'
 import { getAvailablePlugins } from '../../../src/commands/plugins/available'
-import { pinPlugins, testBuildPlugin } from '../../../src/hooks/prerun/plugin'
+import hook, { pinPlugins, testBuildPlugin } from '../../../src/hooks/prerun/plugin'
 
 describe('hooks:prerun:plugin', () => {
   describe('test builds', () => {
@@ -45,6 +45,34 @@ describe('hooks:prerun:plugin pinning', () => {
     // orders keeps its major 5 even if the table installs ^6: a new major is never implicit
     expect(manifest.oclif.plugins.map((p) => p.tag)).to.deep.equal([range('tags'), '^5', '^4', 'latest'])
     expect(pinPlugins(manifest, table, installed)).to.equal(false)
+  })
+})
+
+describe('hooks:prerun:plugin names', () => {
+  const run = async (command: string, argv: string[], installed: string[] = []): Promise<string[]> => {
+    const config = { bin: 'cl', getPluginsList: () => installed.map((name) => ({ name, type: 'user' })) }
+    const context = { config, log: () => {}, error: (message: string) => { throw new Error(message) } }
+    await hook.call(context as any, { Command: { id: `plugins:${command}` }, argv, config, context } as any)
+    return argv
+  }
+  const version = (name: string) => getAvailablePlugins().find((p) => p.name === name)?.version
+  const full = (name: string) => `@commercelayer/cli-plugin-${name}`
+
+  it('resolves every name', async () => {
+    expect(await run('install', ['orders', '-v', 'tags'])).to.deep.equal([`${full('orders')}@${version('orders')}`, `${full('tags')}@${version('tags')}`, '-v'])
+    expect(await run('install', ['orders', 'tags', '--latest'])).to.deep.equal([`${full('orders')}@latest`, `${full('tags')}@latest`])
+    expect(await run('uninstall', ['orders', 'tags'], [full('orders'), full('tags')])).to.deep.equal([full('orders'), full('tags')])
+  })
+
+  it('stops when any name is unknown, instead of installing it from npm', async () => {
+    const error = await run('install', ['orders', 'is-number']).catch((e: Error) => e)
+    expect((error as Error).message).to.match(/Unknown Commerce Layer CLI plugin: .*is-number/)
+  })
+
+  it('skips the plugins already installed', async () => {
+    expect(await run('install', ['orders', 'tags'], [full('orders')])).to.deep.equal([`${full('tags')}@${version('tags')}`])
+    const error = await run('install', ['orders'], [full('orders')]).catch((e: Error) => e)
+    expect((error as Error).message).to.equal('HOOK_EXIT')
   })
 })
 

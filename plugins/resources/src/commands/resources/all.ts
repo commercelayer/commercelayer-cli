@@ -63,7 +63,7 @@ export default class ResourcesAll extends Command {
     where: Flags.string({
       char: 'w',
       multiple: true,
-      description: 'comma separated list of query filters'
+      description: 'query filter predicate=value (repeatable)'
     }),
     sort: Flags.string({
       char: 's',

@@ -380,29 +380,7 @@ export abstract class BaseQueryCommand extends BaseCommand {
 
 
   protected whereFlag(flag: string[] | undefined): KeyValString {
-
-    const wheres: KeyValString = {}
-
-    if (flag && (flag.length > 0)) {
-      flag.forEach(f => {
-
-        const wt = f.split('=')
-        if (wt.length < 2) this.error(`Filter flag must be in the form ${clColor.style.attribute('predicate=value')}`)
-        const w = wt[0]
-        if (!clFilter.available(w)) this.error(`Invalid query filter: ${clColor.style.error(w)}`, {
-          suggestions: [`Execute command ${clColor.style.command('resources:filters')} to get a full list of all available filter predicates`],
-          ref: 'https://docs.commercelayer.io/api/filtering-data#list-of-predicates',
-        })
-
-        const v = wt[1]
-
-        wheres[w] = v
-
-      })
-    }
-
-    return wheres
-
+    return clFilter.parseAll(flag)
   }
 
 

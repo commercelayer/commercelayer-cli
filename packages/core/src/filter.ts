@@ -1,3 +1,5 @@
+import { CLIError } from '@oclif/core/errors'
+import { style } from './color'
 import config from "./config"
 
 
@@ -76,6 +78,40 @@ const filterAvailable = (filter: string): boolean => {
 }
 
 
+/**
+ * Parses a filter in the form predicate=value (the --where flag). Only the
+ * first = separates them: the value can contain others. A second filter after
+ * a comma is refused: it would silently become part of the value of the first.
+ */
+const parseFilter = (filter: string): { predicate: string; value: string } => {
+
+	const eq = filter.indexOf('=')
+	if (eq < 0) throw new CLIError(`Filter flag must be in the form ${style.attribute('predicate=value')}`)
+
+	const predicate = filter.slice(0, eq)
+	const value = filter.slice(eq + 1)
+
+	if (!filterAvailable(predicate)) throw new CLIError(`Invalid query filter: ${style.error(predicate)}`, {
+		suggestions: [`Execute command ${style.command('resources:filters')} to get a full list of all available filter predicates`],
+		ref: 'https://docs.commercelayer.io/api/filtering-data#list-of-predicates',
+	})
+
+	const joined = [...value.matchAll(/,\s*(\w+_\w+)=/g)].map(m => m[1]).find(filterAvailable)
+	if (joined) throw new CLIError(`Two filters in the same flag: ${style.error(filter)}`, {
+		suggestions: [`Repeat the flag for each filter: ${style.command(`-w "${predicate}=…" -w "${joined}=…"`)}`],
+	})
+
+	return { predicate, value }
+
+}
+
+
+/** The query filters of a repeated --where flag */
+const parseFilters = (flags?: string[]): Record<string, string> => {
+	return Object.fromEntries((flags ?? []).map(parseFilter).map(({ predicate, value }) => [predicate, value]))
+}
+
+
 const applyFilter = (predicate: string, ...fields: string[]): string => {
 	if (!filterAvailable(predicate)) throw new Error('Unknown filter: ' + predicate)
 	let out = ''
@@ -95,5 +131,7 @@ export {
 	applyFilter as apply,documentation,type Filter, 
 	filterAvailable as available,
 	filterList as list,
-	filters
+	filters, 
+	parseFilter as parse,
+	parseFilters as parseAll
 }
