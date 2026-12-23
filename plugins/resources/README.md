@@ -96,7 +96,7 @@ FLAGS
   -j, --json                convert output in standard JSON format
   -s, --sort=<value>...     define results ordering
   -u, --unformatted         print unformatted JSON output
-  -w, --where=<value>...    comma separated list of query filters
+  -w, --where=<value>...    query filter predicate=value (repeatable)
   -x, --save=<value>        save command output to file
       --load-args=<value>   load previously saved command arguments
       --save-args=<value>   save command data to file for future use
@@ -162,7 +162,7 @@ ARGUMENTS
   RESOURCE  the resource type
 
 FLAGS
-  -w, --where=<value>...  comma separated list of query filters
+  -w, --where=<value>...  query filter predicate=value (repeatable)
 
 DESCRIPTION
   count the number of existent resources
@@ -340,7 +340,7 @@ FLAGS
   -p, --page=<value>                page number
   -s, --sort=<field>,<asc|desc>...  define results ordering
   -u, --unformatted                 print unformatted JSON output
-  -w, --where=<value>...            comma separated list of query filters
+  -w, --where=<value>...            query filter predicate=value (repeatable)
   -x, --save=<value>                save command output to file
       --load-args=<value>           load previously saved command arguments
       --save-args=<value>           save command data to file for future use
@@ -423,7 +423,7 @@ FLAGS
   -p, --page=<value>                page number
   -s, --sort=<field>,<asc|desc>...  define results ordering
   -u, --unformatted                 print unformatted JSON output
-  -w, --where=<value>...            comma separated list of query filters
+  -w, --where=<value>...            query filter predicate=value (repeatable)
   -x, --save=<value>                save command output to file
       --load-args=<value>           load previously saved command arguments
       --save-args=<value>           save command data to file for future use
@@ -509,7 +509,7 @@ FLAGS
   -p, --page=<value>                page number
   -s, --sort=<field>,<asc|desc>...  define results ordering
   -u, --unformatted                 print unformatted JSON output
-  -w, --where=<value>...            comma separated list of query filters
+  -w, --where=<value>...            query filter predicate=value (repeatable)
   -x, --save=<value>                save command output to file
       --load-args=<value>           load previously saved command arguments
       --save-args=<value>           save command data to file for future use

@@ -58,7 +58,7 @@ export default abstract class extends Command {
 
 
 	protected appFilterEnabled(flags: any): boolean {
-		return flags.organization || flags.kind || flags.mode || flags.live || flags.id || flags.alias || flags.appkey || flags.key
+		return flags.organization || flags.kind || flags.mode || flags.live || flags.id || flags.alias || flags.appkey || flags.key || flags.api
 	}
 
 

@@ -68,7 +68,7 @@ export default class CleanupsCreate extends Command {
     where: Flags.string({
       char: 'w',
       multiple: true,
-      description: 'comma separated list of query filters',
+      description: 'query filter predicate=value (repeatable)',
     }),
     notify: Flags.boolean({
       char: 'N',

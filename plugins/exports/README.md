@@ -109,7 +109,7 @@ FLAGS
   -f, --fields=<value>...   comma separated list of fields to include in the export
   -i, --include=<value>...  comma separated resources to include
   -t, --type=<value>        (required) the type of resource being exported
-  -w, --where=<value>...    comma separated list of query filters
+  -w, --where=<value>...    query filter predicate=value (repeatable)
   -x, --save=<value>        save command output to file
 
 DESCRIPTION
