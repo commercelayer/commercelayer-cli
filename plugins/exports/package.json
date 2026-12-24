@@ -1,7 +1,7 @@
 {
   "name": "@commercelayer/cli-plugin-exports",
   "description": "Commerce Layer CLI Exports plugin",
-  "version": "5.0.2",
+  "version": "5.0.3",
   "author": "Pierluigi Viti <pierluigi@commercelayer.io>",
   "homepage": "https://github.com/commercelayer/commercelayer-cli/tree/main/plugins/exports",
   "repository": {
@@ -62,7 +62,6 @@
     "@types/chai": "catalog:",
     "@types/mocha": "catalog:",
     "@types/node": "catalog:",
-    "@types/node-notifier": "catalog:",
     "chai": "catalog:",
     "mocha": "catalog:",
     "nock": "catalog:",

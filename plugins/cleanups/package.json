@@ -1,7 +1,7 @@
 {
   "name": "@commercelayer/cli-plugin-cleanups",
   "description": "Commerce Layer CLI Cleanups plugin",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "author": "Pierluigi Viti <pierluigi@commercelayer.io>",
   "homepage": "https://github.com/commercelayer/commercelayer-cli/tree/main/plugins/cleanups",
   "repository": {
@@ -63,7 +63,6 @@
     "@types/cli-progress": "catalog:",
     "@types/mocha": "catalog:",
     "@types/node": "catalog:",
-    "@types/node-notifier": "catalog:",
     "chai": "catalog:",
     "mocha": "catalog:",
     "nock": "catalog:",
@@ -79,7 +78,6 @@
     "@oclif/core": "catalog:",
     "cli-progress": "catalog:",
     "cli-table3": "catalog:",
-    "node-notifier": "catalog:",
     "open": "catalog:",
     "tslib": "catalog:"
   },
