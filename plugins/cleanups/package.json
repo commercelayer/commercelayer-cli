@@ -63,7 +63,6 @@
     "@types/cli-progress": "catalog:",
     "@types/mocha": "catalog:",
     "@types/node": "catalog:",
-    "@types/node-notifier": "catalog:",
     "chai": "catalog:",
     "mocha": "catalog:",
     "nock": "catalog:",
@@ -79,7 +78,6 @@
     "@oclif/core": "catalog:",
     "cli-progress": "catalog:",
     "cli-table3": "catalog:",
-    "node-notifier": "catalog:",
     "open": "catalog:",
     "tslib": "catalog:"
   },

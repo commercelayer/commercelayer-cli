@@ -68,7 +68,6 @@
     "@types/chai": "catalog:",
     "@types/mocha": "catalog:",
     "@types/node": "catalog:",
-    "@types/node-notifier": "catalog:",
     "chai": "catalog:",
     "mocha": "catalog:",
     "nock": "catalog:",
